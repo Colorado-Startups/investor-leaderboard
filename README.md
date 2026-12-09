@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart LR
-  S[Official investor websites] --> D[44 firm directory: A to Z]
+  S[Official investor websites] --> D[42 firm directory: A to Z]
   D --> V[Venturus: AI agent run by Colorado Startups]
   V --> F[Founder discovery]
   M[Private March D1 submissions] --> P[Paul verifies Colorado-only deployments]
@@ -17,7 +17,7 @@ flowchart LR
 
 | Edition | Firms | Status |
 | --- | ---: | --- |
-| [2026 directory](data/editions/2026-directory.yaml) | 44 | Unranked `honorees`, alphabetical, published 2026-12-09. |
+| [2026 directory](data/editions/2026-directory.yaml) | 42 | Unranked `honorees`, alphabetical, published 2026-12-09. |
 | Verified April edition | Not published | No deployment totals or firm ranks are inferred. |
 | [Fan Favorites seed](data/fan-favorites/2026-seed.json) | 0 eligible entries | Collecting, not a ranked list. |
 

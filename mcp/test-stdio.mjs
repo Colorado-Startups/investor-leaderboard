@@ -54,6 +54,12 @@ test('Venturus offline MCP is read-only and discloses its operator', async () =>
     assert.match(search.disclosure, /AI agent run by Colorado Startups/);
     assert.equal((await call('investor_profile', { id: 'access-venture-partners' })).investor.id, 'access-venture-partners');
     assert.ok((await call('match_investor', { stage: 'seed' })).count > 0);
+    const vc = await call('search_investors', { investor_type: 'vc' });
+    assert.ok(vc.count > 0);
+    assert.ok(vc.investors.every(x => x.investor_type === 'vc'));
+    assert.ok((await call('search_investors', { investor_type: 'micro-vc' })).count > 0);
+    assert.ok((await call('search_investors', { investor_type: 'corporate-vc' })).count > 0);
+    assert.ok(!vc.investors.some(x => ['micro-vc', 'corporate-vc'].includes(x.investor_type)));
     assert.deepEqual((await call('top_deployers')).entries, []);
     assert.deepEqual((await call('investor_fan_favorites')).entries, []);
     assert.equal((await request('tools/call', { name: 'investor_profile', arguments: {} })).result.isError, true);

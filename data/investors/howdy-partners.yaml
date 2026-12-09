@@ -1,0 +1,12 @@
+id: howdy-partners
+name: "Howdy Partners"
+website: "https://www.howdypartners.com"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Regional technology"
+description: "Howdy Partners, formerly Greater Colorado Venture Fund, supports founders building companies across Colorado."
+sources:
+  - "https://www.howdypartners.com"

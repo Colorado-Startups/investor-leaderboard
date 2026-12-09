@@ -47,7 +47,7 @@ function runTool(name, args) {
   } else {
     result = result.filter(x => (!args.query || [x.name, x.description, ...x.sectors].some(v => matches(v, args.query))) &&
       matches(x.hq_city, args.city) && (!args.stage || x.stages.some(v => norm(v) === norm(args.stage))) &&
-      matches(x.investor_type, args.investor_type));
+      (!args.investor_type || norm(x.investor_type) === norm(args.investor_type)));
   }
   return { disclosure, kind: 'honorees', count: result.length, investors: result.slice(0, 100), note: 'A directory match is not a recommendation or a verified capital ranking.' };
 }

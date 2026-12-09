@@ -7,8 +7,6 @@ method: "Names appear alphabetically; no capital totals or community ratings are
 entries:
   - investor: 3lines-venture-capital
     name: "3Lines Venture Capital"
-  - investor: 7-thirty-capital
-    name: "7 Thirty Capital"
   - investor: access-venture-partners
     name: "Access Venture Partners"
   - investor: ai-capital
@@ -39,12 +37,12 @@ entries:
     name: "Foundry Group"
   - investor: gan-ventures
     name: "GAN Ventures"
-  - investor: greater-colorado-venture-fund
-    name: "Greater Colorado Venture Fund"
   - investor: greenmont-capital
     name: "Greenmont Capital"
   - investor: grotech-ventures
     name: "Grotech Ventures"
+  - investor: howdy-partners
+    name: "Howdy Partners"
   - investor: ibex-investors
     name: "Ibex Investors"
   - investor: iron-gate-capital
@@ -89,7 +87,5 @@ entries:
     name: "West Slope Angels"
   - investor: xfactor-ventures
     name: "XFactor Ventures"
-  - investor: yellow-duck-capital
-    name: "Yellow Duck Capital"
   - investor: zoma-capital
     name: "Zoma Capital"
