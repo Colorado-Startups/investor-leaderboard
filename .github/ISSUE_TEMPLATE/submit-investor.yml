@@ -1,4 +1,4 @@
-name: Add investor
+name: Submit investor
 description: Suggest a Colorado-active investment firm with an official source
 labels: [investor]
 body:
@@ -20,6 +20,21 @@ body:
     attributes:
       label: Official firm website
       placeholder: https://example.com/
+    validations:
+      required: true
+  - type: dropdown
+    id: region
+    attributes:
+      label: Colorado Startups region
+      description: Choose the closest locked region, or elsewhere outside the six regions.
+      options:
+        - photon-mountain
+        - space-peak
+        - fusion-canyon
+        - genome-basin
+        - aero-plateau
+        - therma-mesa
+        - elsewhere
     validations:
       required: true
   - type: textarea

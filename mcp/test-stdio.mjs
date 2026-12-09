@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { test } from 'node:test';
 
+const regionSlugs = ['photon-mountain', 'space-peak', 'fusion-canyon', 'genome-basin', 'aero-plateau', 'therma-mesa', 'elsewhere'];
 const child = spawn(process.execPath, ['mcp/stdio-server.mjs'], { stdio: ['pipe', 'pipe', 'pipe'] });
 const replies = new Map();
 let buffer = '';
@@ -49,6 +50,15 @@ test('Venturus offline MCP is read-only and discloses its operator', async t => 
     assert.deepEqual(list.result.tools.map(x => x.name), [
       'search_investors', 'match_investor', 'top_deployers', 'investor_fan_favorites', 'investor_profile',
     ]);
+    for (const tool of list.result.tools.filter(x => ['search_investors', 'match_investor'].includes(x.name))) {
+      assert.deepEqual(tool.inputSchema.properties.region.enum, regionSlugs);
+    }
+    for (const region of regionSlugs) {
+      assert.equal((await call('search_investors', { region })).kind, 'honorees');
+      assert.equal((await call('match_investor', { region })).kind, 'honorees');
+    }
+    const badRegion = await request('tools/call', { name: 'search_investors', arguments: { region: 'front-range' } });
+    assert.equal(badRegion.result.isError, true);
     const search = await call('search_investors', { query: 'Access Venture Partners' });
     assert.equal(search.kind, 'honorees');
     assert.equal(search.count, 1);

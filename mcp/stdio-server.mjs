@@ -14,9 +14,11 @@ try {
   process.exit(1);
 }
 const names = ['search_investors', 'match_investor', 'top_deployers', 'investor_fan_favorites', 'investor_profile'];
+const regionSlugs = Object.freeze(['photon-mountain', 'space-peak', 'fusion-canyon', 'genome-basin', 'aero-plateau', 'therma-mesa', 'elsewhere']);
+const regionSchema = { type: 'string', enum: regionSlugs, description: `Colorado Startups region slug: ${regionSlugs.join(', ')}` };
 const schemas = {
-  search_investors: { properties: { query: { type: 'string' }, city: { type: 'string' }, stage: { type: 'string' }, investor_type: { type: 'string' } } },
-  match_investor: { properties: { stage: { type: 'string' }, sector: { type: 'string' } } },
+  search_investors: { properties: { query: { type: 'string' }, city: { type: 'string' }, region: regionSchema, stage: { type: 'string' }, investor_type: { type: 'string' } } },
+  match_investor: { properties: { stage: { type: 'string' }, sector: { type: 'string' }, region: regionSchema } },
   top_deployers: { properties: {} },
   investor_fan_favorites: { properties: {} },
   investor_profile: { properties: { id: { type: 'string' } }, required: ['id'] },
@@ -33,6 +35,7 @@ function runTool(name, args) {
   if (args === null || typeof args !== 'object' || Array.isArray(args)) throw new Error('Arguments must be an object');
   if (Object.keys(args).some(k => !Object.hasOwn(schemas[name].properties, k))) throw new Error('Unknown argument');
   if (Object.values(args).some(v => typeof v !== 'string')) throw new Error('Arguments must be strings');
+  if (args.region !== undefined && !regionSlugs.includes(args.region)) throw new Error(`region must be one of: ${regionSlugs.join(', ')}`);
   if (name === 'top_deployers') return { disclosure, status: 'unavailable', kind: 'honorees', entries: [], note: 'No verified Colorado-only capital ranking has been published.' };
   if (name === 'investor_fan_favorites') return { disclosure, status: favorites.status, min_ratings: favorites.min_ratings, entries: [], note: 'No eligible verified rating aggregates have been published.' };
   if (name === 'investor_profile') {
@@ -41,12 +44,14 @@ function runTool(name, args) {
   }
   let result = all;
   if (name === 'match_investor') {
-    if (!args.stage && !args.sector) throw new Error('Provide a stage or sector');
+    if (!args.stage && !args.sector && !args.region) throw new Error('Provide a stage, sector, or region');
     result = result.filter(x => (!args.stage || x.stages.some(v => norm(v) === norm(args.stage))) &&
-      (!args.sector || x.sectors.some(v => matches(v, args.sector))));
+      (!args.sector || x.sectors.some(v => matches(v, args.sector))) &&
+      (!args.region || x.region === args.region));
   } else {
     result = result.filter(x => (!args.query || [x.name, x.description, ...x.sectors].some(v => matches(v, args.query))) &&
-      matches(x.hq_city, args.city) && (!args.stage || x.stages.some(v => norm(v) === norm(args.stage))) &&
+      matches(x.hq_city, args.city) && (!args.region || x.region === args.region) &&
+      (!args.stage || x.stages.some(v => norm(v) === norm(args.stage))) &&
       (!args.investor_type || norm(x.investor_type) === norm(args.investor_type)));
   }
   return { disclosure, kind: 'honorees', count: result.length, investors: result.slice(0, 100), note: 'A directory match is not a recommendation or a verified capital ranking.' };

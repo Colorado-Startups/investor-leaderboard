@@ -13,6 +13,7 @@ KINDS = {"vc", "angel-group", "growth-equity", "accelerator", "micro-vc", "corpo
 STAGES = {"pre-seed", "seed", "series-a", "series-b", "growth-late"}
 CHECK_SIZES = {"under-500k", "500k-1m", "1m-3m", "3m-15m", "15m-50m", "over-50m"}
 AUM_RANGES = {"under-50m", "50m-100m", "100m-250m", "250m-500m", "500m-1b", "over-1b"}
+REGION_SLUGS = {"photon-mountain", "space-peak", "fusion-canyon", "genome-basin", "aero-plateau", "therma-mesa", "elsewhere"}
 AGGREGATORS = {"crunchbase.com", "pitchbook.com", "cbinsights.com", "tracxn.com", "zoominfo.com", "owler.com", "apollo.io", "rocketreach.co", "linkedin.com", "wikipedia.org"}
 CRITERIA = {
     "founder_friendliness": "0.20", "process_speed": "0.15", "post_invest_support": "0.15",
@@ -122,7 +123,7 @@ def string_list(value, field):
 def validate_investor(record, filename):
     need(isinstance(record, dict), "investor must be a mapping")
     required = {"id", "name", "website", "hq_city", "investor_type", "stages", "sectors", "description", "sources"}
-    optional = {"founded_year", "check_size", "aum_range", "colorado_portfolio"}
+    optional = {"founded_year", "check_size", "aum_range", "colorado_portfolio", "region"}
     need(required <= record.keys() and record.keys() <= required | optional, f"{filename}: missing or unknown investor fields")
     need(isinstance(record["id"], str) and SLUG.fullmatch(record["id"]) and filename == record["id"] + ".yaml", f"{filename}: id mismatch")
     for field, maximum in (("name", 120), ("hq_city", 60), ("description", 220)):
@@ -134,6 +135,8 @@ def validate_investor(record, filename):
     need(all(len(s) <= 60 for s in record["sectors"]), "sector too long")
     if "colorado_portfolio" in record:
         string_list(record["colorado_portfolio"], "colorado_portfolio")
+    if "region" in record:
+        need(isinstance(record["region"], str) and record["region"] in REGION_SLUGS, "invalid region")
     if "founded_year" in record:
         year = record["founded_year"]
         need(type(year) is int and 1950 <= year <= 2100, "invalid founding year")
