@@ -1,0 +1,12 @@
+id: ibex-investors
+name: "Ibex Investors"
+website: "https://www.ibexinvestors.com/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Mobility"
+description: "Denver investment firm pursuing venture opportunities in mobility and technology."
+sources:
+  - "https://www.ibexinvestors.com/"

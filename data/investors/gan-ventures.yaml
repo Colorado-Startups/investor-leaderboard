@@ -1,0 +1,12 @@
+id: gan-ventures
+name: "GAN Ventures"
+website: "https://www.gan.co/engage/ventures/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Technology"
+description: "Early venture investor connected to an accelerator network."
+sources:
+  - "https://www.gan.co/engage/ventures/"

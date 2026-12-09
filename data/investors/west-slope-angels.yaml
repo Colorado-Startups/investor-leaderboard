@@ -1,0 +1,12 @@
+id: west-slope-angels
+name: "West Slope Angels"
+website: "https://www.westslopeangels.com/"
+hq_city: "Grand Junction"
+investor_type: "angel-group"
+stages:
+  - "seed"
+sectors:
+  - "Regional startups"
+description: "Angel network connecting western Colorado founders with investors and mentors."
+sources:
+  - "https://www.westslopeangels.com/"

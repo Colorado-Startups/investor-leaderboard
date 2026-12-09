@@ -1,0 +1,12 @@
+id: matchstick-ventures
+name: "Matchstick Ventures"
+website: "https://www.matchstickventures.com/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Technology"
+description: "Boulder venture investor backing early technology founders."
+sources:
+  - "https://www.matchstickventures.com/"

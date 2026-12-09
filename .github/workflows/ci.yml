@@ -1,0 +1,22 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  ci:
+    uses: SoulCraft-Org/bastion/.github/workflows/ci-standard.yml@feedd40e028a73d4eca485d455bdd20b8fa21a5a # v7.2.0
+    with:
+      short: |
+        python3 -I tools/checks.py --self-test
+        python3 -I tools/checks.py
+        python3 -I scripts/validate_and_build.py --check
+        python3 -I scripts/test_investors.py
+        python3 -I scripts/validate_and_build.py
+        node --test mcp/test-stdio.mjs
+      standard: bash tools/secret_scan.sh

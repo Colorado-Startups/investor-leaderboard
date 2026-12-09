@@ -1,0 +1,13 @@
+id: range-ventures
+name: "Range Ventures"
+website: "https://range.vc/"
+hq_city: "Denver"
+investor_type: "micro-vc"
+stages:
+  - "pre-seed"
+  - "seed"
+sectors:
+  - "Real economy technology"
+description: "Denver seed fund investing in founders transforming everyday industries."
+sources:
+  - "https://range.vc/"

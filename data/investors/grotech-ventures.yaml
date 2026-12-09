@@ -1,0 +1,12 @@
+id: grotech-ventures
+name: "Grotech Ventures"
+website: "https://www.grotech.com/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Technology"
+description: "Early venture investor backing technology companies beyond major coastal hubs."
+sources:
+  - "https://www.grotech.com/"

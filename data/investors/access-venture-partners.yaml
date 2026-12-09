@@ -1,0 +1,14 @@
+id: access-venture-partners
+name: "Access Venture Partners"
+website: "https://www.accessvp.com/"
+hq_city: "Westminster"
+investor_type: "vc"
+stages:
+  - "seed"
+  - "series-a"
+sectors:
+  - "Enterprise software"
+  - "Cybersecurity"
+description: "Colorado venture firm backing software and cybersecurity founders at early stages."
+sources:
+  - "https://www.accessvp.com/"

@@ -1,0 +1,12 @@
+id: mergelane
+name: "MergeLane"
+website: "https://www.mergelane.com/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Technology"
+description: "Boulder venture fund investing in companies with women in leadership."
+sources:
+  - "https://www.mergelane.com/"

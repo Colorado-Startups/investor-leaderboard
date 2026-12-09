@@ -1,0 +1,12 @@
+id: ai-capital
+name: "AI Capital"
+website: "https://www.ai.vc/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "series-a"
+sectors:
+  - "Applied artificial intelligence"
+description: "Denver investor focused on enterprise applications of artificial intelligence."
+sources:
+  - "https://www.ai.vc/"

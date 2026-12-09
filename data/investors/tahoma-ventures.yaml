@@ -1,0 +1,12 @@
+id: tahoma-ventures
+name: "Tahoma Ventures"
+website: "https://tahomaventures.com/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Technology"
+description: "Boulder seed investor working with early technology founders."
+sources:
+  - "https://tahomaventures.com/"

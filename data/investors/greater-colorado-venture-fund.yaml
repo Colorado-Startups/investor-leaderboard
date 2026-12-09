@@ -1,0 +1,12 @@
+id: greater-colorado-venture-fund
+name: "Greater Colorado Venture Fund"
+website: "https://www.greatercolorado.vc/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Regional technology"
+description: "Seed fund supporting founders in communities across Colorado."
+sources:
+  - "https://www.greatercolorado.vc/"

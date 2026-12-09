@@ -1,0 +1,12 @@
+id: firebrand-ventures
+name: "Firebrand Ventures"
+website: "https://www.firebrandvc.com/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Technology"
+description: "Seed venture firm supporting founders in emerging startup ecosystems."
+sources:
+  - "https://www.firebrandvc.com/"

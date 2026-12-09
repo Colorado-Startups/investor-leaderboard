@@ -1,0 +1,13 @@
+id: upslope-ventures
+name: "Upslope Ventures"
+website: "https://www.upslope.vc/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Software"
+  - "Aerospace"
+description: "Denver venture fund backing early software and industrial technology startups."
+sources:
+  - "https://www.upslope.vc/"

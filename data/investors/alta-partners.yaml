@@ -1,0 +1,12 @@
+id: alta-partners
+name: "Alta Partners"
+website: "https://www.altapartners.com/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "series-a"
+sectors:
+  - "Healthcare"
+description: "Healthcare venture investor with a Denver presence supporting life sciences founders."
+sources:
+  - "https://www.altapartners.com/"

@@ -1,0 +1,12 @@
+id: yellow-duck-capital
+name: "Yellow Duck Capital"
+website: "https://www.yellowduckcapital.com/"
+hq_city: "Loveland"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Emerging businesses"
+description: "Loveland venture firm investing in young companies with early traction."
+sources:
+  - "https://www.yellowduckcapital.com/"

@@ -1,0 +1,12 @@
+id: firstmile-ventures
+name: "FirstMile Ventures"
+website: "https://www.firstmilevc.com/"
+hq_city: "Colorado Springs"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Technology"
+description: "Early investor partnering with technology founders in Colorado and Texas."
+sources:
+  - "https://www.firstmilevc.com/"

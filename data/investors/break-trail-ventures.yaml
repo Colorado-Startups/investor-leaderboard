@@ -1,0 +1,12 @@
+id: break-trail-ventures
+name: "Break Trail Ventures"
+website: "https://www.breaktrailventures.com/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Technology"
+description: "Boulder venture firm partnering with founders solving practical industry problems."
+sources:
+  - "https://www.breaktrailventures.com/"

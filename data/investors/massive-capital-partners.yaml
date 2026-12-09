@@ -1,0 +1,13 @@
+id: massive-capital-partners
+name: "Massive Capital Partners"
+website: "https://www.massive.vc/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "seed"
+  - "series-b"
+sectors:
+  - "Deep technology"
+description: "Boulder investor backing deep technology across space and energy."
+sources:
+  - "https://www.massive.vc/"

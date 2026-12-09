@@ -1,0 +1,12 @@
+id: liberty-global-ventures
+name: "Liberty Global Ventures"
+website: "https://www.libertyglobal.com/operations/ventures/"
+hq_city: "Denver"
+investor_type: "corporate-vc"
+stages:
+  - "seed"
+sectors:
+  - "Telecommunications technology"
+description: "Corporate investor with a Denver team backing technologies aligned with its businesses."
+sources:
+  - "https://www.libertyglobal.com/operations/ventures/"

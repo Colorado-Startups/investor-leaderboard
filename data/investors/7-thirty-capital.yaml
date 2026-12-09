@@ -1,0 +1,12 @@
+id: 7-thirty-capital
+name: "7 Thirty Capital"
+website: "https://7thirtycapital.com/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Technology"
+description: "Seed investor serving founders building technology companies in Colorado."
+sources:
+  - "https://7thirtycapital.com/"

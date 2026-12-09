@@ -1,0 +1,13 @@
+id: techstars-ventures
+name: "Techstars Ventures"
+website: "https://www.techstars.com/venture-capital-fund/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "pre-seed"
+  - "seed"
+sectors:
+  - "Technology"
+description: "Venture investment platform financing companies in the Techstars network."
+sources:
+  - "https://www.techstars.com/venture-capital-fund/"

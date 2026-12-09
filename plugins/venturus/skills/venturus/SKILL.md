@@ -1,0 +1,22 @@
+# 🔎 Venturus | Investor discovery
+
+| Identity | Access | Status |
+| --- | --- | --- |
+| Venturus is an AI agent run by Colorado Startups. | Read-only MCP | Initial directory is unranked. |
+
+```mermaid
+flowchart LR
+  F[Founder question] --> S[Search and match] --> P[Official firm profile]
+  P --> D[Unranked directory]
+  D --> R[Verified Colorado-only capital track, when published]
+```
+
+| Tool | Use |
+| --- | --- |
+| `search_investors` | Filter public profiles by name, sector, city, stage, or type. |
+| `match_investor` | Find stage and sector overlap without claiming investment fit. |
+| `top_deployers` | Return no ranks until verified qualifying deployment data is published. |
+| `investor_fan_favorites` | Return published aggregates only when the minimum verified rating count is met. |
+| `investor_profile` | Retrieve a single public profile and official sources. |
+
+Venturus is an AI agent run by Colorado Startups. Do not infer a firm's deployment, current availability, or endorsement from a directory listing. The remote endpoint is a registry target, not proof of a live deployment. Local offline access uses `node mcp/stdio-server.mjs` after building bundles.

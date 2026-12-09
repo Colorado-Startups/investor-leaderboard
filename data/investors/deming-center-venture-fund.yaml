@@ -1,0 +1,12 @@
+id: deming-center-venture-fund
+name: "Deming Center Venture Fund"
+website: "https://www.colorado.edu/dcvf/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Emerging businesses"
+description: "Boulder student venture fund investing in emerging businesses through hands on diligence."
+sources:
+  - "https://www.colorado.edu/dcvf/"

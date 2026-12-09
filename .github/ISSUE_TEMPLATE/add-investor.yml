@@ -1,0 +1,31 @@
+name: Add investor
+description: Suggest a Colorado-active investment firm with an official source
+labels: [investor]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        | 🌐 Source | 🔒 Privacy |
+        | --- | --- |
+        | Official firm HTTPS website only | No contact data or private deal details |
+  - type: input
+    id: name
+    attributes:
+      label: Firm name
+      placeholder: Example Ventures
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Official firm website
+      placeholder: https://example.com/
+    validations:
+      required: true
+  - type: textarea
+    id: colorado
+    attributes:
+      label: Public Colorado investment connection
+      description: Cite a first-party firm page. Do not submit personal information.
+    validations:
+      required: true

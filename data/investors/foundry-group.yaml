@@ -1,0 +1,12 @@
+id: foundry-group
+name: "Foundry Group"
+website: "https://foundrygroup.com/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "series-b"
+sectors:
+  - "Technology"
+description: "Boulder venture firm known for backing growing technology companies."
+sources:
+  - "https://foundrygroup.com/"

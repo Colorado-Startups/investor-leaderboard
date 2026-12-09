@@ -1,0 +1,12 @@
+id: bigr-ventures
+name: "Bigr Ventures"
+website: "https://bigrventures.com/"
+hq_city: "Boulder"
+investor_type: "growth-equity"
+stages:
+  - "growth-late"
+sectors:
+  - "Natural products"
+description: "Boulder investor providing growth capital to natural products businesses."
+sources:
+  - "https://bigrventures.com/"

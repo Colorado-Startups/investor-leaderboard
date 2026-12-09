@@ -1,0 +1,13 @@
+id: kokopelli-capital
+name: "Kokopelli Capital"
+website: "https://kokopelli.vc/"
+hq_city: "Denver"
+investor_type: "micro-vc"
+stages:
+  - "pre-seed"
+  - "seed"
+sectors:
+  - "Technology"
+description: "Founder led venture firm investing in emerging Rocky Mountain companies."
+sources:
+  - "https://kokopelli.vc/"

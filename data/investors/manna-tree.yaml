@@ -1,0 +1,12 @@
+id: manna-tree
+name: "Manna Tree"
+website: "https://www.mannatreepartners.com/"
+hq_city: "Denver"
+investor_type: "growth-equity"
+stages:
+  - "growth-late"
+sectors:
+  - "Health and wellness"
+description: "Investment firm with a Denver office supporting health and wellness brands."
+sources:
+  - "https://www.mannatreepartners.com/"
