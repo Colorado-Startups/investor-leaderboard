@@ -80,8 +80,9 @@ process.stdin.on('data', chunk => {
     buffer = buffer.subarray(end + 1);
     if (!line) continue;
     try {
-      const reply = handle(JSON.parse(line));
-      if (reply) process.stdout.write(JSON.stringify(reply) + '\n');
+      const message = JSON.parse(line);
+      const reply = Array.isArray(message) ? (message.length ? message.map(handle).filter(Boolean) : handle(null)) : handle(message);
+      if (reply && (!Array.isArray(reply) || reply.length)) process.stdout.write(JSON.stringify(reply) + '\n');
     } catch {
       process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }) + '\n');
     }

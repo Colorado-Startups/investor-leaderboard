@@ -86,14 +86,38 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: |
           set -euo pipefail
-          if status=$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}' \
+          body="$(mktemp)"
+          trap 'rm -f "$body"' EXIT
+          status=unreachable
+          if status=$(curl --silent --show-error --max-time 15 --output "$body" --write-out '%{http_code}' \
             --header 'Content-Type: application/json' \
             --header 'Accept: application/json, text/event-stream' \
             --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"venturus-registry-health","version":"1.0.0"}}}' \
-            https://coloradostartups.org/mcp/venturus) && [ "$status" = 200 ]; then
+            https://coloradostartups.org/mcp/venturus) && [ "$status" = 200 ] && python3 - "$body" <<'PY'
+          import json
+          import re
+          import sys
+          from pathlib import Path
+
+          body = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
+          frames = [body]
+          frames.extend("\n".join(line[5:].lstrip(" ") for line in frame.splitlines() if line.startswith("data:"))
+                        for frame in re.split(r"\r?\n\r?\n", body))
+          for frame in frames:
+              try:
+                  message = json.loads(frame)
+              except json.JSONDecodeError:
+                  continue
+              if (isinstance(message, dict) and message.get("jsonrpc") == "2.0" and message.get("id") == 1
+                      and isinstance(message.get("result"), dict)
+                      and isinstance(message["result"].get("serverInfo"), dict)):
+                  sys.exit(0)
+          sys.exit(1)
+          PY
+          then
             echo 'ready=true' >> "$GITHUB_OUTPUT"
           else
-            echo "::notice::Venturus MCP endpoint is not ready (HTTP ${status:-unreachable}); skipping registry publish."
+            echo "::notice::Venturus MCP initialize response is not ready (HTTP ${status:-unreachable}); skipping registry publish."
           fi
 
       - name: Publish to the MCP Registry

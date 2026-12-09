@@ -13,8 +13,9 @@ child.stdout.on('data', chunk => {
     const line = buffer.slice(0, pos);
     buffer = buffer.slice(pos + 1);
     const msg = JSON.parse(line);
-    const waiter = replies.get(msg.id);
-    if (waiter) { replies.delete(msg.id); waiter(msg); }
+    const key = Array.isArray(msg) ? msg[0]?.id : msg.id;
+    const waiter = replies.get(key);
+    if (waiter) { replies.delete(key); waiter(msg); }
   }
 });
 let id = 0;
@@ -32,7 +33,7 @@ const call = async (name, args = {}) => {
   return JSON.parse(msg.result.content[0].text);
 };
 
-test('Venturus offline MCP is read-only and discloses its operator', async () => {
+test('Venturus offline MCP is read-only and discloses its operator', async t => {
   try {
     const init = await request('initialize');
     assert.equal(init.result.serverInfo.name, 'venturus');
@@ -64,6 +65,23 @@ test('Venturus offline MCP is read-only and discloses its operator', async () =>
     assert.deepEqual((await call('investor_fan_favorites')).entries, []);
     assert.equal((await request('tools/call', { name: 'investor_profile', arguments: {} })).result.isError, true);
     assert.equal((await request('unknown/method')).error.code, -32601);
+    await t.test('JSON-RPC batches return responses and skip notifications', async () => {
+      const firstId = ++id;
+      const secondId = ++id;
+      const responses = await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => { replies.delete(firstId); reject(new Error('Batch timed out')); }, 3000);
+        replies.set(firstId, msg => { clearTimeout(timer); resolve(msg); });
+        child.stdin.write(JSON.stringify([
+          { jsonrpc: '2.0', id: firstId, method: 'ping' },
+          { jsonrpc: '2.0', method: 'notifications/initialized' },
+          { jsonrpc: '2.0', id: secondId, method: 'tools/list' },
+        ]) + '\n');
+      });
+      assert.ok(Array.isArray(responses));
+      assert.deepEqual(responses.map(x => x.id), [firstId, secondId]);
+      assert.deepEqual(responses[0].result, {});
+      assert.ok(responses[1].result.tools.length > 0);
+    });
   } finally {
     child.stdin.end();
     child.kill();
