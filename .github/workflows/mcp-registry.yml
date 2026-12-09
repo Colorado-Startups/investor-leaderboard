@@ -81,6 +81,21 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: ./mcp-publisher login github-oidc
 
-      - name: Publish to the MCP Registry
+      - name: Probe live MCP endpoint
+        id: endpoint
         if: github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          if status=$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}' \
+            --header 'Content-Type: application/json' \
+            --header 'Accept: application/json, text/event-stream' \
+            --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"venturus-registry-health","version":"1.0.0"}}}' \
+            https://coloradostartups.org/mcp/venturus) && [ "$status" = 200 ]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Venturus MCP endpoint is not ready (HTTP ${status:-unreachable}); skipping registry publish."
+          fi
+
+      - name: Publish to the MCP Registry
+        if: github.ref == 'refs/heads/main' && steps.endpoint.outputs.ready == 'true'
         run: ./mcp-publisher publish

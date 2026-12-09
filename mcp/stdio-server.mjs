@@ -23,6 +23,7 @@ const schemas = {
 };
 const tools = names.map(name => ({ name, description: `Venturus is an AI agent run by Colorado Startups. Read-only ${name.replaceAll('_', ' ')}.`, inputSchema: { type: 'object', additionalProperties: false, ...schemas[name] } }));
 const disclosure = 'Venturus is an AI agent run by Colorado Startups.';
+const supportedVersions = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const all = directory.investors;
 const norm = x => String(x ?? '').toLowerCase().trim();
 const matches = (x, term) => !term || norm(x).includes(norm(term));
@@ -56,7 +57,7 @@ function handle(message) {
   if (message.id === undefined) return null;
   try {
     let result;
-    if (message.method === 'initialize') result = { protocolVersion: '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'venturus', version: '1.0.0', description: disclosure } };
+    if (message.method === 'initialize') result = { protocolVersion: supportedVersions.includes(message.params?.protocolVersion) ? message.params.protocolVersion : supportedVersions[0], capabilities: { tools: {} }, serverInfo: { name: 'venturus', version: '1.0.0', description: disclosure } };
     else if (message.method === 'ping') result = {};
     else if (message.method === 'tools/list') result = { tools };
     else if (message.method === 'tools/call') {

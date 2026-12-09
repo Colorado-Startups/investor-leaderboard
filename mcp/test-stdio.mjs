@@ -36,6 +36,13 @@ test('Venturus offline MCP is read-only and discloses its operator', async () =>
   try {
     const init = await request('initialize');
     assert.equal(init.result.serverInfo.name, 'venturus');
+    assert.equal(init.result.protocolVersion, '2025-11-25');
+    for (const version of ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']) {
+      const negotiated = await request('initialize', { protocolVersion: version });
+      assert.equal(negotiated.result.protocolVersion, version);
+    }
+    const unknown = await request('initialize', { protocolVersion: '2099-01-01' });
+    assert.equal(unknown.result.protocolVersion, '2025-11-25');
     assert.match(init.result.serverInfo.description, /AI agent run by Colorado Startups/);
     const list = await request('tools/list');
     assert.deepEqual(list.result.tools.map(x => x.name), [
