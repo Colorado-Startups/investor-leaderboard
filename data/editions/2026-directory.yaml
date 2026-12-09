@@ -1,0 +1,91 @@
+id: 2026-directory
+title: "Colorado Investor Directory"
+kind: "honorees"
+published: "2026-12-09"
+summary: "Unranked directory of investment firms active in Colorado."
+method: "Names appear alphabetically; no capital totals or community ratings are inferred."
+entries:
+  - investor: 3lines-venture-capital
+    name: "3Lines Venture Capital"
+  - investor: access-venture-partners
+    name: "Access Venture Partners"
+  - investor: ai-capital
+    name: "AI Capital"
+  - investor: alta-partners
+    name: "Alta Partners"
+  - investor: bfg-partners
+    name: "BFG Partners"
+  - investor: bigr-ventures
+    name: "Bigr Ventures"
+  - investor: boomtown-accelerators
+    name: "Boomtown Accelerators"
+  - investor: boulder-ventures
+    name: "Boulder Ventures"
+  - investor: break-trail-ventures
+    name: "Break Trail Ventures"
+  - investor: buoyant-ventures
+    name: "Buoyant Ventures"
+  - investor: colorado-impact-fund
+    name: "Colorado Impact Fund"
+  - investor: deming-center-venture-fund
+    name: "Deming Center Venture Fund"
+  - investor: firebrand-ventures
+    name: "Firebrand Ventures"
+  - investor: firstmile-ventures
+    name: "FirstMile Ventures"
+  - investor: foundry-group
+    name: "Foundry Group"
+  - investor: gan-ventures
+    name: "GAN Ventures"
+  - investor: greenmont-capital
+    name: "Greenmont Capital"
+  - investor: grotech-ventures
+    name: "Grotech Ventures"
+  - investor: howdy-partners
+    name: "Howdy Partners"
+  - investor: ibex-investors
+    name: "Ibex Investors"
+  - investor: iron-gate-capital
+    name: "Iron Gate Capital"
+  - investor: kokopelli-capital
+    name: "Kokopelli Capital"
+  - investor: konvoy-ventures
+    name: "Konvoy Ventures"
+  - investor: liberty-global-ventures
+    name: "Liberty Global Ventures"
+  - investor: manna-tree
+    name: "Manna Tree"
+  - investor: massive-capital-partners
+    name: "Massive Capital Partners"
+  - investor: matchstick-ventures
+    name: "Matchstick Ventures"
+  - investor: mergelane
+    name: "MergeLane"
+  - investor: meritage-funds
+    name: "Meritage Funds"
+  - investor: range-ventures
+    name: "Range Ventures"
+  - investor: rockies-venture-club
+    name: "Rockies Venture Club"
+  - investor: scape-invest
+    name: "SCAPE Invest"
+  - investor: sequel-venture-partners
+    name: "Sequel Venture Partners"
+  - investor: stout-street-capital
+    name: "Stout Street Capital"
+  - investor: tahoma-ventures
+    name: "Tahoma Ventures"
+  - investor: techstars-ventures
+    name: "Techstars Ventures"
+  - investor: telluride-venture-accelerator
+    name: "Telluride Venture Accelerator"
+  - investor: upslope-ventures
+    name: "Upslope Ventures"
+  - investor: v1-vc
+    name: "V1.VC"
+  - investor: west-slope-angels
+    name: "West Slope Angels"
+  - investor: xfactor-ventures
+    name: "XFactor Ventures"
+  - investor: zoma-capital
+    name: "Zoma Capital"

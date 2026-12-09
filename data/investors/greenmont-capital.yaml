@@ -1,0 +1,12 @@
+id: greenmont-capital
+name: "Greenmont Capital"
+website: "https://www.greenmontcapital.com/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Consumer products"
+description: "Boulder venture investor supporting emerging consumer businesses."
+sources:
+  - "https://www.greenmontcapital.com/"

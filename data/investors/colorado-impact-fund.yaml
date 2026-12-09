@@ -1,0 +1,13 @@
+id: colorado-impact-fund
+name: "Colorado Impact Fund"
+website: "https://www.coloradoimpactfund.com/"
+hq_city: "Denver"
+investor_type: "impact-fund"
+stages:
+  - "series-a"
+sectors:
+  - "Clean energy"
+  - "Healthcare"
+description: "Denver impact investor backing scalable Colorado businesses serving their communities."
+sources:
+  - "https://www.coloradoimpactfund.com/"

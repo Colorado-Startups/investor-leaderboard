@@ -1,0 +1,12 @@
+id: konvoy-ventures
+name: "Konvoy Ventures"
+website: "https://konvoy.vc/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Interactive entertainment"
+description: "Denver venture firm backing interactive entertainment and critical industry technology."
+sources:
+  - "https://konvoy.vc/"

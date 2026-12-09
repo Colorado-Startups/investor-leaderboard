@@ -1,0 +1,37 @@
+{
+  "tracks": [
+    {
+      "id": "colorado-capital-deployed",
+      "title": "Colorado-Only Capital Deployed",
+      "kind": "verified",
+      "window_years": 3,
+      "metric": "verified_usd_deployed_into_colorado_headquartered_companies",
+      "currency": "USD",
+      "headquarters_rule": "Only companies headquartered in Colorado at the time of investment qualify; out-of-state investments are excluded.",
+      "collection_month": "March",
+      "collection": "Private D1 form",
+      "verification": "Paul verifies qualifying deployments before ranking.",
+      "announcement": "Early April",
+      "raw_deal_sheets_purge_days_after_publish": 90,
+      "ranking": "Descending verified qualifying USD only; no unverified amounts or out-of-state investments."
+    },
+    {
+      "id": "fan-favorites",
+      "title": "Fan Favorites",
+      "kind": "community-rated",
+      "rating_scale": {"min": 1, "max": 5},
+      "verification": ["Turnstile", "One-click email verification"],
+      "min_verified_ratings": 10,
+      "bayesian": {"m": 10, "prior_mean": 3},
+      "criteria": [
+        {"id": "founder_friendliness", "title": "Founder Friendliness & Terms", "weight": 0.20},
+        {"id": "process_speed", "title": "Speed & Clarity of Process", "weight": 0.15},
+        {"id": "post_invest_support", "title": "Post-Investment Support", "weight": 0.15},
+        {"id": "colorado_commitment", "title": "Colorado Ecosystem Commitment", "weight": 0.15},
+        {"id": "domain_insight", "title": "Domain & Strategic Insight", "weight": 0.15},
+        {"id": "follow_on_network", "title": "Follow-On & Co-Investor Network", "weight": 0.10},
+        {"id": "communication_trust", "title": "Communication & Trust", "weight": 0.10}
+      ]
+    }
+  ]
+}

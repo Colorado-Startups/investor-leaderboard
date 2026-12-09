@@ -1,0 +1,13 @@
+id: buoyant-ventures
+name: "Buoyant Ventures"
+website: "https://www.buoyant.vc/"
+hq_city: "Chicago"
+investor_type: "vc"
+stages:
+  - "seed"
+  - "series-a"
+sectors:
+  - "Climate technology"
+description: "Climate investor with a Denver team member backing resilient industry technologies."
+sources:
+  - "https://www.buoyant.vc/"

@@ -1,0 +1,20 @@
+name: Update investor
+description: Correct a public investor profile with an official source
+labels: [investor]
+body:
+  - type: markdown
+    attributes:
+      value: "🔎 Cite an official firm HTTPS page. Keep private deal details out of this issue."
+  - type: input
+    id: slug
+    attributes:
+      label: Investor record ID
+      placeholder: access-venture-partners
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Correction and official source URL
+    validations:
+      required: true

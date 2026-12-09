@@ -1,0 +1,13 @@
+id: xfactor-ventures
+name: "XFactor Ventures"
+website: "https://www.xfactor.ventures/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "pre-seed"
+  - "seed"
+sectors:
+  - "Technology"
+description: "Early venture fund backing women and mixed gender founding teams."
+sources:
+  - "https://www.xfactor.ventures/"

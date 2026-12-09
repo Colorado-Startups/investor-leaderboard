@@ -1,0 +1,13 @@
+id: zoma-capital
+name: "Zoma Capital"
+website: "https://zomalab.com/zoma-capital/"
+hq_city: "Denver"
+investor_type: "impact-fund"
+stages:
+  - "growth-late"
+sectors:
+  - "Energy"
+  - "Workforce"
+description: "Patient capital investor supporting energy and workforce solutions in Colorado."
+sources:
+  - "https://zomalab.com/zoma-capital/"

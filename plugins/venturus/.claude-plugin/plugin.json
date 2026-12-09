@@ -1,0 +1,11 @@
+{
+  "name": "venturus",
+  "displayName": "Venturus by Colorado Startups",
+  "version": "1.0.0",
+  "description": "Venturus is a read-only AI agent run by Colorado Startups for investor discovery.",
+  "author": {"name": "Colorado Startups", "url": "https://coloradostartups.org"},
+  "homepage": "https://github.com/Colorado-Startups/investor-leaderboard",
+  "repository": "https://github.com/Colorado-Startups/investor-leaderboard",
+  "license": "CC0-1.0",
+  "keywords": ["colorado", "investors", "venturus", "mcp"]
+}

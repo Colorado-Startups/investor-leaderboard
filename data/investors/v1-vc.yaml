@@ -1,0 +1,12 @@
+id: v1-vc
+name: "V1.VC"
+website: "https://v1.vc/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "pre-seed"
+sectors:
+  - "Industrial technology"
+description: "Early venture investor focused on software and industrial innovation."
+sources:
+  - "https://v1.vc/"

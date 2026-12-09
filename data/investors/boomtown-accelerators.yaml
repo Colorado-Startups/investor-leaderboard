@@ -1,0 +1,12 @@
+id: boomtown-accelerators
+name: "Boomtown Accelerators"
+website: "https://boomtownaccelerators.com/"
+hq_city: "Boulder"
+investor_type: "accelerator"
+stages:
+  - "seed"
+sectors:
+  - "Technology"
+description: "Boulder accelerator connecting early technology founders with mentorship and capital."
+sources:
+  - "https://boomtownaccelerators.com/"

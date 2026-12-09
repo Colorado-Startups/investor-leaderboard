@@ -1,0 +1,12 @@
+id: telluride-venture-accelerator
+name: "Telluride Venture Accelerator"
+website: "https://tellurideventurenetwork.com/"
+hq_city: "Telluride"
+investor_type: "accelerator"
+stages:
+  - "seed"
+sectors:
+  - "Regional startups"
+description: "Southwest Colorado accelerator network connecting entrepreneurs to capital and mentors."
+sources:
+  - "https://tellurideventurenetwork.com/"

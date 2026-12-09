@@ -1,0 +1,12 @@
+id: iron-gate-capital
+name: "Iron Gate Capital"
+website: "https://irongatecapital.com/"
+hq_city: "Boulder"
+investor_type: "family-office"
+stages:
+  - "growth-late"
+sectors:
+  - "Cross-sector investments"
+description: "Boulder investment consortium offering access to private company opportunities."
+sources:
+  - "https://irongatecapital.com/"

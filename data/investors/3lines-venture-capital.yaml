@@ -1,0 +1,12 @@
+id: 3lines-venture-capital
+name: "3Lines Venture Capital"
+website: "https://3lines.vc/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Enterprise software"
+description: "Denver venture firm investing in software and emerging technology companies."
+sources:
+  - "https://3lines.vc/"

@@ -1,0 +1,12 @@
+id: meritage-funds
+name: "Meritage Funds"
+website: "https://meritagefunds.com/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "series-a"
+sectors:
+  - "Technology"
+description: "Denver venture firm financing growing technology businesses."
+sources:
+  - "https://meritagefunds.com/"

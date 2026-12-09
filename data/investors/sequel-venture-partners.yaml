@@ -1,0 +1,13 @@
+id: sequel-venture-partners
+name: "Sequel Venture Partners"
+website: "https://www.sequelvc.com/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "series-a"
+sectors:
+  - "Healthcare"
+  - "Enterprise technology"
+description: "Boulder venture firm financing healthcare and enterprise technology founders."
+sources:
+  - "https://www.sequelvc.com/"

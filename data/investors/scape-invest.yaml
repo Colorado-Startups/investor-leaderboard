@@ -1,0 +1,12 @@
+id: scape-invest
+name: "SCAPE Invest"
+website: "https://www.goscape.org/invest"
+hq_city: "Durango"
+investor_type: "accelerator"
+stages:
+  - "seed"
+sectors:
+  - "Regional startups"
+description: "Durango accelerator investment program funding businesses in southwest Colorado."
+sources:
+  - "https://www.goscape.org/invest"

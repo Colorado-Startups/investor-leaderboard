@@ -1,0 +1,13 @@
+id: rockies-venture-club
+name: "Rockies Venture Club"
+website: "https://www.rockiesventureclub.org/"
+hq_city: "Denver"
+investor_type: "angel-group"
+stages:
+  - "seed"
+  - "series-a"
+sectors:
+  - "Cross-sector investments"
+description: "Colorado angel network connecting early founders with local investors."
+sources:
+  - "https://www.rockiesventureclub.org/"
