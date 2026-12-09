@@ -11,10 +11,14 @@ flowchart LR
   D --> R[Verified Colorado-only capital track, when published]
 ```
 
+| Region input | Accepted slugs |
+| --- | --- |
+| `region` | `photon-mountain`, `space-peak`, `fusion-canyon`, `genome-basin`, `aero-plateau`, `therma-mesa`, `elsewhere` |
+
 | Tool | Use |
 | --- | --- |
-| `search_investors` | Filter public profiles by name, sector, city, stage, or type. |
-| `match_investor` | Find stage and sector overlap without claiming investment fit. |
+| `search_investors` | Filter public profiles by name, sector, city, region, stage, or type. |
+| `match_investor` | Find stage, sector, and region overlap without claiming investment fit. |
 | `top_deployers` | Return no ranks until verified qualifying deployment data is published. |
 | `investor_fan_favorites` | Return published aggregates only when the minimum verified rating count is met. |
 | `investor_profile` | Retrieve a single public profile and official sources. |

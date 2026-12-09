@@ -10,6 +10,19 @@ flowchart LR
   R[Verified community ratings] --> B[Bayesian Fan Favorites]
 ```
 
+## 🗺️ Locked Colorado Startups regions
+
+| Region slug | Domain | Coverage |
+| --- | --- | --- |
+| `photon-mountain` | [photonmountain.co](https://photonmountain.co) | Boulder, Golden, Arvada, Denver |
+| `space-peak` | [spacepeak.co](https://spacepeak.co) | Colorado Springs, Fountain |
+| `fusion-canyon` | [fusioncanyon.co](https://fusioncanyon.co) | Fort Collins, Loveland, Windsor |
+| `genome-basin` | [genomebasin.co](https://genomebasin.co) | Fitzsimons / CU Anschutz |
+| `aero-plateau` | [aeroplateau.co](https://aeroplateau.co) | DIA / CASP through Aurora to Centennial Airport |
+| `therma-mesa` | [thermamesa.co](https://thermamesa.co) | Durango / Southwest Colorado |
+
+`elsewhere` is the fallback slug outside the six locked regions.
+
 | 📊 Track | Measure | Publication rule |
 | --- | --- | --- |
 | Colorado-Only Capital Deployed | Verified three-year USD invested into Colorado-headquartered companies. Out-of-state investments are excluded. | March private D1 form, Paul verifies, early April ranking. Raw deal sheets are purged ninety days after publication. |

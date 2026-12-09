@@ -32,6 +32,21 @@ class InvestorTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     catalog.validate_investor(record, 'access-venture-partners.yaml')
 
+    def test_locked_region_slugs(self):
+        expected = {'photon-mountain', 'space-peak', 'fusion-canyon', 'genome-basin', 'aero-plateau', 'therma-mesa', 'elsewhere'}
+        self.assertEqual(catalog.REGION_SLUGS, expected)
+        for slug in sorted(expected):
+            with self.subTest(region=slug):
+                record = copy.deepcopy(self.record)
+                record['region'] = slug
+                self.assertEqual(catalog.validate_investor(record, 'access-venture-partners.yaml'), 'accessvp.com')
+        for bad in ('front-range', '', ['photon-mountain']):
+            with self.subTest(region=bad):
+                record = copy.deepcopy(self.record)
+                record['region'] = bad
+                with self.assertRaises(ValueError):
+                    catalog.validate_investor(record, 'access-venture-partners.yaml')
+
     def test_aggregators_and_official_domain_only(self):
         for host in catalog.AGGREGATORS:
             with self.subTest(host=host):
