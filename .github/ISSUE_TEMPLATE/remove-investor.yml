@@ -1,0 +1,52 @@
+name: Remove investor
+description: Request removal of an investor profile with public evidence
+title: "Remove investor: "
+labels: [investor]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 🧹 Removal intake
+
+        | Required | Rule |
+        | --- | --- |
+        | 🔎 Evidence | Link an official first-party firm page or public record |
+        | 🚫 Privacy | No contact data, private deal sheets, or personal details |
+        | 🧾 Review | A maintainer checks every request before removal |
+  - type: input
+    id: investor-id
+    attributes:
+      label: Investor record ID
+      description: Use the YAML filename without `.yaml`.
+      placeholder: access-venture-partners
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Removal reason
+      options:
+        - No Colorado presence or Colorado investments
+        - Firm closed or wound down
+        - Firm merged or acquired
+        - Duplicate record
+        - Firm requested removal
+        - Other public evidence
+    validations:
+      required: true
+  - type: input
+    id: evidence-url
+    attributes:
+      label: Public evidence URL
+      description: Official firm page or public record over HTTPS.
+      placeholder: https://example.com/news/update
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: One short explanation. Do not include contact data or private deal details.
+      placeholder: The linked page shows the firm closed.
+    validations:
+      required: true

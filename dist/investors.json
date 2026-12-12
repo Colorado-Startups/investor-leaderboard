@@ -1,0 +1,735 @@
+{
+  "edition": "2026-directory",
+  "kind": "honorees",
+  "investors": [
+    {
+      "id": "3lines-venture-capital",
+      "name": "3Lines Venture Capital",
+      "website": "https://3lines.vc/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Enterprise software"
+      ],
+      "description": "Denver venture firm investing in software and emerging technology companies.",
+      "sources": [
+        "https://3lines.vc/"
+      ]
+    },
+    {
+      "id": "access-venture-partners",
+      "name": "Access Venture Partners",
+      "website": "https://www.accessvp.com/",
+      "hq_city": "Westminster",
+      "investor_type": "vc",
+      "stages": [
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Enterprise software",
+        "Cybersecurity"
+      ],
+      "description": "Colorado venture firm backing software and cybersecurity founders at early stages.",
+      "sources": [
+        "https://www.accessvp.com/"
+      ]
+    },
+    {
+      "id": "ai-capital",
+      "name": "AI Capital",
+      "website": "https://www.ai.vc/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "series-a"
+      ],
+      "sectors": [
+        "Applied artificial intelligence"
+      ],
+      "description": "Denver investor focused on enterprise applications of artificial intelligence.",
+      "sources": [
+        "https://www.ai.vc/"
+      ]
+    },
+    {
+      "id": "alta-partners",
+      "name": "Alta Partners",
+      "website": "https://www.altapartners.com/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "series-a"
+      ],
+      "sectors": [
+        "Healthcare"
+      ],
+      "description": "Healthcare venture investor with a Denver presence supporting life sciences founders.",
+      "sources": [
+        "https://www.altapartners.com/"
+      ]
+    },
+    {
+      "id": "bfg-partners",
+      "name": "BFG Partners",
+      "website": "https://bfgpartners.com/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Consumer products"
+      ],
+      "description": "Boulder investment firm supporting emerging consumer product brands.",
+      "sources": [
+        "https://bfgpartners.com/"
+      ]
+    },
+    {
+      "id": "bigr-ventures",
+      "name": "Bigr Ventures",
+      "website": "https://bigrventures.com/",
+      "hq_city": "Boulder",
+      "investor_type": "growth-equity",
+      "stages": [
+        "growth-late"
+      ],
+      "sectors": [
+        "Natural products"
+      ],
+      "description": "Boulder investor providing growth capital to natural products businesses.",
+      "sources": [
+        "https://bigrventures.com/"
+      ]
+    },
+    {
+      "id": "boomtown-accelerators",
+      "name": "Boomtown Accelerators",
+      "website": "https://boomtownaccelerators.com/",
+      "hq_city": "Boulder",
+      "investor_type": "accelerator",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Technology"
+      ],
+      "description": "Boulder accelerator connecting early technology founders with mentorship and capital.",
+      "sources": [
+        "https://boomtownaccelerators.com/"
+      ]
+    },
+    {
+      "id": "boulder-ventures",
+      "name": "Boulder Ventures",
+      "website": "https://www.boulderventures.com/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "series-a"
+      ],
+      "sectors": [
+        "Information technology",
+        "Biotechnology"
+      ],
+      "description": "Boulder venture firm investing in technology and biotechnology businesses.",
+      "sources": [
+        "https://www.boulderventures.com/"
+      ]
+    },
+    {
+      "id": "break-trail-ventures",
+      "name": "Break Trail Ventures",
+      "website": "https://www.breaktrailventures.com/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Technology"
+      ],
+      "description": "Boulder venture firm partnering with founders solving practical industry problems.",
+      "sources": [
+        "https://www.breaktrailventures.com/"
+      ]
+    },
+    {
+      "id": "buoyant-ventures",
+      "name": "Buoyant Ventures",
+      "website": "https://www.buoyant.vc/",
+      "hq_city": "Chicago",
+      "investor_type": "vc",
+      "stages": [
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Climate technology"
+      ],
+      "description": "Climate investor with a Denver team member backing resilient industry technologies.",
+      "sources": [
+        "https://www.buoyant.vc/"
+      ]
+    },
+    {
+      "id": "colorado-impact-fund",
+      "name": "Colorado Impact Fund",
+      "website": "https://www.coloradoimpactfund.com/",
+      "hq_city": "Denver",
+      "investor_type": "impact-fund",
+      "stages": [
+        "series-a"
+      ],
+      "sectors": [
+        "Clean energy",
+        "Healthcare"
+      ],
+      "description": "Denver impact investor backing scalable Colorado businesses serving their communities.",
+      "sources": [
+        "https://www.coloradoimpactfund.com/"
+      ]
+    },
+    {
+      "id": "deming-center-venture-fund",
+      "name": "Deming Center Venture Fund",
+      "website": "https://www.colorado.edu/dcvf/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Emerging businesses"
+      ],
+      "description": "Boulder student venture fund investing in emerging businesses through hands on diligence.",
+      "sources": [
+        "https://www.colorado.edu/dcvf/"
+      ]
+    },
+    {
+      "id": "firebrand-ventures",
+      "name": "Firebrand Ventures",
+      "website": "https://www.firebrandvc.com/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Technology"
+      ],
+      "description": "Seed venture firm supporting founders in emerging startup ecosystems.",
+      "sources": [
+        "https://www.firebrandvc.com/"
+      ]
+    },
+    {
+      "id": "firstmile-ventures",
+      "name": "FirstMile Ventures",
+      "website": "https://www.firstmilevc.com/",
+      "hq_city": "Colorado Springs",
+      "investor_type": "vc",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Technology"
+      ],
+      "description": "Early investor partnering with technology founders in Colorado and Texas.",
+      "sources": [
+        "https://www.firstmilevc.com/"
+      ]
+    },
+    {
+      "id": "foundry-group",
+      "name": "Foundry Group",
+      "website": "https://foundrygroup.com/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "series-b"
+      ],
+      "sectors": [
+        "Technology"
+      ],
+      "description": "Boulder venture firm known for backing growing technology companies.",
+      "sources": [
+        "https://foundrygroup.com/"
+      ]
+    },
+    {
+      "id": "gan-ventures",
+      "name": "GAN Ventures",
+      "website": "https://www.gan.co/engage/ventures/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Technology"
+      ],
+      "description": "Early venture investor connected to an accelerator network.",
+      "sources": [
+        "https://www.gan.co/engage/ventures/"
+      ]
+    },
+    {
+      "id": "greenmont-capital",
+      "name": "Greenmont Capital",
+      "website": "https://www.greenmontcapital.com/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Consumer products"
+      ],
+      "description": "Boulder venture investor supporting emerging consumer businesses.",
+      "sources": [
+        "https://www.greenmontcapital.com/"
+      ]
+    },
+    {
+      "id": "grotech-ventures",
+      "name": "Grotech Ventures",
+      "website": "https://www.grotech.com/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Technology"
+      ],
+      "description": "Early venture investor backing technology companies beyond major coastal hubs.",
+      "sources": [
+        "https://www.grotech.com/"
+      ]
+    },
+    {
+      "id": "howdy-partners",
+      "name": "Howdy Partners",
+      "website": "https://www.howdypartners.com",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Regional technology"
+      ],
+      "description": "Howdy Partners, formerly Greater Colorado Venture Fund, supports founders building companies across Colorado.",
+      "sources": [
+        "https://www.howdypartners.com"
+      ]
+    },
+    {
+      "id": "ibex-investors",
+      "name": "Ibex Investors",
+      "website": "https://www.ibexinvestors.com/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Mobility"
+      ],
+      "description": "Denver investment firm pursuing venture opportunities in mobility and technology.",
+      "sources": [
+        "https://www.ibexinvestors.com/"
+      ]
+    },
+    {
+      "id": "iron-gate-capital",
+      "name": "Iron Gate Capital",
+      "website": "https://irongatecapital.com/",
+      "hq_city": "Boulder",
+      "investor_type": "family-office",
+      "stages": [
+        "growth-late"
+      ],
+      "sectors": [
+        "Cross-sector investments"
+      ],
+      "description": "Boulder investment consortium offering access to private company opportunities.",
+      "sources": [
+        "https://irongatecapital.com/"
+      ]
+    },
+    {
+      "id": "kokopelli-capital",
+      "name": "Kokopelli Capital",
+      "website": "https://kokopelli.vc/",
+      "hq_city": "Denver",
+      "investor_type": "micro-vc",
+      "stages": [
+        "pre-seed",
+        "seed"
+      ],
+      "sectors": [
+        "Technology"
+      ],
+      "description": "Founder led venture firm investing in emerging Rocky Mountain companies.",
+      "sources": [
+        "https://kokopelli.vc/"
+      ]
+    },
+    {
+      "id": "konvoy-ventures",
+      "name": "Konvoy Ventures",
+      "website": "https://konvoy.vc/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Interactive entertainment"
+      ],
+      "description": "Denver venture firm backing interactive entertainment and critical industry technology.",
+      "sources": [
+        "https://konvoy.vc/"
+      ]
+    },
+    {
+      "id": "liberty-global-ventures",
+      "name": "Liberty Global Ventures",
+      "website": "https://www.libertyglobal.com/operations/ventures/",
+      "hq_city": "Denver",
+      "investor_type": "corporate-vc",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Telecommunications technology"
+      ],
+      "description": "Corporate investor with a Denver team backing technologies aligned with its businesses.",
+      "sources": [
+        "https://www.libertyglobal.com/operations/ventures/"
+      ]
+    },
+    {
+      "id": "manna-tree",
+      "name": "Manna Tree",
+      "website": "https://www.mannatreepartners.com/",
+      "hq_city": "Denver",
+      "investor_type": "growth-equity",
+      "stages": [
+        "growth-late"
+      ],
+      "sectors": [
+        "Health and wellness"
+      ],
+      "description": "Investment firm with a Denver office supporting health and wellness brands.",
+      "sources": [
+        "https://www.mannatreepartners.com/"
+      ]
+    },
+    {
+      "id": "massive-capital-partners",
+      "name": "Massive Capital Partners",
+      "website": "https://www.massive.vc/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "seed",
+        "series-b"
+      ],
+      "sectors": [
+        "Deep technology"
+      ],
+      "description": "Boulder investor backing deep technology across space and energy.",
+      "sources": [
+        "https://www.massive.vc/"
+      ]
+    },
+    {
+      "id": "matchstick-ventures",
+      "name": "Matchstick Ventures",
+      "website": "https://www.matchstickventures.com/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Technology"
+      ],
+      "description": "Boulder venture investor backing early technology founders.",
+      "sources": [
+        "https://www.matchstickventures.com/"
+      ]
+    },
+    {
+      "id": "mergelane",
+      "name": "MergeLane",
+      "website": "https://www.mergelane.com/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Technology"
+      ],
+      "description": "Boulder venture fund investing in companies with women in leadership.",
+      "sources": [
+        "https://www.mergelane.com/"
+      ]
+    },
+    {
+      "id": "meritage-funds",
+      "name": "Meritage Funds",
+      "website": "https://meritagefunds.com/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "series-a"
+      ],
+      "sectors": [
+        "Technology"
+      ],
+      "description": "Denver venture firm financing growing technology businesses.",
+      "sources": [
+        "https://meritagefunds.com/"
+      ]
+    },
+    {
+      "id": "range-ventures",
+      "name": "Range Ventures",
+      "website": "https://range.vc/",
+      "hq_city": "Denver",
+      "investor_type": "micro-vc",
+      "stages": [
+        "pre-seed",
+        "seed"
+      ],
+      "sectors": [
+        "Real economy technology"
+      ],
+      "description": "Denver seed fund investing in founders transforming everyday industries.",
+      "sources": [
+        "https://range.vc/"
+      ]
+    },
+    {
+      "id": "rockies-venture-club",
+      "name": "Rockies Venture Club",
+      "website": "https://www.rockiesventureclub.org/",
+      "hq_city": "Denver",
+      "investor_type": "angel-group",
+      "stages": [
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Cross-sector investments"
+      ],
+      "description": "Colorado angel network connecting early founders with local investors.",
+      "sources": [
+        "https://www.rockiesventureclub.org/"
+      ]
+    },
+    {
+      "id": "scape-invest",
+      "name": "SCAPE Invest",
+      "website": "https://www.goscape.org/invest",
+      "hq_city": "Durango",
+      "investor_type": "accelerator",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Regional startups"
+      ],
+      "description": "Durango accelerator investment program funding businesses in southwest Colorado.",
+      "sources": [
+        "https://www.goscape.org/invest"
+      ]
+    },
+    {
+      "id": "sequel-venture-partners",
+      "name": "Sequel Venture Partners",
+      "website": "https://www.sequelvc.com/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "series-a"
+      ],
+      "sectors": [
+        "Healthcare",
+        "Enterprise technology"
+      ],
+      "description": "Boulder venture firm financing healthcare and enterprise technology founders.",
+      "sources": [
+        "https://www.sequelvc.com/"
+      ]
+    },
+    {
+      "id": "stout-street-capital",
+      "name": "Stout Street Capital",
+      "website": "https://stoutstreetcapital.com/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Deep technology"
+      ],
+      "description": "Denver venture investor supporting Rocky Mountain deep technology founders.",
+      "sources": [
+        "https://stoutstreetcapital.com/"
+      ]
+    },
+    {
+      "id": "tahoma-ventures",
+      "name": "Tahoma Ventures",
+      "website": "https://tahomaventures.com/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Technology"
+      ],
+      "description": "Boulder seed investor working with early technology founders.",
+      "sources": [
+        "https://tahomaventures.com/"
+      ]
+    },
+    {
+      "id": "techstars-ventures",
+      "name": "Techstars Ventures",
+      "website": "https://www.techstars.com/venture-capital-fund/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed",
+        "seed"
+      ],
+      "sectors": [
+        "Technology"
+      ],
+      "description": "Venture investment platform financing companies in the Techstars network.",
+      "sources": [
+        "https://www.techstars.com/venture-capital-fund/"
+      ]
+    },
+    {
+      "id": "telluride-venture-accelerator",
+      "name": "Telluride Venture Accelerator",
+      "website": "https://tellurideventurenetwork.com/",
+      "hq_city": "Telluride",
+      "investor_type": "accelerator",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Regional startups"
+      ],
+      "description": "Southwest Colorado accelerator network connecting entrepreneurs to capital and mentors.",
+      "sources": [
+        "https://tellurideventurenetwork.com/"
+      ]
+    },
+    {
+      "id": "upslope-ventures",
+      "name": "Upslope Ventures",
+      "website": "https://www.upslope.vc/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Software",
+        "Aerospace"
+      ],
+      "description": "Denver venture fund backing early software and industrial technology startups.",
+      "sources": [
+        "https://www.upslope.vc/"
+      ]
+    },
+    {
+      "id": "v1-vc",
+      "name": "V1.VC",
+      "website": "https://v1.vc/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed"
+      ],
+      "sectors": [
+        "Industrial technology"
+      ],
+      "description": "Early venture investor focused on software and industrial innovation.",
+      "sources": [
+        "https://v1.vc/"
+      ]
+    },
+    {
+      "id": "west-slope-angels",
+      "name": "West Slope Angels",
+      "website": "https://www.westslopeangels.com/",
+      "hq_city": "Grand Junction",
+      "investor_type": "angel-group",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Regional startups"
+      ],
+      "description": "Angel network connecting western Colorado founders with investors and mentors.",
+      "sources": [
+        "https://www.westslopeangels.com/"
+      ]
+    },
+    {
+      "id": "xfactor-ventures",
+      "name": "XFactor Ventures",
+      "website": "https://www.xfactor.ventures/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed",
+        "seed"
+      ],
+      "sectors": [
+        "Technology"
+      ],
+      "description": "Early venture fund backing women and mixed gender founding teams.",
+      "sources": [
+        "https://www.xfactor.ventures/"
+      ]
+    },
+    {
+      "id": "zoma-capital",
+      "name": "Zoma Capital",
+      "website": "https://zomalab.com/zoma-capital/",
+      "hq_city": "Denver",
+      "investor_type": "impact-fund",
+      "stages": [
+        "growth-late"
+      ],
+      "sectors": [
+        "Energy",
+        "Workforce"
+      ],
+      "description": "Patient capital investor supporting energy and workforce solutions in Colorado.",
+      "sources": [
+        "https://zomalab.com/zoma-capital/"
+      ]
+    }
+  ]
+}

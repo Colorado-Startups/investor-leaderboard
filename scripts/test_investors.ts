@@ -1,0 +1,182 @@
+#!/usr/bin/env node
+// Focused directory and scoring regression tests using Node built-in test runner.
+import assert from "node:assert/strict";
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+
+import {
+  AGGREGATORS,
+  bayesianScore,
+  build,
+  CRITERIA,
+  eligibleFanScore,
+  firstPartyHost,
+  loadYaml,
+  REGION_SLUGS,
+  ROOT,
+  validateEdition,
+  validateInvestor,
+  validateTracks,
+  type InvestorRecord,
+} from "./validate_and_build.ts";
+
+const sampleRecord = loadYaml(join(ROOT, "data/investors/access-venture-partners.yaml"));
+const tracksDoc = JSON.parse(readFileSync(join(ROOT, "rubric/tracks.json"), "utf8")) as Record<string, unknown>;
+
+function clone<T>(value: T): T {
+  return structuredClone(value);
+}
+
+test("catalog build and schema validation (42+ firms)", () => {
+  const count = build(ROOT, { check: true });
+  assert.ok(count >= 42, `expected at least 42 investors, got ${count}`);
+  assert.equal(validateInvestor(sampleRecord, "access-venture-partners.yaml"), "accessvp.com");
+
+  const badCases: Array<[string, unknown]> = [
+    ["investor_type", "unknown"],
+    ["stages", ["late"]],
+    ["check_size", "unsupported"],
+    ["aum_range", "unsupported"],
+    ["description", "Bad 3-year claim."],
+  ];
+  for (const [field, bad] of badCases) {
+    const record = clone(sampleRecord);
+    record[field] = bad;
+    assert.throws(() => validateInvestor(record, "access-venture-partners.yaml"), Error, field);
+  }
+});
+
+test("locked region slugs", () => {
+  const expected = new Set([
+    "photon-mountain",
+    "space-peak",
+    "fusion-canyon",
+    "genome-basin",
+    "aero-plateau",
+    "therma-mesa",
+    "elsewhere",
+  ]);
+  assert.deepEqual(REGION_SLUGS, expected);
+  for (const slug of [...expected].sort()) {
+    const record = clone(sampleRecord);
+    record.region = slug;
+    assert.equal(validateInvestor(record, "access-venture-partners.yaml"), "accessvp.com");
+  }
+  for (const bad of ["front-range", "", ["photon-mountain"]]) {
+    const record = clone(sampleRecord);
+    record.region = bad;
+    assert.throws(() => validateInvestor(record, "access-venture-partners.yaml"), Error);
+  }
+});
+
+test("aggregators forbidden and official domain only", () => {
+  for (const host of AGGREGATORS) {
+    const record = clone(sampleRecord);
+    record.sources = [`https://research.${host}/firm`];
+    assert.throws(() => validateInvestor(record, "access-venture-partners.yaml"), Error, host);
+  }
+  const wrongDomain = clone(sampleRecord);
+  wrongDomain.sources = ["https://some-other-firm.invalid/"];
+  assert.throws(() => validateInvestor(wrongDomain, "access-venture-partners.yaml"), Error);
+  assert.throws(() => firstPartyHost("http://www.accessvp.com/"), Error);
+});
+
+test("duplicate website host is rejected", () => {
+  const normalized = firstPartyHost("https://www.accessvp.com/another-page");
+  assert.equal(normalized, firstPartyHost(sampleRecord.website));
+
+  const folder = mkdtempSync(join(tmpdir(), "investor-dup-"));
+  try {
+    cpSync(join(ROOT, "data"), join(folder, "data"), { recursive: true });
+    cpSync(join(ROOT, "rubric"), join(folder, "rubric"), { recursive: true });
+    const targetPath = join(folder, "data/investors/ai-capital.yaml");
+    const updated = readFileSync(targetPath, "utf8").replaceAll(
+      "https://www.ai.vc/",
+      "https://accessvp.com/another-page",
+    );
+    writeFileSync(targetPath, updated, "utf8");
+    assert.throws(() => build(folder, { check: true }), /duplicate investor website/);
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+});
+
+test("--check fails when dist bundles are missing or stale", () => {
+  const folder = mkdtempSync(join(tmpdir(), "investor-dist-check-"));
+  try {
+    cpSync(join(ROOT, "data"), join(folder, "data"), { recursive: true });
+    cpSync(join(ROOT, "rubric"), join(folder, "rubric"), { recursive: true });
+    assert.throws(() => build(folder, { check: true }), /missing dist\/investors\.json/);
+
+    build(folder, { check: false });
+    assert.ok(build(folder, { check: true }) >= 42);
+
+    writeFileSync(join(folder, "dist/stats.json"), "{}\n", "utf8");
+    assert.throws(() => build(folder, { check: true }), /stale dist\/stats\.json/);
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+});
+
+test("Colorado-only capital metadata", () => {
+  validateTracks(tracksDoc);
+  const tracks = tracksDoc.tracks as Array<Record<string, unknown>>;
+  const capital = tracks[0]!;
+  assert.equal(capital.window_years, 3);
+  assert.match(String(capital.headquarters_rule), /out-of-state investments are excluded/);
+  assert.equal(capital.raw_deal_sheets_purge_days_after_publish, 90);
+
+  const altered = clone(tracksDoc);
+  (altered.tracks as Array<Record<string, unknown>>)[0]!.headquarters_rule = "All investments qualify.";
+  assert.throws(() => validateTracks(altered), Error);
+});
+
+test("seven criteria weights total exactly 1.00", () => {
+  const tracks = tracksDoc.tracks as Array<Record<string, unknown>>;
+  const fan = tracks[1]!;
+  const criteria = fan.criteria as Array<{ weight: number }>;
+  assert.equal(criteria.length, 7);
+  const sumBp = criteria.reduce((acc, item) => acc + Math.round(item.weight * 100), 0);
+  assert.equal(sumBp, 100);
+
+  const altered = clone(tracksDoc);
+  ((altered.tracks as Array<Record<string, unknown>>)[1]!.criteria as Array<{ weight: number }>)[0]!.weight = 0.21;
+  assert.throws(() => validateTracks(altered), Error);
+});
+
+test("Bayesian smoothing and minimum verified rating threshold", () => {
+  assert.equal(bayesianScore([]), 3);
+  assert.equal(bayesianScore(Array.from({ length: 10 }, () => 5)), 4);
+  assert.ok(bayesianScore(Array.from({ length: 9 }, () => 5)) < 4);
+
+  const fan = (tracksDoc.tracks as Array<Record<string, unknown>>)[1]!;
+  assert.equal(fan.min_verified_ratings, 10);
+  assert.throws(() => bayesianScore([6]), Error);
+
+  const perfect: Record<string, number> = {};
+  for (const key of Object.keys(CRITERIA)) {
+    perfect[key] = 5;
+  }
+  assert.equal(eligibleFanScore(Array.from({ length: 9 }, () => perfect), tracksDoc), null);
+  assert.equal(eligibleFanScore(Array.from({ length: 10 }, () => perfect), tracksDoc), 4);
+
+  const altered = { ...perfect, founder_friendliness: 1 };
+  const score = eligibleFanScore(Array.from({ length: 10 }, () => altered), tracksDoc);
+  assert.ok(score !== null && Math.abs(score - 3.6) < 1e-9);
+});
+
+test("initial directory cannot publish ranks", () => {
+  const investorsDir = join(ROOT, "data/investors");
+  const records: Record<string, InvestorRecord> = {};
+  for (const file of readdirSync(investorsDir)) {
+    if (!file.endsWith(".yaml")) continue;
+    const record = loadYaml(join(investorsDir, file)) as unknown as InvestorRecord;
+    records[record.id] = record;
+  }
+  const edition = loadYaml(join(ROOT, "data/editions/2026-directory.yaml"));
+  validateEdition(edition, records);
+  (edition.entries as Array<Record<string, unknown>>)[0]!.rank = 1;
+  assert.throws(() => validateEdition(edition, records), Error);
+});

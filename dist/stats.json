@@ -1,0 +1,20 @@
+{
+  "edition": "2026-directory",
+  "kind": "honorees",
+  "total": 42,
+  "by_type": {
+    "accelerator": 3,
+    "angel-group": 2,
+    "corporate-vc": 1,
+    "family-office": 1,
+    "growth-equity": 2,
+    "impact-fund": 2,
+    "micro-vc": 2,
+    "vc": 29
+  },
+  "tracks": [
+    "colorado-capital-deployed",
+    "fan-favorites"
+  ],
+  "fan_favorites_status": "collecting"
+}
