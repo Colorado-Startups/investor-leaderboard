@@ -40,10 +40,10 @@ flowchart LR
 
 | Mode | Connection | Availability |
 | --- | --- | --- |
-| Remote | `https://coloradostartups.org/mcp/venturus` | Live keyless Streamable HTTP (published in the official MCP Registry). |
-| Local Offline | `python3 -I scripts/validate_and_build.py && node mcp/stdio-server.mjs` | Available now over stdio. |
+| Remote | `https://coloradostartups.org/mcp/venturus` | Planned Streamable HTTP target (not deployed by this repository yet; pending Cloudflare Worker rollout). |
+| Local Offline | `node mcp/stdio-server.ts` | Available now over stdio against tracked `dist/investors.json`. |
 
-| Desktop app | Connect card for a deployed remote endpoint |
+| Desktop app | Planned remote connect card (once deployed) |
 | --- | --- |
 | Claude | Claude Code: `claude mcp add --transport http venturus https://coloradostartups.org/mcp/venturus`; Claude Desktop: add a custom MCP connector with that URL. |
 | OpenCode | `opencode mcp add venturus --url https://coloradostartups.org/mcp/venturus`, or in `opencode.jsonc` under `mcp.servers`: `{"mcp":{"servers":{"venturus":{"type":"remote","url":"https://coloradostartups.org/mcp/venturus","oauth":false}}}}`. |
@@ -53,7 +53,7 @@ flowchart LR
 | Copilot Desktop | VS Code `.vscode/mcp.json`: `{"servers":{"venturus":{"type":"http","url":"https://coloradostartups.org/mcp/venturus"}}}`. Copilot Global `~/.copilot/mcp-config.json`: `{"mcpServers":{"venturus":{"type":"http","url":"https://coloradostartups.org/mcp/venturus"}}}`. |
 | Gemini Desktop | `gemini mcp add -t http venturus https://coloradostartups.org/mcp/venturus`, or `{"mcpServers":{"venturus":{"httpUrl":"https://coloradostartups.org/mcp/venturus"}}}` in `~/.gemini/settings.json`. |
 
-For local stdio, point any compatible app to `node` with the absolute path to `mcp/stdio-server.mjs` and this repository as working directory. The server reads generated `dist/investors.json`; the directory and initial aggregates contain no rankings. Venturus is an AI agent run by Colorado Startups in both modes.
+For local stdio today, point any compatible app to `node` with the absolute path to `mcp/stdio-server.ts` and this repository as working directory. The server reads tracked `dist/investors.json`; the directory and initial aggregates contain no rankings. Venturus is an AI agent run by Colorado Startups in both modes.
 
 ## 🧭 Public data and project board
 
@@ -65,12 +65,13 @@ For local stdio, point any compatible app to `node` with the absolute path to `m
 | [Contributing](CONTRIBUTING.md) | Suggest a firm or correct a public fact. |
 
 ```sh
-python3 -I tools/checks.py --self-test
-python3 -I tools/checks.py
-python3 -I scripts/validate_and_build.py --check
-python3 -I scripts/test_investors.py
-python3 -I scripts/validate_and_build.py
-node --test mcp/test-stdio.mjs
+npx tsc --noEmit
+node tools/checks.ts --self-test
+node tools/checks.ts
+node scripts/validate_and_build.ts --self-test
+node scripts/validate_and_build.ts --check
+node --test scripts/test_investors.ts
+node --test mcp/test-stdio.ts
 ```
 
-The first four commands validate inputs; the build emits ignored `dist/investors.json` and `dist/stats.json`. No private forms, raw deal sheets, personal contact data, or keys belong here. Directory inclusion does not claim a recent investment or endorsement.
+The check commands validate inputs and verify tracked `dist/investors.json` and `dist/stats.json` are up to date; run `node scripts/validate_and_build.ts` to rebuild `dist/` after investor data edits. No private forms, raw deal sheets, personal contact data, or keys belong here. Directory inclusion does not claim a recent investment or endorsement.

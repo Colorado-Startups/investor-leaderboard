@@ -12,7 +12,7 @@ flowchart LR
 | 🔎 Check | Find the firm's official HTTPS website and confirm a Colorado connection. |
 | 📝 Edit | Add or update a single `data/investors/*.yaml` record with an original, single-sentence description. Cite the official firm website in `sources`. Omit unknown optional fields. |
 | 📚 Sync | Keep the initial edition alphabetical and include every firm without a rank. |
-| ✅ Run | `python3 -I tools/checks.py && python3 -I scripts/validate_and_build.py --check && python3 -I scripts/test_investors.py`. |
+| ✅ Run | `npx tsc --noEmit && node tools/checks.ts && node scripts/validate_and_build.ts --check && node --test scripts/test_investors.ts`. |
 | 🔐 Protect | Do not add contact data, personal details, raw deals, application records, or keys. |
 
-Venturus is an AI agent run by Colorado Startups. Its remote registry URL is planned; local stdio tools run against generated public bundles. Sign off commits with `git commit -s` and disclose agent assistance in a pull request.
+Venturus is an AI agent run by Colorado Startups. Its remote registry URL is planned (not deployed by this repository yet); local stdio tools run against tracked public bundles in `dist/`. Sign off commits with `git commit -s` and disclose agent assistance in a pull request.

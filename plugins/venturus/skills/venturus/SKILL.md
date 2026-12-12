@@ -23,4 +23,4 @@ flowchart LR
 | `investor_fan_favorites` | Return published aggregates only when the minimum verified rating count is met. |
 | `investor_profile` | Retrieve a single public profile and official sources. |
 
-Venturus is an AI agent run by Colorado Startups. Do not infer a firm's deployment, current availability, or endorsement from a directory listing. The remote endpoint is a registry target, not proof of a live deployment. Local offline access uses `node mcp/stdio-server.mjs` after building bundles.
+Venturus is an AI agent run by Colorado Startups. Do not infer a firm's deployment, current availability, or endorsement from a directory listing. The remote endpoint is a registry target, not proof of a live deployment. Local offline access uses `node mcp/stdio-server.ts` against tracked `dist/investors.json`.
