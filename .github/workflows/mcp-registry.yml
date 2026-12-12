@@ -14,7 +14,6 @@ name: mcp-registry
 # Fires on a push to main that changes server.json, and on dispatch. It publishes only from
 # main, so a dispatch from a branch validates and stops. The registry keeps each version once:
 # bump server.json and the deployed server together before publication.
-# The remote is not live until a separate deployment is verified.
 #
 # Check the listing after a run:
 #   curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Colorado-Startups/venturus"
@@ -92,7 +91,7 @@ jobs:
           if status=$(curl --silent --show-error --max-time 15 --output "$body" --write-out '%{http_code}' \
             --header 'Content-Type: application/json' \
             --header 'Accept: application/json, text/event-stream' \
-            --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"venturus-registry-health","version":"1.0.0"}}}' \
+            --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"venturus-registry-health","version":"1.0.0"}}}' \
             https://coloradostartups.org/mcp/venturus) && [ "$status" = 200 ] && node - "$body" <<'NODE'
           const { readFileSync } = require("node:fs");
           const body = readFileSync(process.argv[2], "utf8");

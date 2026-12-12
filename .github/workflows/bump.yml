@@ -1,0 +1,60 @@
+name: Bump Upstream Leaderbeard
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 15 * * 1"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check latest Colorado-Startups/leaderbeard main commit
+        id: check
+        run: |
+          LATEST=$(gh api repos/Colorado-Startups/leaderbeard/commits/main --jq '.sha')
+          if [[ ! "$LATEST" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Invalid upstream SHA: $LATEST" >&2
+            exit 1
+          fi
+          CURRENT=$(node -e "console.log(JSON.parse(require('fs').readFileSync('product.lock','utf8')).commit)")
+          echo "latest=$LATEST" >> "$GITHUB_OUTPUT"
+          echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
+          SHORT="${LATEST:0:7}"
+          OPEN_PRS=$(gh pr list --state open --search "chore(lock): bump upstream leaderbeard to $SHORT in:title" --json number --jq 'length')
+          if [ "$LATEST" != "$CURRENT" ] && [ "$OPEN_PRS" = "0" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Update product.lock and open draft PR
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          BRANCH="chore/bump-leaderbeard-${GITHUB_RUN_NUMBER}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          node -e '
+            const fs = require("node:fs");
+            const lock = JSON.parse(fs.readFileSync("product.lock", "utf8"));
+            lock.commit = process.env.LATEST;
+            lock.updatedAt = new Date().toISOString();
+            fs.writeFileSync("product.lock", JSON.stringify(lock, null, 2) + "\n");
+          '
+          git add product.lock
+          git commit -s -m "chore(lock): bump upstream leaderbeard to ${LATEST:0:7}"
+          git push origin "$BRANCH"
+          gh pr create --draft --title "chore(lock): bump upstream leaderbeard to ${LATEST:0:7}" --body "Updates \`product.lock\` to \`Colorado-Startups/leaderbeard@${LATEST}\`."
+        env:
+          LATEST: ${{ steps.check.outputs.latest }}
+          GH_TOKEN: ${{ github.token }}

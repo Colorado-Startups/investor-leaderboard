@@ -4,7 +4,8 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "lib": [
-      "ES2023"
+      "ES2023",
+      "DOM"
     ],
     "types": [
       "node"
@@ -23,6 +24,8 @@
   "include": [
     "mcp/**/*.ts",
     "scripts/**/*.ts",
-    "tools/**/*.ts"
+    "tools/**/*.ts",
+    "worker/src/**/*.ts",
+    "worker/test/**/*.ts"
   ]
 }

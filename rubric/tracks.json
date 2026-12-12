@@ -1,4 +1,9 @@
 {
+  "keeper": {
+    "id": "venturus",
+    "name": "Venturus",
+    "disclosure": "Venturus is an AI agent run by Colorado Startups."
+  },
   "tracks": [
     {
       "id": "colorado-capital-deployed",
@@ -19,18 +24,100 @@
       "id": "fan-favorites",
       "title": "Fan Favorites",
       "kind": "community-rated",
-      "rating_scale": {"min": 1, "max": 5},
-      "verification": ["Turnstile", "One-click email verification"],
-      "min_verified_ratings": 10,
-      "bayesian": {"m": 10, "prior_mean": 3},
+      "rating_scale": {
+        "min": 1,
+        "max": 5
+      },
+      "verification": [
+        "Turnstile",
+        "One-click email verification"
+      ],
+      "min_verified_ratings": 5,
+      "min_public": 5,
+      "half_life_months": 24,
+      "visibility_default": "top-public",
+      "bayesian": {
+        "m": 10,
+        "prior_mean": 3.0
+      },
       "criteria": [
-        {"id": "founder_friendliness", "title": "Founder Friendliness & Terms", "weight": 0.20},
-        {"id": "process_speed", "title": "Speed & Clarity of Process", "weight": 0.15},
-        {"id": "post_invest_support", "title": "Post-Investment Support", "weight": 0.15},
-        {"id": "colorado_commitment", "title": "Colorado Ecosystem Commitment", "weight": 0.15},
-        {"id": "domain_insight", "title": "Domain & Strategic Insight", "weight": 0.15},
-        {"id": "follow_on_network", "title": "Follow-On & Co-Investor Network", "weight": 0.10},
-        {"id": "communication_trust", "title": "Communication & Trust", "weight": 0.10}
+        {
+          "id": "founder_friendliness",
+          "title": "Founder Friendliness & Terms",
+          "weight": 0.20
+        },
+        {
+          "id": "process_speed",
+          "title": "Speed & Clarity of Process",
+          "weight": 0.15
+        },
+        {
+          "id": "post_invest_support",
+          "title": "Post-Investment Support",
+          "weight": 0.15
+        },
+        {
+          "id": "colorado_commitment",
+          "title": "Colorado Ecosystem Commitment",
+          "weight": 0.15
+        },
+        {
+          "id": "domain_insight",
+          "title": "Domain & Strategic Insight",
+          "weight": 0.15
+        },
+        {
+          "id": "follow_on_network",
+          "title": "Follow-On & Co-Investor Network",
+          "weight": 0.10
+        },
+        {
+          "id": "communication_trust",
+          "title": "Communication & Trust",
+          "weight": 0.10
+        }
+      ],
+      "tiers": [
+        {
+          "id": "peak-backer",
+          "label": "Peak Backer",
+          "min": 4.3,
+          "max": 5.0,
+          "tone": "positive",
+          "public_default": true
+        },
+        {
+          "id": "basecamp-ally",
+          "label": "Basecamp Ally",
+          "min": 3.6,
+          "max": 4.29,
+          "tone": "positive",
+          "public_default": true
+        },
+        {
+          "id": "trail-partner",
+          "label": "Trail Partner",
+          "min": 2.8,
+          "max": 3.59,
+          "tone": "neutral",
+          "public_default": true
+        },
+        {
+          "id": "rocky-path",
+          "label": "Rocky Path",
+          "min": 2.0,
+          "max": 2.79,
+          "tone": "caution",
+          "public_default": false
+        },
+        {
+          "id": "greedy-goblin",
+          "label": "Greedy Goblin",
+          "min": 1.0,
+          "max": 1.99,
+          "tone": "caution",
+          "public_default": false
+        }
       ]
     }
   ]

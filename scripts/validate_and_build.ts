@@ -120,7 +120,21 @@ export interface TrackCriterion {
   weight: number;
 }
 
+export interface TrackTier {
+  id: string;
+  label: string;
+  min: number;
+  max: number;
+  tone: string;
+  public_default: boolean;
+}
+
 export interface TracksDoc {
+  keeper?: {
+    id: string;
+    name: string;
+    disclosure: string;
+  };
   tracks: [
     {
       id: string;
@@ -138,9 +152,13 @@ export interface TracksDoc {
       id: string;
       rating_scale: { min: number; max: number };
       min_verified_ratings: number;
+      min_public: number;
+      half_life_months: number;
+      visibility_default: string;
       bayesian: { m: number; prior_mean: number };
       verification: string[];
       criteria: TrackCriterion[];
+      tiers: TrackTier[];
     },
   ];
 }
@@ -401,13 +419,24 @@ export function validateTracks(tracks: unknown): TracksDoc {
     "Colorado-only capital policy changed",
   );
 
+  const EXPECTED_TIERS = [
+    ["peak-backer", "Peak Backer", 4.3, 5.0, "positive", true],
+    ["basecamp-ally", "Basecamp Ally", 3.6, 4.29, "positive", true],
+    ["trail-partner", "Trail Partner", 2.8, 3.59, "neutral", true],
+    ["rocky-path", "Rocky Path", 2.0, 2.79, "caution", false],
+    ["greedy-goblin", "Greedy Goblin", 1.0, 1.99, "caution", false],
+  ] as const;
+
   need(
     fans.id === "fan-favorites" &&
       isPlainObject(fans.rating_scale) &&
       Object.keys(fans.rating_scale).length === 2 &&
       fans.rating_scale.min === 1 &&
       fans.rating_scale.max === 5 &&
-      fans.min_verified_ratings === 10 &&
+      fans.min_verified_ratings === 5 &&
+      fans.min_public === 5 &&
+      fans.half_life_months === 24 &&
+      fans.visibility_default === "top-public" &&
       isPlainObject(fans.bayesian) &&
       Object.keys(fans.bayesian).length === 2 &&
       fans.bayesian.m === 10 &&
@@ -418,6 +447,23 @@ export function validateTracks(tracks: unknown): TracksDoc {
       fans.verification[1] === "One-click email verification",
     "rating policy changed",
   );
+
+  const tiers = fans.tiers;
+  need(Array.isArray(tiers) && tiers.length === EXPECTED_TIERS.length, "five rating tiers required");
+  for (let i = 0; i < EXPECTED_TIERS.length; i += 1) {
+    const tier = tiers[i];
+    const [id, label, min, max, tone, publicDefault] = EXPECTED_TIERS[i]!;
+    need(
+      isPlainObject(tier) &&
+        tier.id === id &&
+        tier.label === label &&
+        tier.min === min &&
+        tier.max === max &&
+        tier.tone === tone &&
+        tier.public_default === publicDefault,
+      "rating tier policy changed",
+    );
+  }
 
   const criteria = fans.criteria;
   need(Array.isArray(criteria) && criteria.length === Object.keys(CRITERIA).length, "seven criteria required");
@@ -529,7 +575,7 @@ export function validateFans(fans: unknown): void {
       Object.keys(fans).length === 4 &&
       fans.edition === "2026-directory" &&
       fans.status === "collecting" &&
-      fans.min_ratings === 10 &&
+      fans.min_ratings === 5 &&
       Array.isArray(fans.entries) &&
       fans.entries.length === 0,
     "initial aggregate must contain no inferred scores",
