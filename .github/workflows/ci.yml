@@ -1,6 +1,7 @@
 name: ci
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches: [main]
 permissions:
@@ -21,4 +22,5 @@ jobs:
         node scripts/validate_and_build.ts --check
         node --test scripts/test_investors.ts
         node --test mcp/test-stdio.ts
+        node --test worker/test/worker.test.ts
       standard: bash tools/secret_scan.sh

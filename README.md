@@ -26,7 +26,7 @@ flowchart LR
 | 📊 Track | Measure | Publication rule |
 | --- | --- | --- |
 | Colorado-Only Capital Deployed | Verified three-year USD invested into Colorado-headquartered companies. Out-of-state investments are excluded. | March private D1 form, Paul verifies, early April ranking. Raw deal sheets are purged ninety days after publication. |
-| Fan Favorites | Seven founder and community criteria, each rated from one to five. | Turnstile and one-click email verification. Bayesian prior of three with `m = 10`; at least ten verified ratings before an aggregate is eligible. |
+| Fan Favorites | Seven founder and community criteria, each rated from one to five. | Turnstile and one-click email verification. Bayesian prior `C = 3.0` with `m = 10`, `24`-month half-life decay, `N >= 5` public quorum, and `top-public` 5-tier rubric (`Peak Backer` to `Greedy Goblin`). |
 
 | Edition | Firms | Status |
 | --- | ---: | --- |
@@ -40,7 +40,7 @@ flowchart LR
 
 | Mode | Connection | Availability |
 | --- | --- | --- |
-| Remote | `https://coloradostartups.org/mcp/venturus` | Planned Streamable HTTP target (not deployed by this repository yet; pending Cloudflare Worker rollout). |
+| Remote | `https://coloradostartups.org/mcp/venturus` | Cloudflare Worker in `worker/` serving dual-spec Streamable HTTP (`2026-07-28` `server/discover` and `2025-06-18` `initialize`). |
 | Local Offline | `node mcp/stdio-server.ts` | Available now over stdio against tracked `dist/investors.json`. |
 
 | Desktop app | Planned remote connect card (once deployed) |
@@ -72,6 +72,7 @@ node scripts/validate_and_build.ts --self-test
 node scripts/validate_and_build.ts --check
 node --test scripts/test_investors.ts
 node --test mcp/test-stdio.ts
+node --test worker/test/worker.test.ts
 ```
 
 The check commands validate inputs and verify tracked `dist/investors.json` and `dist/stats.json` are up to date; run `node scripts/validate_and_build.ts` to rebuild `dist/` after investor data edits. No private forms, raw deal sheets, personal contact data, or keys belong here. Directory inclusion does not claim a recent investment or endorsement.

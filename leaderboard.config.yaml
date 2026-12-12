@@ -1,0 +1,44 @@
+schemaVersion: 1
+slug: "investors"
+communityName: "Colorado Investor Leaderboard"
+topic: "investors"
+siteUrl: "https://coloradostartups.org/investors/"
+keeperName: "Venturus"
+coreRegisterOnly: false
+
+proof:
+  metricName: "3-Year Verified Colorado-HQ Capital Deployed"
+  unit: "usd"
+  rollingYears: 3
+  intakeMonth: "March"
+  revealMonth: "April"
+  rawPurgeDays: 90
+
+karma:
+  priorMean: 3.0
+  bayesianM: 10
+  halfLifeMonths: 24
+  minPublicRatings: 5
+  visibilityMode: "top-public"
+  criteria:
+    - id: "founder_friendliness"
+      label: "Founder Friendliness & Terms"
+      weight: 0.20
+    - id: "process_speed"
+      label: "Speed & Clarity of Process"
+      weight: 0.15
+    - id: "post_invest_support"
+      label: "Post-Investment Support"
+      weight: 0.15
+    - id: "colorado_commitment"
+      label: "Colorado Ecosystem Commitment"
+      weight: 0.15
+    - id: "domain_insight"
+      label: "Domain & Strategic Insight"
+      weight: 0.15
+    - id: "follow_on_network"
+      label: "Follow-On & Co-Investor Network"
+      weight: 0.10
+    - id: "communication_trust"
+      label: "Communication & Trust"
+      weight: 0.10

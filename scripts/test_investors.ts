@@ -146,20 +146,26 @@ test("seven criteria weights total exactly 1.00", () => {
   assert.throws(() => validateTracks(altered), Error);
 });
 
-test("Bayesian smoothing and minimum verified rating threshold", () => {
+test("Bayesian smoothing, 5-tier rubric, and minimum public quorum (N >= 5)", () => {
   assert.equal(bayesianScore([]), 3);
   assert.equal(bayesianScore(Array.from({ length: 10 }, () => 5)), 4);
   assert.ok(bayesianScore(Array.from({ length: 9 }, () => 5)) < 4);
 
   const fan = (tracksDoc.tracks as Array<Record<string, unknown>>)[1]!;
-  assert.equal(fan.min_verified_ratings, 10);
+  assert.equal(fan.min_verified_ratings, 5);
+  assert.equal(fan.min_public, 5);
+  assert.equal(fan.half_life_months, 24);
+  assert.equal(fan.visibility_default, "top-public");
+  assert.equal((fan.tiers as unknown[]).length, 5);
   assert.throws(() => bayesianScore([6]), Error);
 
   const perfect: Record<string, number> = {};
   for (const key of Object.keys(CRITERIA)) {
     perfect[key] = 5;
   }
-  assert.equal(eligibleFanScore(Array.from({ length: 9 }, () => perfect), tracksDoc), null);
+  assert.equal(eligibleFanScore(Array.from({ length: 4 }, () => perfect), tracksDoc), null);
+  const fivePerfect = eligibleFanScore(Array.from({ length: 5 }, () => perfect), tracksDoc);
+  assert.ok(fivePerfect !== null && Math.abs(fivePerfect - 55 / 15) < 1e-9);
   assert.equal(eligibleFanScore(Array.from({ length: 10 }, () => perfect), tracksDoc), 4);
 
   const altered = { ...perfect, founder_friendliness: 1 };

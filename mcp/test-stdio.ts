@@ -21,7 +21,9 @@ interface JsonRpcReply {
   result?: {
     isError?: boolean;
     protocolVersion?: string;
-    serverInfo?: { name: string; version: string; description: string };
+    supportedVersions?: string[];
+    instructions?: string;
+    serverInfo?: { id?: string; name: string; title?: string; version: string; description: string };
     tools?: Array<{
       name: string;
       inputSchema: { properties: { region?: { enum: string[] } } };
@@ -152,17 +154,24 @@ function startServer(serverPath = "mcp/stdio-server.ts") {
 test("Venturus offline MCP is read-only and discloses its operator", async (t) => {
   const server = startServer();
   try {
-    const init = await server.request("initialize");
-    assert.equal(init.result?.serverInfo?.name, "venturus");
-    assert.equal(init.result?.protocolVersion, "2025-11-25");
+    const disc = await server.request("server/discover");
+    assert.ok(disc.result?.supportedVersions?.includes("2026-07-28"));
+    assert.ok(disc.result?.supportedVersions?.includes("2025-06-18"));
+    assert.equal(disc.result?.serverInfo?.id, "io.github.Colorado-Startups/venturus");
+    assert.match(disc.result?.instructions ?? "", /Venturus is an AI agent run by Colorado Startups/);
 
-    for (const version of ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]) {
+    const init = await server.request("initialize");
+    assert.equal(init.result?.serverInfo?.id, "io.github.Colorado-Startups/venturus");
+    assert.equal(init.result?.serverInfo?.name, "venturus");
+    assert.equal(init.result?.protocolVersion, "2025-06-18");
+
+    for (const version of ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]) {
       const negotiated = await server.request("initialize", { protocolVersion: version });
       assert.equal(negotiated.result?.protocolVersion, version);
     }
 
     const unknown = await server.request("initialize", { protocolVersion: "2099-01-01" });
-    assert.equal(unknown.result?.protocolVersion, "2025-11-25");
+    assert.equal(unknown.result?.protocolVersion, "2025-06-18");
     assert.match(init.result?.serverInfo?.description ?? "", /AI agent run by Colorado Startups/);
 
     const list = await server.request("tools/list");

@@ -14,7 +14,7 @@
     "validate:self-test": "node scripts/validate_and_build.ts --self-test",
     "validate": "node scripts/validate_and_build.ts --check",
     "build": "node scripts/validate_and_build.ts",
-    "test": "node --test scripts/test_investors.ts mcp/test-stdio.ts"
+    "test": "node --test scripts/test_investors.ts mcp/test-stdio.ts worker/test/worker.test.ts"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

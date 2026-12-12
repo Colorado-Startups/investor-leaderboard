@@ -3,7 +3,10 @@
 
 export const DISCLOSURE = "Venturus is an AI agent run by Colorado Startups." as const;
 
+export const SERVER_ID = "io.github.Colorado-Startups/venturus" as const;
+
 export const SUPPORTED_PROTOCOL_VERSIONS = [
+  "2026-07-28",
   "2025-11-25",
   "2025-06-18",
   "2025-03-26",
@@ -62,6 +65,11 @@ export interface FanFavoritesSeed {
   readonly entries: readonly unknown[];
 }
 
+export interface ProofStandingsSeed {
+  readonly status: string;
+  readonly entries: readonly unknown[];
+}
+
 export interface ToolSchema {
   readonly type: "object";
   readonly additionalProperties: false;
@@ -72,6 +80,12 @@ export interface ToolSchema {
 export interface ToolDefinition {
   readonly name: ToolName;
   readonly description: string;
+  readonly annotations: {
+    readonly readOnlyHint: true;
+    readonly destructiveHint: false;
+    readonly idempotentHint: true;
+    readonly openWorldHint: false;
+  };
   readonly inputSchema: ToolSchema;
 }
 
@@ -90,7 +104,9 @@ export interface JsonRpcResponse {
 }
 
 export const SERVER_INFO = {
+  id: SERVER_ID,
   name: "venturus",
+  title: "Venturus by Colorado Startups",
   version: "1.0.0",
   description: DISCLOSURE,
 } as const;
@@ -132,6 +148,12 @@ const TOOL_SCHEMAS: Record<
 export const TOOLS: readonly ToolDefinition[] = TOOL_NAMES.map((name) => ({
   name,
   description: `${DISCLOSURE} Read-only ${name.replaceAll("_", " ")}.`,
+  annotations: {
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: false,
+  },
   inputSchema: {
     type: "object",
     additionalProperties: false,
@@ -163,12 +185,13 @@ export function negotiateProtocolVersion(requested: unknown): string {
   return typeof requested === "string" &&
     (SUPPORTED_PROTOCOL_VERSIONS as readonly string[]).includes(requested)
     ? requested
-    : SUPPORTED_PROTOCOL_VERSIONS[0];
+    : "2025-06-18";
 }
 
 export function createVenturusCore(
   directory: InvestorDirectoryBundle,
   favorites: FanFavoritesSeed,
+  proofStandings?: ProofStandingsSeed,
 ): {
   runTool: (name: unknown, rawArgs: unknown) => Record<string, unknown>;
   handleMessage: (message: unknown) => JsonRpcResponse | null;
@@ -196,22 +219,36 @@ export function createVenturusCore(
     }
 
     if (name === "top_deployers") {
+      const entries = proofStandings?.entries ?? [];
       return {
         disclosure: DISCLOSURE,
-        status: "unavailable",
-        kind: "honorees",
-        entries: [],
-        note: "No verified Colorado-only capital ranking has been published.",
+        status: entries.length > 0 ? proofStandings?.status ?? "published" : "unavailable",
+        kind: entries.length > 0 ? "ranked-ranges" : "honorees",
+        collection_window: "March",
+        reveal_window: "Early April",
+        raw_deal_sheets_purge_days: 90,
+        entries,
+        note:
+          entries.length > 0
+            ? "Verified 3-year Colorado-only capital deployed ranges."
+            : "No verified Colorado-only capital ranking has been published.",
       };
     }
 
     if (name === "investor_fan_favorites") {
+      const entries = favorites.entries ?? [];
       return {
         disclosure: DISCLOSURE,
-        status: favorites.status,
+        status: entries.length > 0 ? favorites.status : favorites.status,
         min_ratings: favorites.min_ratings,
-        entries: [],
-        note: "No eligible verified rating aggregates have been published.",
+        visibility_mode: "top-public",
+        bayesian: { m: 10, prior_mean: 3.0 },
+        recency_decay_half_life_months: 24,
+        entries,
+        note:
+          entries.length > 0
+            ? "Published Bayesian Investor Karma aggregates."
+            : "No eligible verified rating aggregates have reached the public quorum.",
       };
     }
 
@@ -267,11 +304,29 @@ export function createVenturusCore(
 
     try {
       let result: unknown;
-      if (raw.method === "initialize") {
+      if (raw.method === "server/discover") {
+        // MCP 2026-07-28 discovery handshake.
+        result = {
+          supportedVersions: [...SUPPORTED_PROTOCOL_VERSIONS],
+          capabilities: { tools: {} },
+          instructions: DISCLOSURE,
+          serverInfo: SERVER_INFO,
+          _meta: {
+            "io.modelcontextprotocol/serverInfo": {
+              name: SERVER_INFO.name,
+              title: SERVER_INFO.title,
+              version: SERVER_INFO.version,
+              description: DISCLOSURE,
+            },
+          },
+        };
+      } else if (raw.method === "initialize") {
+        // MCP 2025-06-18 (and backward-compatible) handshake.
         result = {
           protocolVersion: negotiateProtocolVersion(params?.protocolVersion),
           capabilities: { tools: {} },
           serverInfo: SERVER_INFO,
+          instructions: DISCLOSURE,
         };
       } else if (raw.method === "ping") {
         result = {};
