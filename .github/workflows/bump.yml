@@ -5,16 +5,20 @@ on:
   schedule:
     - cron: "0 15 * * 1"
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 jobs:
   bump:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Check latest Colorado-Startups/leaderbeard main commit
         id: check
@@ -53,7 +57,7 @@ jobs:
           '
           git add product.lock
           git commit -s -m "chore(lock): bump upstream leaderbeard to ${LATEST:0:7}"
-          git push origin "$BRANCH"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
           gh pr create --draft --title "chore(lock): bump upstream leaderbeard to ${LATEST:0:7}" --body "Updates \`product.lock\` to \`Colorado-Startups/leaderbeard@${LATEST}\`."
         env:
           LATEST: ${{ steps.check.outputs.latest }}
