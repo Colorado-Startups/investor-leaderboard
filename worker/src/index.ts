@@ -1,5 +1,6 @@
 // Venturus Leaderboard Engine Worker: Cloudflare Free Edge host for directory overview,
-// investors.json, stats.json, tracks.json, D1 ratings, March/April Proof Vault + 90-day purge,
+// investors.json, stats.json, tracks.json, one-click email-verified D1 ratings,
+// March/April Proof Vault with materialized public bands + 90-day raw purge,
 // and dual-spec Streamable HTTP /mcp (2026-07-28 + 2025-06-18).
 
 import distInvestors from "../../dist/investors.json" with { type: "json" };
@@ -15,12 +16,18 @@ import {
 } from "../../mcp/core.ts";
 
 import {
+  confirmRatingToken,
+  constantTimeEquals,
+  createPendingRatingToken,
   hashRaterIdentity,
   listPublicKarmaStandings,
   listPublicProofStandings,
+  publishProofVaultEdition,
   purgeExpiredProofVault,
+  rollbackRatingToken,
+  sendVerificationEmail,
   submitProofVaultEntry,
-  upsertVerifiedRating,
+  validateEmail,
   verifyTurnstileToken,
   type D1Database,
 } from "./db.ts";
@@ -45,12 +52,23 @@ export interface WorkerEnv {
   readonly DB?: D1Database;
   readonly TURNSTILE_SECRET?: string;
   readonly RATER_SALT?: string;
+  readonly MAILER_WEBHOOK_URL?: string;
+  readonly MAILER_WEBHOOK_SECRET?: string;
   readonly PROOF_ADMIN_TOKEN?: string;
   readonly REBUILD_WEBHOOK_URL?: string;
 }
 
 export interface WorkerAppOptions {
   readonly verifyTurnstile?: (token: string, secret: string, remoteIp?: string) => Promise<boolean>;
+  readonly sendEmail?: (input: {
+    readonly webhookUrl: string;
+    readonly webhookSecret?: string;
+    readonly toEmail: string;
+    readonly confirmUrl: string;
+    readonly edition: string;
+    readonly targetId: string;
+    readonly expiresAt: string;
+  }) => Promise<boolean>;
 }
 
 const DEFAULT_SEED: FanFavoritesSeed = {
@@ -90,15 +108,6 @@ function validUrl(url: unknown): string {
   } catch {
     return "";
   }
-}
-
-function constantTimeEquals(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i += 1) {
-    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  }
-  return diff === 0;
 }
 
 function isAdminAuthorized(request: Request, env: WorkerEnv): boolean {
@@ -180,9 +189,10 @@ export function createWorkerApp(
   seed: FanFavoritesSeed = DEFAULT_SEED,
   options: WorkerAppOptions = {},
 ) {
-  const core = createVenturusCore(bundle, seed);
+  const staticCore = createVenturusCore(bundle, seed);
   const investorIds = new Set(bundle.investors.map((inv) => inv.id));
   const verifyTurnstile = options.verifyTurnstile ?? verifyTurnstileToken;
+  const sendEmail = options.sendEmail ?? sendVerificationEmail;
 
   return {
     async fetch(request: Request, env: WorkerEnv = {}): Promise<Response> {
@@ -221,14 +231,40 @@ export function createWorkerApp(
             visibility_mode: "top-public",
             min_ratings: RATING_MIN_PUBLIC,
             entries: [],
+            gated_count: 0,
+            collecting_count: 0,
           });
         }
         const summary = await listPublicKarmaStandings(env.DB, bundle.edition);
-        return jsonResponse({ status: summary.entries.length > 0 ? "published" : seed.status, ...summary });
+        return jsonResponse({
+          status: summary.entries.length > 0 ? "published" : seed.status,
+          ...summary,
+        });
+      }
+
+      if (url.pathname === "/api/ratings" && request.method === "GET") {
+        if (!env.DB) {
+          return jsonResponse({ error: "Rating confirmation is not configured on this environment" }, 503);
+        }
+        const token = url.searchParams.get("token") ?? "";
+        if (!token.trim()) {
+          return jsonResponse({ error: "Verification token is required" }, 400);
+        }
+        const result = await confirmRatingToken(env.DB, token);
+        if (!result.ok) {
+          return jsonResponse({ error: result.error }, result.status);
+        }
+        return jsonResponse({
+          ok: true,
+          verified: true,
+          edition: result.edition,
+          target_id: result.target_id,
+          weighted_score: result.weighted_score,
+        });
       }
 
       if (url.pathname === "/api/ratings" && request.method === "POST") {
-        if (!env.DB || !env.RATER_SALT || !env.TURNSTILE_SECRET) {
+        if (!env.DB || !env.RATER_SALT || !env.TURNSTILE_SECRET || !env.MAILER_WEBHOOK_URL) {
           return jsonResponse({ error: "Rating intake is not configured on this environment" }, 503);
         }
         let body: unknown;
@@ -243,13 +279,20 @@ export function createWorkerApp(
         const payload = body as Record<string, unknown>;
         const targetId = typeof payload.target_id === "string" ? payload.target_id : "";
         const edition = typeof payload.edition === "string" ? payload.edition : bundle.edition;
-        const raterToken = typeof payload.rater_token === "string" ? payload.rater_token : "";
         const turnstileToken = typeof payload.turnstile_token === "string" ? payload.turnstile_token : "";
-        const note = typeof payload.note === "string" ? payload.note : undefined;
 
         if (!investorIds.has(targetId)) {
           return jsonResponse({ error: "Unknown investor target_id" }, 400);
         }
+
+        let normalizedEmail: string;
+        try {
+          normalizedEmail = validateEmail(payload.email);
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : "Valid email is required";
+          return jsonResponse({ error: msg }, 400);
+        }
+
         const verifiedHuman = await verifyTurnstile(
           turnstileToken,
           env.TURNSTILE_SECRET,
@@ -258,20 +301,46 @@ export function createWorkerApp(
         if (!verifiedHuman) {
           return jsonResponse({ error: "Turnstile verification failed" }, 403);
         }
+
+        let pending: Awaited<ReturnType<typeof createPendingRatingToken>>;
         try {
-          const raterHash = await hashRaterIdentity(raterToken, env.RATER_SALT);
-          const saved = await upsertVerifiedRating(env.DB, {
+          const raterHash = await hashRaterIdentity(normalizedEmail, env.RATER_SALT);
+          pending = await createPendingRatingToken(env.DB, {
             edition,
             targetId,
             raterHash,
             scores: payload.scores,
-            note,
           });
-          return jsonResponse({ ok: true, edition, target_id: targetId, weighted_score: saved.weightedScore }, 201);
         } catch (err) {
           const msg = err instanceof Error ? err.message : "Invalid rating submission";
           return jsonResponse({ error: msg }, 400);
         }
+
+        const confirmUrl = `${url.origin}/api/ratings?token=${encodeURIComponent(pending.token)}`;
+        const delivered = await sendEmail({
+          webhookUrl: env.MAILER_WEBHOOK_URL,
+          webhookSecret: env.MAILER_WEBHOOK_SECRET,
+          toEmail: normalizedEmail,
+          confirmUrl,
+          edition,
+          targetId,
+          expiresAt: pending.expiresAt,
+        });
+        if (!delivered) {
+          await rollbackRatingToken(env.DB, pending.tokenHash);
+          return jsonResponse({ error: "Verification email delivery failed" }, 503);
+        }
+
+        return jsonResponse(
+          {
+            ok: true,
+            status: "verification_sent",
+            edition,
+            target_id: targetId,
+            expires_at: pending.expiresAt,
+          },
+          202,
+        );
       }
 
       if (url.pathname === "/api/proof" && request.method === "GET") {
@@ -329,6 +398,38 @@ export function createWorkerApp(
         }
       }
 
+      if (url.pathname === "/api/proof/publish" && request.method === "POST") {
+        if (!env.DB || !env.PROOF_ADMIN_TOKEN) {
+          return jsonResponse({ error: "Proof Vault publication is not configured" }, 503);
+        }
+        if (!isAdminAuthorized(request, env)) {
+          return jsonResponse({ error: "Unauthorized" }, 401);
+        }
+        let body: unknown = {};
+        const rawText = await request.text();
+        if (rawText.trim()) {
+          try {
+            body = JSON.parse(rawText);
+          } catch {
+            return jsonResponse({ error: "Invalid JSON body" }, 400);
+          }
+          if (body === null || typeof body !== "object" || Array.isArray(body)) {
+            return jsonResponse({ error: "Body must be a JSON object" }, 400);
+          }
+        }
+        const payload = body as Record<string, unknown>;
+        const edition = typeof payload.edition === "string" ? payload.edition : bundle.edition;
+        const publishedAt =
+          typeof payload.published_at === "string" ? payload.published_at : new Date().toISOString();
+        try {
+          const published = await publishProofVaultEdition(env.DB, edition, publishedAt);
+          return jsonResponse({ ok: true, edition, ...published });
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : "Invalid Proof Vault publication";
+          return jsonResponse({ error: msg }, 400);
+        }
+      }
+
       if (url.pathname === "/api/proof/purge" && request.method === "POST") {
         if (!env.DB || !env.PROOF_ADMIN_TOKEN) {
           return jsonResponse({ error: "Proof Vault purge is not configured" }, 503);
@@ -366,6 +467,26 @@ export function createWorkerApp(
             message = JSON.parse(await request.text());
           } catch {
             return jsonResponse({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } });
+          }
+          let core = staticCore;
+          if (env.DB) {
+            const [karma, proof] = await Promise.all([
+              listPublicKarmaStandings(env.DB, bundle.edition),
+              listPublicProofStandings(env.DB, bundle.edition),
+            ]);
+            core = createVenturusCore(
+              bundle,
+              {
+                edition: bundle.edition,
+                status: karma.entries.length > 0 ? "published" : seed.status,
+                min_ratings: karma.min_ratings,
+                entries: karma.entries,
+              },
+              {
+                status: proof.length > 0 ? "published" : "unavailable",
+                entries: proof,
+              },
+            );
           }
           const out = core.handlePayload(message);
           if (out === null) {

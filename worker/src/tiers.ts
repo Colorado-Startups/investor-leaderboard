@@ -53,10 +53,10 @@ export function recencyDecayWeight(monthsAgo: number, halfLifeMonths = DECAY_HAL
   return Math.pow(0.5, monthsAgo / halfLifeMonths);
 }
 
-export function decayedWeightedMean(
+export function decayedWeightedSummary(
   entries: ReadonlyArray<{ score: number; monthsAgo: number }>,
   halfLifeMonths = DECAY_HALF_LIFE_MONTHS,
-): number | null {
+): { readonly mean: number; readonly effectiveCount: number } | null {
   if (entries.length === 0) return null;
   let weightedSum = 0;
   let totalWeight = 0;
@@ -68,22 +68,30 @@ export function decayedWeightedMean(
     weightedSum += entry.score * weight;
     totalWeight += weight;
   }
-  return totalWeight > 0 ? weightedSum / totalWeight : null;
+  if (totalWeight <= 0) return null;
+  return { mean: weightedSum / totalWeight, effectiveCount: totalWeight };
+}
+
+export function decayedWeightedMean(
+  entries: ReadonlyArray<{ score: number; monthsAgo: number }>,
+  halfLifeMonths = DECAY_HALF_LIFE_MONTHS,
+): number | null {
+  return decayedWeightedSummary(entries, halfLifeMonths)?.mean ?? null;
 }
 
 export function bayesianScore(
   rawAvg: number,
-  count: number,
+  effectiveCount: number,
   m = BAYESIAN_SHRINKAGE_M,
   prior = BAYESIAN_PRIOR_MEAN,
 ): number {
-  if (!Number.isFinite(rawAvg) || !Number.isInteger(count) || count < 0) {
+  if (!Number.isFinite(rawAvg) || !Number.isFinite(effectiveCount) || effectiveCount < 0) {
     throw new Error("invalid rating summary");
   }
   if (!Number.isInteger(m) || m <= 0 || prior < RATING_MIN || prior > RATING_MAX) {
     throw new Error("invalid Bayesian parameters");
   }
-  return (count * rawAvg + m * prior) / (count + m);
+  return (effectiveCount * rawAvg + m * prior) / (effectiveCount + m);
 }
 
 export function isTierPublic(

@@ -65,6 +65,11 @@ export interface FanFavoritesSeed {
   readonly entries: readonly unknown[];
 }
 
+export interface ProofStandingsSeed {
+  readonly status: string;
+  readonly entries: readonly unknown[];
+}
+
 export interface ToolSchema {
   readonly type: "object";
   readonly additionalProperties: false;
@@ -186,6 +191,7 @@ export function negotiateProtocolVersion(requested: unknown): string {
 export function createVenturusCore(
   directory: InvestorDirectoryBundle,
   favorites: FanFavoritesSeed,
+  proofStandings?: ProofStandingsSeed,
 ): {
   runTool: (name: unknown, rawArgs: unknown) => Record<string, unknown>;
   handleMessage: (message: unknown) => JsonRpcResponse | null;
@@ -213,28 +219,36 @@ export function createVenturusCore(
     }
 
     if (name === "top_deployers") {
+      const entries = proofStandings?.entries ?? [];
       return {
         disclosure: DISCLOSURE,
-        status: "unavailable",
-        kind: "honorees",
+        status: entries.length > 0 ? proofStandings?.status ?? "published" : "unavailable",
+        kind: entries.length > 0 ? "ranked-ranges" : "honorees",
         collection_window: "March",
         reveal_window: "Early April",
         raw_deal_sheets_purge_days: 90,
-        entries: [],
-        note: "No verified Colorado-only capital ranking has been published.",
+        entries,
+        note:
+          entries.length > 0
+            ? "Verified 3-year Colorado-only capital deployed ranges."
+            : "No verified Colorado-only capital ranking has been published.",
       };
     }
 
     if (name === "investor_fan_favorites") {
+      const entries = favorites.entries ?? [];
       return {
         disclosure: DISCLOSURE,
-        status: favorites.status,
+        status: entries.length > 0 ? favorites.status : favorites.status,
         min_ratings: favorites.min_ratings,
         visibility_mode: "top-public",
         bayesian: { m: 10, prior_mean: 3.0 },
         recency_decay_half_life_months: 24,
-        entries: [],
-        note: "No eligible verified rating aggregates have reached the public quorum.",
+        entries,
+        note:
+          entries.length > 0
+            ? "Published Bayesian Investor Karma aggregates."
+            : "No eligible verified rating aggregates have reached the public quorum.",
       };
     }
 
