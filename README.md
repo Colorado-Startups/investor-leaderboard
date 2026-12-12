@@ -43,7 +43,7 @@ flowchart LR
 | Remote | `https://coloradostartups.org/mcp/venturus` | Cloudflare Worker in `worker/` serving dual-spec Streamable HTTP (`2026-07-28` `server/discover` and `2025-06-18` `initialize`). |
 | Local Offline | `node mcp/stdio-server.ts` | Available now over stdio against tracked `dist/investors.json`. |
 
-| Desktop app | Planned remote connect card (once deployed) |
+| Desktop app | Live remote connect card (`https://coloradostartups.org/mcp/venturus`) |
 | --- | --- |
 | Claude | Claude Code: `claude mcp add --transport http venturus https://coloradostartups.org/mcp/venturus`; Claude Desktop: add a custom MCP connector with that URL. |
 | OpenCode | `opencode mcp add venturus --url https://coloradostartups.org/mcp/venturus`, or in `opencode.jsonc` under `mcp.servers`: `{"mcp":{"servers":{"venturus":{"type":"remote","url":"https://coloradostartups.org/mcp/venturus","oauth":false}}}}`. |
@@ -59,7 +59,9 @@ For local stdio today, point any compatible app to `node` with the absolute path
 
 | Resource | Action |
 | --- | --- |
-| [Project Board #23](https://github.com/orgs/Colorado-Startups/projects/23) | Track work. |
+| [Project Board #23](https://github.com/orgs/Colorado-Startups/projects/23) | Track features & roadmap. |
+| [Repository Issues](https://github.com/Colorado-Startups/investor-leaderboard/issues) | Track bugs, fixes, and March/Karma blockers. |
+| [Visual Wiki](https://github.com/Colorado-Startups/investor-leaderboard/wiki) | Architecture, scoring math, and Venturus MCP docs. |
 | [Investor records](data/investors/) | Official first-party HTTPS sources only. |
 | [Two-track rubric](rubric/tracks.json) | Machine-readable qualification and rating rules. |
 | [Contributing](CONTRIBUTING.md) | Suggest a firm or correct a public fact. |
