@@ -10,3 +10,8 @@ sectors:
 description: "Boulder investor providing growth capital to natural products businesses."
 sources:
   - "https://bigrventures.com/"
+region: photon-mountain
+address: "1871 Folsom St, Boulder, Colorado 80302"
+lat: 40.019376
+lon: -105.263125
+geo_source: "https://adviserinfo.sec.gov/firm/summary/285984"

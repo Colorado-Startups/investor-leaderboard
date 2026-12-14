@@ -11,3 +11,8 @@ sectors:
 description: "Boulder investment firm supporting emerging consumer product brands."
 sources:
   - "https://bfgpartners.com/"
+region: photon-mountain
+address: "929 Pearl Street, Suite 300, Boulder, Colorado 80302"
+lat: 40.01723
+lon: -105.283446
+geo_source: "https://www.sec.gov/Archives/edgar/data/1627149/000162714915000002/primary_doc.xml"

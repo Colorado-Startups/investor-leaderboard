@@ -230,8 +230,8 @@ export function createVenturusCore(
         entries,
         note:
           entries.length > 0
-            ? "Verified 3-year Colorado-only capital deployed ranges."
-            : "No verified Colorado-only capital ranking has been published.",
+            ? "Verified past-year Colorado-only amount invested ranges."
+            : "No verified past-year Colorado-only capital ranking has been published.",
       };
     }
 

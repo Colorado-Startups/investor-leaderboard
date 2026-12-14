@@ -7,9 +7,9 @@ keeperName: "Venturus"
 coreRegisterOnly: false
 
 proof:
-  metricName: "3-Year Verified Colorado-HQ Capital Deployed"
+  metricName: "Past-Year Verified Amount Invested ($)"
   unit: "usd"
-  rollingYears: 3
+  rollingYears: 1
   intakeMonth: "March"
   revealMonth: "April"
   rawPurgeDays: 90
@@ -31,7 +31,7 @@ karma:
       label: "Post-Investment Support"
       weight: 0.15
     - id: "colorado_commitment"
-      label: "Colorado Ecosystem Commitment"
+      label: "World Impact, Goodwill & Ecosystem Benefit"
       weight: 0.15
     - id: "domain_insight"
       label: "Domain & Strategic Insight"

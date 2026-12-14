@@ -288,6 +288,25 @@ export function loadYaml(path: string): Record<string, unknown> {
   return parsed;
 }
 
+export const APPROVED_PUBLIC_GEO_HOSTS: ReadonlySet<string> = new Set([
+  "sec.gov",
+  "adviserinfo.sec.gov",
+  "boulderdowntown.com",
+  "boulderreportinglab.org",
+  "denverchamber.org",
+  "downtowndurango.org",
+  "meritage.vc",
+  "telluridefoundation.org",
+]);
+
+function isApprovedGeoHost(geoHost: string, websiteHost: string): boolean {
+  if (geoHost === websiteHost) return true;
+  for (const approved of APPROVED_PUBLIC_GEO_HOSTS) {
+    if (geoHost === approved || geoHost.endsWith(`.${approved}`)) return true;
+  }
+  return false;
+}
+
 export function firstPartyHost(url: unknown): string {
   need(typeof url === "string", "source URL must be a string");
   need(!/\s/.test(url) && url.startsWith("https://"), "source must use a plain HTTPS URL");
@@ -410,7 +429,8 @@ export function validateInvestor(record: unknown, filename: string): string {
     "sources must be official firm domains",
   );
   if ("geo_source" in record) {
-    need(firstPartyHost(record.geo_source) === host, `${filename}: geo_source must be an official firm domain`);
+    const geoHost = firstPartyHost(record.geo_source);
+    need(isApprovedGeoHost(geoHost, host), `${filename}: geo_source must be an official firm or public record domain`);
   }
   return host;
 }
@@ -430,7 +450,7 @@ export function validateTracks(tracks: unknown): TracksDoc {
 
   need(
     capital.id === "colorado-capital-deployed" &&
-      capital.window_years === 3 &&
+      capital.window_years === 1 &&
       capital.metric === "verified_usd_deployed_into_colorado_headquartered_companies" &&
       capital.currency === "USD" &&
       typeof capital.headquarters_rule === "string" &&

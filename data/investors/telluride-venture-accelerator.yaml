@@ -10,3 +10,8 @@ sectors:
 description: "Southwest Colorado accelerator network connecting entrepreneurs to capital and mentors."
 sources:
   - "https://tellurideventurenetwork.com/"
+region: therma-mesa
+address: "220 E. Colorado Avenue, Suite 106, Telluride, Colorado 81435"
+lat: 37.936773
+lon: -107.809581
+geo_source: "https://telluridefoundation.org/telluride-venture-accelerator/"

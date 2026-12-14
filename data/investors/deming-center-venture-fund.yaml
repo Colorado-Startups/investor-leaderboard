@@ -10,3 +10,8 @@ sectors:
 description: "Boulder student venture fund investing in emerging businesses through hands on diligence."
 sources:
   - "https://www.colorado.edu/dcvf/"
+region: photon-mountain
+address: "2055 Regent Drive, Boulder, Colorado 80309"
+lat: 40.004398
+lon: -105.267028
+geo_source: "https://www.colorado.edu/compliance/policies/privacy-statement"

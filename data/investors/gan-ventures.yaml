@@ -10,3 +10,8 @@ sectors:
 description: "Early venture investor connected to an accelerator network."
 sources:
   - "https://www.gan.co/engage/ventures/"
+region: genome-basin
+address: "1031 33rd Street, Denver, Colorado 80205"
+lat: 39.763344
+lon: -104.974519
+geo_source: "https://www.sec.gov/Archives/edgar/data/1691310/000169131016000001/xslFormDX01/primary_doc.xml"

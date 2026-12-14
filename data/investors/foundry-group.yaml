@@ -10,3 +10,8 @@ sectors:
 description: "Boulder venture firm known for backing growing technology companies."
 sources:
   - "https://foundrygroup.com/"
+region: photon-mountain
+address: "645 Walnut St, Boulder, Colorado 80302"
+lat: 40.015431
+lon: -105.286933
+geo_source: "https://adviserinfo.sec.gov/firm/summary/159541"

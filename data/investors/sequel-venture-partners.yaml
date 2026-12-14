@@ -11,3 +11,8 @@ sectors:
 description: "Boulder venture firm financing healthcare and enterprise technology founders."
 sources:
   - "https://www.sequelvc.com/"
+region: photon-mountain
+address: "4430 Arapahoe Avenue, Suite 220, Boulder, Colorado 80303"
+lat: 40.014444
+lon: -105.244096
+geo_source: "https://www.sequelvc.com/contact-us/"
