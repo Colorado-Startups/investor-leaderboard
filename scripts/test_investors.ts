@@ -186,3 +186,47 @@ test("initial directory cannot publish ranks", () => {
   (edition.entries as Array<Record<string, unknown>>)[0]!.rank = 1;
   assert.throws(() => validateEdition(edition, records), Error);
 });
+
+test("optional additive geo fields (address, lat, lon, geo_source) parse and validate", () => {
+  const folder = mkdtempSync(join(tmpdir(), "investor-geo-"));
+  try {
+    const yamlPath = join(folder, "geo.yaml");
+    writeFileSync(
+      yamlPath,
+      [
+        'id: access-venture-partners',
+        'name: "Access Venture Partners"',
+        'website: "https://accessvp.com/"',
+        'hq_city: "Westminster"',
+        'investor_type: vc',
+        'stages:',
+        '  - "seed"',
+        'sectors:',
+        '  - "enterprise"',
+        'description: "Early stage Colorado venture firm backing seed software companies."',
+        'sources:',
+        '  - "https://accessvp.com/"',
+        'address: "11001 W 120th Ave, Broomfield, CO 80021"',
+        'lat: 39.9145',
+        'lon: -105.1211',
+        'geo_source: "https://accessvp.com/contact/"',
+        "",
+      ].join("\n"),
+      "utf8",
+    );
+    const loaded = loadYaml(yamlPath);
+    assert.equal(loaded.lat, 39.9145);
+    assert.equal(loaded.lon, -105.1211);
+    assert.equal(validateInvestor(loaded, "access-venture-partners.yaml"), "accessvp.com");
+
+    const badLon = clone(loaded);
+    badLon.lon = -190;
+    assert.throws(() => validateInvestor(badLon, "access-venture-partners.yaml"), /invalid lon/);
+
+    const unpaired = clone(loaded);
+    delete unpaired.lat;
+    assert.throws(() => validateInvestor(unpaired, "access-venture-partners.yaml"), /lat and lon must appear together/);
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+});

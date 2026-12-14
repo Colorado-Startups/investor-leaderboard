@@ -1,0 +1,65 @@
+name: pages
+
+# Publish public investor JSON bundles to GitHub Pages (zero PATs).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "rubric/**"
+      - "scripts/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+
+      - name: Validate and build JSON feeds
+        run: |
+          node scripts/validate_and_build.ts --self-test
+          node scripts/validate_and_build.ts
+          node --test scripts/test_investors.ts
+          printf '%s\n' \
+            '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Colorado Startups Investor Leaderboard Feed</title></head>' \
+            '<body><h1>Colorado Startups Investor Leaderboard Feed</h1><p>Public unranked JSON feed for <a href="https://coloradostartups.org/investors/">coloradostartups.org/investors/</a>.</p>' \
+            '<ul><li><a href="./investors.json">investors.json</a></li><li><a href="./stats.json">stats.json</a></li></ul></body></html>' \
+            > dist/index.html
+
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

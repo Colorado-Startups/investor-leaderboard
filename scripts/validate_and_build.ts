@@ -91,6 +91,10 @@ const OPTIONAL_INVESTOR_KEYS = new Set([
   "aum_range",
   "colorado_portfolio",
   "region",
+  "address",
+  "lat",
+  "lon",
+  "geo_source",
 ]);
 const EDITION_KEYS = new Set(["id", "title", "kind", "published", "summary", "method", "entries"]);
 
@@ -112,6 +116,10 @@ export interface InvestorRecord {
   aum_range?: string;
   colorado_portfolio?: string[];
   region?: string;
+  address?: string;
+  lat?: number;
+  lon?: number;
+  geo_source?: string;
 }
 
 export interface TrackCriterion {
@@ -192,8 +200,8 @@ function scalar(text: string): YamlScalar {
     need(typeof value === "string", "expected quoted string");
     return value;
   }
-  if (/^[0-9]+$/.test(text)) {
-    return Number.parseInt(text, 10);
+  if (/^-?[0-9]+(?:\.[0-9]+)?$/.test(text)) {
+    return Number.parseFloat(text);
   }
   need(SLUG.test(text), `unsupported YAML scalar: ${text}`);
   return text;
@@ -359,6 +367,23 @@ export function validateInvestor(record: unknown, filename: string): string {
   }
   if ("region" in record) {
     need(typeof record.region === "string" && REGION_SLUGS.has(record.region), "invalid region");
+  }
+  if ("address" in record) {
+    assertString(record.address, "address", 200);
+  }
+  need(("lat" in record) === ("lon" in record), `${filename}: lat and lon must appear together`);
+  if ("lat" in record && "lon" in record) {
+    need(
+      typeof record.lat === "number" && Number.isFinite(record.lat) && record.lat >= -90 && record.lat <= 90,
+      `${filename}: invalid lat`,
+    );
+    need(
+      typeof record.lon === "number" && Number.isFinite(record.lon) && record.lon >= -180 && record.lon <= 180,
+      `${filename}: invalid lon`,
+    );
+  }
+  if ("geo_source" in record) {
+    firstPartyHost(record.geo_source);
   }
   if ("founded_year" in record) {
     const year = record.founded_year;
