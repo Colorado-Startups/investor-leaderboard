@@ -10,3 +10,8 @@ sectors:
 description: "Boulder accelerator connecting early technology founders with mentorship and capital."
 sources:
   - "https://boomtownaccelerators.com/"
+region: photon-mountain
+address: "2060 Broadway, Suite B1, Boulder, Colorado 80302"
+lat: 40.018518
+lon: -105.280124
+geo_source: "https://boulderdowntown.com/listing/boomtown-accelerator"

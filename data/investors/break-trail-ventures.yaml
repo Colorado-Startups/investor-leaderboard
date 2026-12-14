@@ -10,3 +10,8 @@ sectors:
 description: "Boulder venture firm partnering with founders solving practical industry problems."
 sources:
   - "https://www.breaktrailventures.com/"
+region: photon-mountain
+address: "1048 Pearl St, Boulder, Colorado 80302"
+lat: 40.017429
+lon: -105.281944
+geo_source: "https://boulderreportinglab.org/2026/12/10/a-57-million-bet-on-reinventing-a-corner-of-boulders-pearl-street-day-and-night/"

@@ -10,3 +10,8 @@ sectors:
 description: "Denver venture firm financing growing technology businesses."
 sources:
   - "https://meritagefunds.com/"
+region: genome-basin
+address: "501 S Cherry St, Suite 550, Denver, Colorado 80246"
+lat: 39.707368
+lon: -104.933473
+geo_source: "https://www.meritage.vc/"

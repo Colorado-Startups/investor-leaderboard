@@ -11,3 +11,8 @@ sectors:
 description: "Denver impact investor backing scalable Colorado businesses serving their communities."
 sources:
   - "https://www.coloradoimpactfund.com/"
+region: photon-mountain
+address: "1555 Blake Street, Denver, Colorado 80202"
+lat: 39.750164
+lon: -104.999771
+geo_source: "https://www.coloradoimpactfund.com/"

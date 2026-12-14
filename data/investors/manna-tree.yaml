@@ -10,3 +10,8 @@ sectors:
 description: "Investment firm with a Denver office supporting health and wellness brands."
 sources:
   - "https://www.mannatreepartners.com/"
+region: photon-mountain
+address: "1801 Wewatta Street, 11th Floor, Denver, Colorado 80202"
+lat: 39.753275
+lon: -105.002579
+geo_source: "https://www.mannatreepartners.com/"

@@ -1,7 +1,7 @@
 id: howdy-partners
 name: "Howdy Partners"
 website: "https://www.howdypartners.com"
-hq_city: "Denver"
+hq_city: "Durango"
 investor_type: "vc"
 stages:
   - "seed"
@@ -10,3 +10,8 @@ sectors:
 description: "Howdy Partners, formerly Greater Colorado Venture Fund, supports founders building companies across Colorado."
 sources:
   - "https://www.howdypartners.com"
+region: therma-mesa
+address: "969 1/2 Main Avenue, Durango, Colorado 81301"
+lat: 37.274136
+lon: -107.880539
+geo_source: "https://www.downtowndurango.org/directory/greater-colorado-venture-fund"

@@ -7,9 +7,9 @@
   "tracks": [
     {
       "id": "colorado-capital-deployed",
-      "title": "Colorado-Only Capital Deployed",
+      "title": "Past-Year Colorado-Only Amount Invested",
       "kind": "verified",
-      "window_years": 3,
+      "window_years": 1,
       "metric": "verified_usd_deployed_into_colorado_headquartered_companies",
       "currency": "USD",
       "headquarters_rule": "Only companies headquartered in Colorado at the time of investment qualify; out-of-state investments are excluded.",
@@ -58,7 +58,7 @@
         },
         {
           "id": "colorado_commitment",
-          "title": "Colorado Ecosystem Commitment",
+          "title": "World Impact, Goodwill & Ecosystem Benefit",
           "weight": 0.15
         },
         {

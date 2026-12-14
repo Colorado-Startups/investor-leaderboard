@@ -160,7 +160,7 @@ table{width:100%;border-collapse:collapse;background:var(--bg)}td,th{text-align:
 <body>
 <main>
 <h1>Colorado Investor Leaderboard</h1>
-<p>${esc(DISCLOSURE)} 3-year Colorado-only capital deployed (March intake to April reveal, ${RAW_PROOF_PURGE_DAYS}-day purge) and 7-criteria Investor Karma.</p>
+<p>${esc(DISCLOSURE)} Past-year verified amount invested into Colorado-HQ companies (March intake to April reveal, ${RAW_PROOF_PURGE_DAYS}-day purge) and 7-criteria Investor World Impact Karma.</p>
 <div class="kpis">
   <div class="kpi"><strong>${investors.length}</strong> verified directory investors</div>
   <div class="kpi"><strong>C = ${BAYESIAN_PRIOR_MEAN.toFixed(1)}, m = ${BAYESIAN_SHRINKAGE_M}</strong> Investor Karma (${DECAY_HALF_LIFE_MONTHS}m decay, N >= ${RATING_MIN_PUBLIC} top-public)</div>

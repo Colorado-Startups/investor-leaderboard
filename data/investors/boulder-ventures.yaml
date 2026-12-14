@@ -11,3 +11,8 @@ sectors:
 description: "Boulder venture firm investing in technology and biotechnology businesses."
 sources:
   - "https://www.boulderventures.com/"
+region: photon-mountain
+address: "1941 Pearl Street, #300 Boulder, Colorado 80302"
+lat: 40.019983
+lon: -105.270092
+geo_source: "https://www.boulderventures.com/"

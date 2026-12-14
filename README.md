@@ -25,7 +25,7 @@ flowchart LR
 
 | 📊 Track | Measure | Publication rule |
 | --- | --- | --- |
-| Colorado-Only Capital Deployed | Verified three-year USD invested into Colorado-headquartered companies. Out-of-state investments are excluded. | March private D1 form, Paul verifies, early April ranking. Raw deal sheets are purged ninety days after publication. |
+| Past-Year Amount Invested (`$`) | Verified past-year USD invested into Colorado-headquartered companies. Out-of-state investments are excluded. | March private D1 form, Paul verifies, early April ranking. Raw deal sheets are purged ninety days after publication. |
 | Fan Favorites | Seven founder and community criteria, each rated from one to five. | Turnstile and one-click email verification. Bayesian prior `C = 3.0` with `m = 10`, `24`-month half-life decay, `N >= 5` public quorum, and `top-public` 5-tier rubric (`Peak Backer` to `Greedy Goblin`). |
 
 | Edition | Firms | Status |

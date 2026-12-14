@@ -10,3 +10,8 @@ sectors:
 description: "Denver venture investor supporting Rocky Mountain deep technology founders."
 sources:
   - "https://stoutstreetcapital.com/"
+region: genome-basin
+address: "288 Clayton Street, Suite 206, Denver, Colorado 80206"
+lat: 39.720769
+lon: -104.955765
+geo_source: "https://denverchamber.org/"

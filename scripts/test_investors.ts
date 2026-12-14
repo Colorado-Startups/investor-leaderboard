@@ -124,7 +124,7 @@ test("Colorado-only capital metadata", () => {
   validateTracks(tracksDoc);
   const tracks = tracksDoc.tracks as Array<Record<string, unknown>>;
   const capital = tracks[0]!;
-  assert.equal(capital.window_years, 3);
+  assert.equal(capital.window_years, 1);
   assert.match(String(capital.headquarters_rule), /out-of-state investments are excluded/);
   assert.equal(capital.raw_deal_sheets_purge_days_after_publish, 90);
 
@@ -231,9 +231,13 @@ test("optional additive geo fields (address, lat, lon, geo_source) parse and val
     delete unpaired.lat;
     assert.throws(() => validateInvestor(unpaired, "example-investor.yaml"), /lat and lon must appear together/);
 
+    const publicGeo = clone(loaded);
+    publicGeo.geo_source = "https://www.sec.gov/Archives/edgar/data/123456/primary_doc.xml";
+    assert.equal(validateInvestor(publicGeo, "example-investor.yaml"), "example.com");
+
     const offDomain = clone(loaded);
     offDomain.geo_source = "https://some-other-firm.invalid/contact/";
-    assert.throws(() => validateInvestor(offDomain, "example-investor.yaml"), /geo_source must be an official firm domain/);
+    assert.throws(() => validateInvestor(offDomain, "example-investor.yaml"), /geo_source must be an official firm or public record/);
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }

@@ -10,3 +10,8 @@ sectors:
 description: "Early investor partnering with technology founders in Colorado and Texas."
 sources:
   - "https://www.firstmilevc.com/"
+region: space-peak
+address: "1975 Research Parkway, Suite 255, Colorado Springs, Colorado 80920"
+lat: 38.957642
+lon: -104.794719
+geo_source: "https://adviserinfo.sec.gov/firm/summary/311699"

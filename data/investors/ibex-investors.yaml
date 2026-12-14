@@ -10,3 +10,8 @@ sectors:
 description: "Denver investment firm pursuing venture opportunities in mobility and technology."
 sources:
   - "https://www.ibexinvestors.com/"
+region: genome-basin
+address: "101 South Madison Street, Denver, Colorado 80209"
+lat: 39.714598
+lon: -104.946244
+geo_source: "https://ibexinvestors.com/contact"

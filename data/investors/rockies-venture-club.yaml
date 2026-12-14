@@ -11,3 +11,8 @@ sectors:
 description: "Colorado angel network connecting early founders with local investors."
 sources:
   - "https://www.rockiesventureclub.org/"
+region: photon-mountain
+address: "1415 Park Avenue West, Denver, Colorado 80205"
+lat: 39.756612
+lon: -104.989942
+geo_source: "https://www.rockiesventureclub.org/"

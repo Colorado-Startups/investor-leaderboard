@@ -10,3 +10,4 @@ sectors:
 description: "Seed venture firm supporting founders in emerging startup ecosystems."
 sources:
   - "https://www.firebrandvc.com/"
+region: photon-mountain

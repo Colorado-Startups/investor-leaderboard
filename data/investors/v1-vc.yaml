@@ -10,3 +10,8 @@ sectors:
 description: "Early venture investor focused on software and industrial innovation."
 sources:
   - "https://v1.vc/"
+region: photon-mountain
+address: "625 Alpine Ave, Boulder, Colorado 80304"
+lat: 40.025577
+lon: -105.288433
+geo_source: "https://www.sec.gov/Archives/edgar/data/0002056023/000205602325000001/0002056023-25-000001.txt"

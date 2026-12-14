@@ -10,3 +10,8 @@ sectors:
 description: "Angel network connecting western Colorado founders with investors and mentors."
 sources:
   - "https://www.westslopeangels.com/"
+region: genome-basin
+address: "250 Filmore St #225, Denver, Colorado 80206"
+lat: 39.720208
+lon: -104.953344
+geo_source: "https://www.westslopeangels.com/contact"

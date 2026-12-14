@@ -17,7 +17,12 @@
       "description": "Denver venture firm investing in software and emerging technology companies.",
       "sources": [
         "https://3lines.vc/"
-      ]
+      ],
+      "region": "aero-plateau",
+      "address": "6295 Greenwood Plaza Blvd, Greenwood Village, Colorado 80111",
+      "lat": 39.60244,
+      "lon": -104.894928,
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/1931160/000193116022000001/primary_doc.xml"
     },
     {
       "id": "access-venture-partners",
@@ -36,7 +41,12 @@
       "description": "Colorado venture firm backing software and cybersecurity founders at early stages.",
       "sources": [
         "https://www.accessvp.com/"
-      ]
+      ],
+      "region": "photon-mountain",
+      "address": "3001 brighton blvd, Denver, Colorado 80216",
+      "lat": 39.765461,
+      "lon": -104.985131,
+      "geo_source": "https://accessvp.com/"
     },
     {
       "id": "ai-capital",
@@ -88,7 +98,12 @@
       "description": "Boulder investment firm supporting emerging consumer product brands.",
       "sources": [
         "https://bfgpartners.com/"
-      ]
+      ],
+      "region": "photon-mountain",
+      "address": "929 Pearl Street, Suite 300, Boulder, Colorado 80302",
+      "lat": 40.01723,
+      "lon": -105.283446,
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/1627149/000162714915000002/primary_doc.xml"
     },
     {
       "id": "bigr-ventures",
@@ -105,7 +120,12 @@
       "description": "Boulder investor providing growth capital to natural products businesses.",
       "sources": [
         "https://bigrventures.com/"
-      ]
+      ],
+      "region": "photon-mountain",
+      "address": "1871 Folsom St, Boulder, Colorado 80302",
+      "lat": 40.019376,
+      "lon": -105.263125,
+      "geo_source": "https://adviserinfo.sec.gov/firm/summary/285984"
     },
     {
       "id": "boomtown-accelerators",
@@ -122,7 +142,12 @@
       "description": "Boulder accelerator connecting early technology founders with mentorship and capital.",
       "sources": [
         "https://boomtownaccelerators.com/"
-      ]
+      ],
+      "region": "photon-mountain",
+      "address": "2060 Broadway, Suite B1, Boulder, Colorado 80302",
+      "lat": 40.018518,
+      "lon": -105.280124,
+      "geo_source": "https://boulderdowntown.com/listing/boomtown-accelerator"
     },
     {
       "id": "boulder-ventures",
@@ -140,7 +165,12 @@
       "description": "Boulder venture firm investing in technology and biotechnology businesses.",
       "sources": [
         "https://www.boulderventures.com/"
-      ]
+      ],
+      "region": "photon-mountain",
+      "address": "1941 Pearl Street, #300 Boulder, Colorado 80302",
+      "lat": 40.019983,
+      "lon": -105.270092,
+      "geo_source": "https://www.boulderventures.com/"
     },
     {
       "id": "break-trail-ventures",
@@ -157,7 +187,12 @@
       "description": "Boulder venture firm partnering with founders solving practical industry problems.",
       "sources": [
         "https://www.breaktrailventures.com/"
-      ]
+      ],
+      "region": "photon-mountain",
+      "address": "1048 Pearl St, Boulder, Colorado 80302",
+      "lat": 40.017429,
+      "lon": -105.281944,
+      "geo_source": "https://boulderreportinglab.org/2026/12/10/a-57-million-bet-on-reinventing-a-corner-of-boulders-pearl-street-day-and-night/"
     },
     {
       "id": "buoyant-ventures",
@@ -175,7 +210,8 @@
       "description": "Climate investor with a Denver team member backing resilient industry technologies.",
       "sources": [
         "https://www.buoyant.vc/"
-      ]
+      ],
+      "region": "elsewhere"
     },
     {
       "id": "colorado-impact-fund",
@@ -193,7 +229,12 @@
       "description": "Denver impact investor backing scalable Colorado businesses serving their communities.",
       "sources": [
         "https://www.coloradoimpactfund.com/"
-      ]
+      ],
+      "region": "photon-mountain",
+      "address": "1555 Blake Street, Denver, Colorado 80202",
+      "lat": 39.750164,
+      "lon": -104.999771,
+      "geo_source": "https://www.coloradoimpactfund.com/"
     },
     {
       "id": "deming-center-venture-fund",
@@ -210,7 +251,12 @@
       "description": "Boulder student venture fund investing in emerging businesses through hands on diligence.",
       "sources": [
         "https://www.colorado.edu/dcvf/"
-      ]
+      ],
+      "region": "photon-mountain",
+      "address": "2055 Regent Drive, Boulder, Colorado 80309",
+      "lat": 40.004398,
+      "lon": -105.267028,
+      "geo_source": "https://www.colorado.edu/compliance/policies/privacy-statement"
     },
     {
       "id": "firebrand-ventures",
@@ -227,7 +273,8 @@
       "description": "Seed venture firm supporting founders in emerging startup ecosystems.",
       "sources": [
         "https://www.firebrandvc.com/"
-      ]
+      ],
+      "region": "photon-mountain"
     },
     {
       "id": "firstmile-ventures",
@@ -244,7 +291,12 @@
       "description": "Early investor partnering with technology founders in Colorado and Texas.",
       "sources": [
         "https://www.firstmilevc.com/"
-      ]
+      ],
+      "region": "space-peak",
+      "address": "1975 Research Parkway, Suite 255, Colorado Springs, Colorado 80920",
+      "lat": 38.957642,
+      "lon": -104.794719,
+      "geo_source": "https://adviserinfo.sec.gov/firm/summary/311699"
     },
     {
       "id": "foundry-group",
@@ -261,7 +313,12 @@
       "description": "Boulder venture firm known for backing growing technology companies.",
       "sources": [
         "https://foundrygroup.com/"
-      ]
+      ],
+      "region": "photon-mountain",
+      "address": "645 Walnut St, Boulder, Colorado 80302",
+      "lat": 40.015431,
+      "lon": -105.286933,
+      "geo_source": "https://adviserinfo.sec.gov/firm/summary/159541"
     },
     {
       "id": "gan-ventures",
@@ -278,7 +335,12 @@
       "description": "Early venture investor connected to an accelerator network.",
       "sources": [
         "https://www.gan.co/engage/ventures/"
-      ]
+      ],
+      "region": "genome-basin",
+      "address": "1031 33rd Street, Denver, Colorado 80205",
+      "lat": 39.763344,
+      "lon": -104.974519,
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/1691310/000169131016000001/xslFormDX01/primary_doc.xml"
     },
     {
       "id": "greenmont-capital",
@@ -295,7 +357,8 @@
       "description": "Boulder venture investor supporting emerging consumer businesses.",
       "sources": [
         "https://www.greenmontcapital.com/"
-      ]
+      ],
+      "region": "photon-mountain"
     },
     {
       "id": "grotech-ventures",
@@ -318,7 +381,7 @@
       "id": "howdy-partners",
       "name": "Howdy Partners",
       "website": "https://www.howdypartners.com",
-      "hq_city": "Denver",
+      "hq_city": "Durango",
       "investor_type": "vc",
       "stages": [
         "seed"
@@ -329,7 +392,12 @@
       "description": "Howdy Partners, formerly Greater Colorado Venture Fund, supports founders building companies across Colorado.",
       "sources": [
         "https://www.howdypartners.com"
-      ]
+      ],
+      "region": "therma-mesa",
+      "address": "969 1/2 Main Avenue, Durango, Colorado 81301",
+      "lat": 37.274136,
+      "lon": -107.880539,
+      "geo_source": "https://www.downtowndurango.org/directory/greater-colorado-venture-fund"
     },
     {
       "id": "ibex-investors",
@@ -346,7 +414,12 @@
       "description": "Denver investment firm pursuing venture opportunities in mobility and technology.",
       "sources": [
         "https://www.ibexinvestors.com/"
-      ]
+      ],
+      "region": "genome-basin",
+      "address": "101 South Madison Street, Denver, Colorado 80209",
+      "lat": 39.714598,
+      "lon": -104.946244,
+      "geo_source": "https://ibexinvestors.com/contact"
     },
     {
       "id": "iron-gate-capital",
@@ -363,7 +436,8 @@
       "description": "Boulder investment consortium offering access to private company opportunities.",
       "sources": [
         "https://irongatecapital.com/"
-      ]
+      ],
+      "region": "photon-mountain"
     },
     {
       "id": "kokopelli-capital",
@@ -398,7 +472,12 @@
       "description": "Denver venture firm backing interactive entertainment and critical industry technology.",
       "sources": [
         "https://konvoy.vc/"
-      ]
+      ],
+      "region": "photon-mountain",
+      "address": "1615 Platte St, Floor 2, Suite 200, Denver, Colorado 80202",
+      "lat": 39.757597,
+      "lon": -105.007937,
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/1924109/000192410922000001/primary_doc.html"
     },
     {
       "id": "liberty-global-ventures",
@@ -415,7 +494,12 @@
       "description": "Corporate investor with a Denver team backing technologies aligned with its businesses.",
       "sources": [
         "https://www.libertyglobal.com/operations/ventures/"
-      ]
+      ],
+      "region": "photon-mountain",
+      "address": "1550 Wewatta Street, Suite 1000, Denver, Colorado 80202",
+      "lat": 39.752163,
+      "lon": -105.0026,
+      "geo_source": "https://www.libertyglobal.com/contact/"
     },
     {
       "id": "manna-tree",
@@ -432,7 +516,12 @@
       "description": "Investment firm with a Denver office supporting health and wellness brands.",
       "sources": [
         "https://www.mannatreepartners.com/"
-      ]
+      ],
+      "region": "photon-mountain",
+      "address": "1801 Wewatta Street, 11th Floor, Denver, Colorado 80202",
+      "lat": 39.753275,
+      "lon": -105.002579,
+      "geo_source": "https://www.mannatreepartners.com/"
     },
     {
       "id": "massive-capital-partners",
@@ -450,7 +539,12 @@
       "description": "Boulder investor backing deep technology across space and energy.",
       "sources": [
         "https://www.massive.vc/"
-      ]
+      ],
+      "region": "photon-mountain",
+      "address": "2000 Central Avenue, Suite 100, Boulder, Colorado 80301",
+      "lat": 40.020162,
+      "lon": -105.218883,
+      "geo_source": "https://adviserinfo.sec.gov/firm/summary/312781"
     },
     {
       "id": "matchstick-ventures",
@@ -467,7 +561,8 @@
       "description": "Boulder venture investor backing early technology founders.",
       "sources": [
         "https://www.matchstickventures.com/"
-      ]
+      ],
+      "region": "photon-mountain"
     },
     {
       "id": "mergelane",
@@ -484,7 +579,8 @@
       "description": "Boulder venture fund investing in companies with women in leadership.",
       "sources": [
         "https://www.mergelane.com/"
-      ]
+      ],
+      "region": "photon-mountain"
     },
     {
       "id": "meritage-funds",
@@ -501,7 +597,12 @@
       "description": "Denver venture firm financing growing technology businesses.",
       "sources": [
         "https://meritagefunds.com/"
-      ]
+      ],
+      "region": "genome-basin",
+      "address": "501 S Cherry St, Suite 550, Denver, Colorado 80246",
+      "lat": 39.707368,
+      "lon": -104.933473,
+      "geo_source": "https://www.meritage.vc/"
     },
     {
       "id": "range-ventures",
@@ -537,7 +638,12 @@
       "description": "Colorado angel network connecting early founders with local investors.",
       "sources": [
         "https://www.rockiesventureclub.org/"
-      ]
+      ],
+      "region": "photon-mountain",
+      "address": "1415 Park Avenue West, Denver, Colorado 80205",
+      "lat": 39.756612,
+      "lon": -104.989942,
+      "geo_source": "https://www.rockiesventureclub.org/"
     },
     {
       "id": "scape-invest",
@@ -554,7 +660,12 @@
       "description": "Durango accelerator investment program funding businesses in southwest Colorado.",
       "sources": [
         "https://www.goscape.org/invest"
-      ]
+      ],
+      "region": "therma-mesa",
+      "address": "835 Main Ave, Main Mall Ste. 225, Durango, Colorado 81301",
+      "lat": 37.272723,
+      "lon": -107.881003,
+      "geo_source": "https://www.goscape.org/invest"
     },
     {
       "id": "sequel-venture-partners",
@@ -572,7 +683,12 @@
       "description": "Boulder venture firm financing healthcare and enterprise technology founders.",
       "sources": [
         "https://www.sequelvc.com/"
-      ]
+      ],
+      "region": "photon-mountain",
+      "address": "4430 Arapahoe Avenue, Suite 220, Boulder, Colorado 80303",
+      "lat": 40.014444,
+      "lon": -105.244096,
+      "geo_source": "https://www.sequelvc.com/contact-us/"
     },
     {
       "id": "stout-street-capital",
@@ -589,7 +705,12 @@
       "description": "Denver venture investor supporting Rocky Mountain deep technology founders.",
       "sources": [
         "https://stoutstreetcapital.com/"
-      ]
+      ],
+      "region": "genome-basin",
+      "address": "288 Clayton Street, Suite 206, Denver, Colorado 80206",
+      "lat": 39.720769,
+      "lon": -104.955765,
+      "geo_source": "https://denverchamber.org/"
     },
     {
       "id": "tahoma-ventures",
@@ -606,7 +727,8 @@
       "description": "Boulder seed investor working with early technology founders.",
       "sources": [
         "https://tahomaventures.com/"
-      ]
+      ],
+      "region": "photon-mountain"
     },
     {
       "id": "techstars-ventures",
@@ -624,7 +746,12 @@
       "description": "Venture investment platform financing companies in the Techstars network.",
       "sources": [
         "https://www.techstars.com/venture-capital-fund/"
-      ]
+      ],
+      "region": "photon-mountain",
+      "address": "1050 Walnut Street, Suite 202, Boulder, Colorado 80302",
+      "lat": 40.016431,
+      "lon": -105.281498,
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/1674249/000189142221000001/primary_doc.html"
     },
     {
       "id": "telluride-venture-accelerator",
@@ -641,7 +768,12 @@
       "description": "Southwest Colorado accelerator network connecting entrepreneurs to capital and mentors.",
       "sources": [
         "https://tellurideventurenetwork.com/"
-      ]
+      ],
+      "region": "therma-mesa",
+      "address": "220 E. Colorado Avenue, Suite 106, Telluride, Colorado 81435",
+      "lat": 37.936773,
+      "lon": -107.809581,
+      "geo_source": "https://telluridefoundation.org/telluride-venture-accelerator/"
     },
     {
       "id": "upslope-ventures",
@@ -676,7 +808,12 @@
       "description": "Early venture investor focused on software and industrial innovation.",
       "sources": [
         "https://v1.vc/"
-      ]
+      ],
+      "region": "photon-mountain",
+      "address": "625 Alpine Ave, Boulder, Colorado 80304",
+      "lat": 40.025577,
+      "lon": -105.288433,
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/0002056023/000205602325000001/0002056023-25-000001.txt"
     },
     {
       "id": "west-slope-angels",
@@ -693,7 +830,12 @@
       "description": "Angel network connecting western Colorado founders with investors and mentors.",
       "sources": [
         "https://www.westslopeangels.com/"
-      ]
+      ],
+      "region": "genome-basin",
+      "address": "250 Filmore St #225, Denver, Colorado 80206",
+      "lat": 39.720208,
+      "lon": -104.953344,
+      "geo_source": "https://www.westslopeangels.com/contact"
     },
     {
       "id": "xfactor-ventures",

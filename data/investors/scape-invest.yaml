@@ -10,3 +10,8 @@ sectors:
 description: "Durango accelerator investment program funding businesses in southwest Colorado."
 sources:
   - "https://www.goscape.org/invest"
+region: therma-mesa
+address: "835 Main Ave, Main Mall Ste. 225, Durango, Colorado 81301"
+lat: 37.272723
+lon: -107.881003
+geo_source: "https://www.goscape.org/invest"
