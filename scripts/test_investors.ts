@@ -194,9 +194,9 @@ test("optional additive geo fields (address, lat, lon, geo_source) parse and val
     writeFileSync(
       yamlPath,
       [
-        'id: access-venture-partners',
-        'name: "Access Venture Partners"',
-        'website: "https://accessvp.com/"',
+        'id: example-investor',
+        'name: "Example Investor"',
+        'website: "https://example.com/"',
         'hq_city: "Westminster"',
         'investor_type: vc',
         'stages:',
@@ -205,11 +205,11 @@ test("optional additive geo fields (address, lat, lon, geo_source) parse and val
         '  - "enterprise"',
         'description: "Early stage Colorado venture firm backing seed software companies."',
         'sources:',
-        '  - "https://accessvp.com/"',
-        'address: "11001 W 120th Ave, Broomfield, CO 80021"',
+        '  - "https://example.com/"',
+        'address: "100 Example Ave, Westminster, CO 80021"',
         'lat: 39.9145',
         'lon: -105.1211',
-        'geo_source: "https://accessvp.com/contact/"',
+        'geo_source: "https://example.com/contact/"',
         "",
       ].join("\n"),
       "utf8",
@@ -217,19 +217,23 @@ test("optional additive geo fields (address, lat, lon, geo_source) parse and val
     const loaded = loadYaml(yamlPath);
     assert.equal(loaded.lat, 39.9145);
     assert.equal(loaded.lon, -105.1211);
-    assert.equal(validateInvestor(loaded, "access-venture-partners.yaml"), "accessvp.com");
+    assert.equal(validateInvestor(loaded, "example-investor.yaml"), "example.com");
 
     const badLon = clone(loaded);
     badLon.lon = -190;
-    assert.throws(() => validateInvestor(badLon, "access-venture-partners.yaml"), /invalid lon/);
+    assert.throws(() => validateInvestor(badLon, "example-investor.yaml"), /invalid lon/);
+
+    const badAddr = clone(loaded);
+    badAddr.address = "";
+    assert.throws(() => validateInvestor(badAddr, "example-investor.yaml"), /invalid address/);
 
     const unpaired = clone(loaded);
     delete unpaired.lat;
-    assert.throws(() => validateInvestor(unpaired, "access-venture-partners.yaml"), /lat and lon must appear together/);
+    assert.throws(() => validateInvestor(unpaired, "example-investor.yaml"), /lat and lon must appear together/);
 
     const offDomain = clone(loaded);
     offDomain.geo_source = "https://some-other-firm.invalid/contact/";
-    assert.throws(() => validateInvestor(offDomain, "access-venture-partners.yaml"), /geo_source must be an official firm domain/);
+    assert.throws(() => validateInvestor(offDomain, "example-investor.yaml"), /geo_source must be an official firm domain/);
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }
