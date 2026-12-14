@@ -382,9 +382,6 @@ export function validateInvestor(record: unknown, filename: string): string {
       `${filename}: invalid lon`,
     );
   }
-  if ("geo_source" in record) {
-    firstPartyHost(record.geo_source);
-  }
   if ("founded_year" in record) {
     const year = record.founded_year;
     need(
@@ -412,6 +409,9 @@ export function validateInvestor(record: unknown, filename: string): string {
     record.sources.every((source) => firstPartyHost(source) === host),
     "sources must be official firm domains",
   );
+  if ("geo_source" in record) {
+    need(firstPartyHost(record.geo_source) === host, `${filename}: geo_source must be an official firm domain`);
+  }
   return host;
 }
 

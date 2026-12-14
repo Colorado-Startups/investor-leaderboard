@@ -226,6 +226,10 @@ test("optional additive geo fields (address, lat, lon, geo_source) parse and val
     const unpaired = clone(loaded);
     delete unpaired.lat;
     assert.throws(() => validateInvestor(unpaired, "access-venture-partners.yaml"), /lat and lon must appear together/);
+
+    const offDomain = clone(loaded);
+    offDomain.geo_source = "https://some-other-firm.invalid/contact/";
+    assert.throws(() => validateInvestor(offDomain, "access-venture-partners.yaml"), /geo_source must be an official firm domain/);
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }
