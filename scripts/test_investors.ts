@@ -186,3 +186,55 @@ test("initial directory cannot publish ranks", () => {
   (edition.entries as Array<Record<string, unknown>>)[0]!.rank = 1;
   assert.throws(() => validateEdition(edition, records), Error);
 });
+
+test("optional additive geo fields (address, lat, lon, geo_source) parse and validate", () => {
+  const folder = mkdtempSync(join(tmpdir(), "investor-geo-"));
+  try {
+    const yamlPath = join(folder, "geo.yaml");
+    writeFileSync(
+      yamlPath,
+      [
+        'id: example-investor',
+        'name: "Example Investor"',
+        'website: "https://example.com/"',
+        'hq_city: "Westminster"',
+        'investor_type: vc',
+        'stages:',
+        '  - "seed"',
+        'sectors:',
+        '  - "enterprise"',
+        'description: "Early stage Colorado venture firm backing seed software companies."',
+        'sources:',
+        '  - "https://example.com/"',
+        'address: "100 Example Ave, Westminster, CO 80021"',
+        'lat: 39.9145',
+        'lon: -105.1211',
+        'geo_source: "https://example.com/contact/"',
+        "",
+      ].join("\n"),
+      "utf8",
+    );
+    const loaded = loadYaml(yamlPath);
+    assert.equal(loaded.lat, 39.9145);
+    assert.equal(loaded.lon, -105.1211);
+    assert.equal(validateInvestor(loaded, "example-investor.yaml"), "example.com");
+
+    const badLon = clone(loaded);
+    badLon.lon = -190;
+    assert.throws(() => validateInvestor(badLon, "example-investor.yaml"), /invalid lon/);
+
+    const badAddr = clone(loaded);
+    badAddr.address = "";
+    assert.throws(() => validateInvestor(badAddr, "example-investor.yaml"), /invalid address/);
+
+    const unpaired = clone(loaded);
+    delete unpaired.lat;
+    assert.throws(() => validateInvestor(unpaired, "example-investor.yaml"), /lat and lon must appear together/);
+
+    const offDomain = clone(loaded);
+    offDomain.geo_source = "https://some-other-firm.invalid/contact/";
+    assert.throws(() => validateInvestor(offDomain, "example-investor.yaml"), /geo_source must be an official firm domain/);
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+});
