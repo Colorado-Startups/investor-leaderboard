@@ -1,13 +1,17 @@
 id: iron-gate-capital
 name: "Iron Gate Capital"
 website: "https://irongatecapital.com/"
-hq_city: "Boulder"
+hq_city: "Denver"
 investor_type: "family-office"
 stages:
   - "growth-late"
 sectors:
   - "Cross-sector investments"
-description: "Boulder investment consortium offering access to private company opportunities."
+description: "Colorado investment consortium offering access to private company opportunities."
 sources:
   - "https://irongatecapital.com/"
 region: photon-mountain
+address: "1705 17th St, #100, Denver, Colorado 80202"
+lat: 39.753681
+lon: -104.999194
+geo_source: "https://irongatecapital.com/contact"

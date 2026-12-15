@@ -358,7 +358,11 @@
       "sources": [
         "https://www.greenmontcapital.com/"
       ],
-      "region": "photon-mountain"
+      "region": "photon-mountain",
+      "address": "1634 Walnut St, Suite 301, Boulder, Colorado 80302",
+      "lat": 40.018,
+      "lon": -105.273886,
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/1438712/000143871210000003/primary_doc.xml"
     },
     {
       "id": "grotech-ventures",
@@ -425,7 +429,7 @@
       "id": "iron-gate-capital",
       "name": "Iron Gate Capital",
       "website": "https://irongatecapital.com/",
-      "hq_city": "Boulder",
+      "hq_city": "Denver",
       "investor_type": "family-office",
       "stages": [
         "growth-late"
@@ -433,11 +437,15 @@
       "sectors": [
         "Cross-sector investments"
       ],
-      "description": "Boulder investment consortium offering access to private company opportunities.",
+      "description": "Colorado investment consortium offering access to private company opportunities.",
       "sources": [
         "https://irongatecapital.com/"
       ],
-      "region": "photon-mountain"
+      "region": "photon-mountain",
+      "address": "1705 17th St, #100, Denver, Colorado 80202",
+      "lat": 39.753681,
+      "lon": -104.999194,
+      "geo_source": "https://irongatecapital.com/contact"
     },
     {
       "id": "kokopelli-capital",

@@ -11,3 +11,7 @@ description: "Boulder venture investor supporting emerging consumer businesses."
 sources:
   - "https://www.greenmontcapital.com/"
 region: photon-mountain
+address: "1634 Walnut St, Suite 301, Boulder, Colorado 80302"
+lat: 40.018
+lon: -105.273886
+geo_source: "https://www.sec.gov/Archives/edgar/data/1438712/000143871210000003/primary_doc.xml"
