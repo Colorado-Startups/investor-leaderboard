@@ -358,7 +358,11 @@
       "sources": [
         "https://www.greenmontcapital.com/"
       ],
-      "region": "photon-mountain"
+      "region": "photon-mountain",
+      "address": "1634 Walnut St, Suite 301, Boulder, Colorado 80302",
+      "lat": 40.018,
+      "lon": -105.273886,
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/1438712/000143871210000003/primary_doc.xml"
     },
     {
       "id": "grotech-ventures",
@@ -437,7 +441,11 @@
       "sources": [
         "https://irongatecapital.com/"
       ],
-      "region": "photon-mountain"
+      "region": "photon-mountain",
+      "address": "842 W South Boulder Rd, Suite 200, Louisville, Colorado 80027",
+      "lat": 39.986752,
+      "lon": -105.157971,
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/1324694/000132469417000001/primary_doc.xml"
     },
     {
       "id": "kokopelli-capital",
@@ -580,7 +588,11 @@
       "sources": [
         "https://www.mergelane.com/"
       ],
-      "region": "photon-mountain"
+      "region": "photon-mountain",
+      "address": "340 18th St, Boulder, Colorado 80302",
+      "lat": 39.996619,
+      "lon": -105.269946,
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/1752385/000175238518000001/primary_doc.xml"
     },
     {
       "id": "meritage-funds",
@@ -728,7 +740,11 @@
       "sources": [
         "https://tahomaventures.com/"
       ],
-      "region": "photon-mountain"
+      "region": "photon-mountain",
+      "address": "2130 Mesa Dr, Boulder, Colorado 80304",
+      "lat": 40.024901,
+      "lon": -105.269288,
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/1566951/000156695113000001/primary_doc.xml"
     },
     {
       "id": "techstars-ventures",

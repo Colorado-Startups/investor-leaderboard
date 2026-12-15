@@ -11,3 +11,7 @@ description: "Boulder venture fund investing in companies with women in leadersh
 sources:
   - "https://www.mergelane.com/"
 region: photon-mountain
+address: "340 18th St, Boulder, Colorado 80302"
+lat: 39.996619
+lon: -105.269946
+geo_source: "https://www.sec.gov/Archives/edgar/data/1752385/000175238518000001/primary_doc.xml"
