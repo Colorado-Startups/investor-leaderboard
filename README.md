@@ -22,7 +22,7 @@ flowchart LR
 | `therma-caldera` | `thermacaldera.co` | Durango / Southwest Colorado |
 | `helios-mesa` | `heliosmesa.co` | Grand Junction / Fruita / Palisade |
 
-`elsewhere` is the fallback slug outside the six locked regions.
+`elsewhere` is the fallback slug outside the seven locked regions.
 
 | 📊 Track | Measure | Publication rule |
 | --- | --- | --- |
