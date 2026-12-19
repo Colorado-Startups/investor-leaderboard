@@ -45,7 +45,8 @@ export const REGION_SLUGS = new Set([
   "fusion-canyon",
   "genome-basin",
   "aero-plateau",
-  "therma-mesa",
+  "therma-caldera",
+  "helios-mesa",
   "elsewhere",
 ]);
 

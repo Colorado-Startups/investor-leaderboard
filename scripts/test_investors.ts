@@ -55,7 +55,8 @@ test("locked region slugs", () => {
     "fusion-canyon",
     "genome-basin",
     "aero-plateau",
-    "therma-mesa",
+    "therma-caldera",
+    "helios-mesa",
     "elsewhere",
   ]);
   assert.deepEqual(REGION_SLUGS, expected);

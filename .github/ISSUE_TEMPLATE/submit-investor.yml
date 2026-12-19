@@ -26,14 +26,15 @@ body:
     id: region
     attributes:
       label: Colorado Startups region
-      description: Choose the closest locked region, or elsewhere outside the six regions.
+      description: Choose the closest locked region, or elsewhere outside the seven regions.
       options:
         - photon-mountain
         - space-peak
         - fusion-canyon
         - genome-basin
         - aero-plateau
-        - therma-mesa
+        - therma-caldera
+        - helios-mesa
         - elsewhere
     validations:
       required: true
