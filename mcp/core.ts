@@ -19,7 +19,8 @@ export const REGION_SLUGS = [
   "fusion-canyon",
   "genome-basin",
   "aero-plateau",
-  "therma-mesa",
+  "therma-caldera",
+  "helios-mesa",
   "elsewhere",
 ] as const;
 

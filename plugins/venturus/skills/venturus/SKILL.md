@@ -13,7 +13,7 @@ flowchart LR
 
 | Region input | Accepted slugs |
 | --- | --- |
-| `region` | `photon-mountain`, `space-peak`, `fusion-canyon`, `genome-basin`, `aero-plateau`, `therma-mesa`, `elsewhere` |
+| `region` | `photon-mountain`, `space-peak`, `fusion-canyon`, `genome-basin`, `aero-plateau`, `therma-caldera`, `helios-mesa`, `elsewhere` |
 
 | Tool | Use |
 | --- | --- |

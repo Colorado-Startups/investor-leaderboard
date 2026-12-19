@@ -19,7 +19,8 @@ flowchart LR
 | `fusion-canyon` | `fusioncanyon.co` | Fort Collins, Loveland, Windsor |
 | `genome-basin` | `genomebasin.co` | Fitzsimons / CU Anschutz |
 | `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport |
-| `therma-mesa` | `thermamesa.co` | Durango / Southwest Colorado |
+| `therma-caldera` | `thermacaldera.co` | Durango / Southwest Colorado |
+| `helios-mesa` | `heliosmesa.co` | Grand Junction / Fruita / Palisade |
 
 `elsewhere` is the fallback slug outside the six locked regions.
 
