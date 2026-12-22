@@ -1,0 +1,20 @@
+id: sopris-capital
+name: "Sopris Capital"
+website: "https://sopriscapital.com/"
+hq_city: "Aspen"
+investor_type: "family-office"
+stages:
+  - "seed"
+  - "series-a"
+sectors:
+  - "Healthcare"
+  - "SaaS"
+  - "Growth equity"
+description: "Aspen family office and investment firm deploying permanent capital into healthcare and software firms."
+sources:
+  - "https://sopriscapital.com/"
+region: elsewhere
+address: "409 Aspen Airport Business Center, Suite B, Aspen, Colorado 81611"
+lat: 39.218959
+lon: -106.859968
+geo_source: "https://sopriscapital.com/"

@@ -1,0 +1,17 @@
+id: hannah-grey-ventures
+name: "Hannah Grey Ventures"
+website: "https://www.hannahgrey.com/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "pre-seed"
+  - "seed"
+sectors:
+  - "Consumer technology"
+  - "Future of work"
+  - "Digital health"
+description: "Early stage venture firm with a Denver founding partner backing founders shaping everyday life and work."
+sources:
+  - "https://www.hannahgrey.com/"
+  - "https://www.hannahgrey.com/team"
+region: photon-mountain

@@ -1,0 +1,21 @@
+id: stormbreaker-vc
+name: "Stormbreaker VC"
+website: "https://stormbreaker.vc/"
+hq_city: "Arvada"
+investor_type: "vc"
+stages:
+  - "seed"
+  - "series-a"
+  - "series-b"
+sectors:
+  - "Mobility"
+  - "Cybersecurity"
+  - "Artificial intelligence"
+description: "Early stage venture capital firm active in Arvada backing mobility, wireless, and enterprise startups."
+sources:
+  - "https://stormbreaker.vc/"
+region: photon-mountain
+address: "6870 W 52nd Avenue, Suite 210, Arvada, Colorado 80002"
+lat: 39.791001
+lon: -105.073302
+geo_source: "https://www.sec.gov/Archives/edgar/data/2001903/000200190323000002/xslFormDX01/primary_doc.xml"

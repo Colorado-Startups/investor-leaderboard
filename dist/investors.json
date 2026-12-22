@@ -83,6 +83,50 @@
       ]
     },
     {
+      "id": "avesta-fund",
+      "name": "Avesta Fund",
+      "website": "https://www.avesta.fund/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "AI infrastructure",
+        "Energy systems",
+        "Industrial software"
+      ],
+      "description": "Denver venture fund investing in software that unlocks compute, energy, and industrial capacity.",
+      "sources": [
+        "https://www.avesta.fund/",
+        "https://www.avesta.fund/team"
+      ],
+      "region": "photon-mountain"
+    },
+    {
+      "id": "bee-partners",
+      "name": "Bee Partners",
+      "website": "https://beepartners.vc/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed",
+        "seed"
+      ],
+      "sectors": [
+        "Artificial intelligence",
+        "Robotics",
+        "Deep tech"
+      ],
+      "description": "Early stage venture firm with a Denver office backing technical founders in machine intelligence and robotics.",
+      "sources": [
+        "https://beepartners.vc/",
+        "https://beepartners.vc/about-us"
+      ],
+      "region": "photon-mountain"
+    },
+    {
       "id": "bfg-partners",
       "name": "BFG Partners",
       "website": "https://bfgpartners.com/",
@@ -128,6 +172,54 @@
       "geo_source": "https://adviserinfo.sec.gov/firm/summary/285984"
     },
     {
+      "id": "bitkraft-ventures",
+      "name": "BITKRAFT Ventures",
+      "website": "https://www.bitkraft.vc/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "seed",
+        "series-a",
+        "series-b"
+      ],
+      "sectors": [
+        "Gaming",
+        "Interactive media",
+        "Artificial intelligence"
+      ],
+      "description": "Global venture capital firm backing founders building gaming, interactive media, and digital experiences.",
+      "sources": [
+        "https://www.bitkraft.vc/"
+      ],
+      "region": "photon-mountain"
+    },
+    {
+      "id": "blackhorn-ventures",
+      "name": "Blackhorn Ventures",
+      "website": "https://www.blackhornvc.com/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Climate technology",
+        "Industrial innovation",
+        "Robotics"
+      ],
+      "description": "Venture capital firm with a Denver office backing startups that transform how industries build, power, and move.",
+      "sources": [
+        "https://www.blackhornvc.com/",
+        "https://www.blackhornvc.com/contact-us"
+      ],
+      "region": "genome-basin",
+      "address": "44 Cook St, Suite 110, Denver, Colorado 80202",
+      "lat": 39.71694,
+      "lon": -104.947304,
+      "geo_source": "https://www.blackhornvc.com/contact-us"
+    },
+    {
       "id": "boomtown-accelerators",
       "name": "Boomtown Accelerators",
       "website": "https://boomtownaccelerators.com/",
@@ -148,6 +240,48 @@
       "lat": 40.018518,
       "lon": -105.280124,
       "geo_source": "https://boulderdowntown.com/listing/boomtown-accelerator"
+    },
+    {
+      "id": "boulder-angels",
+      "name": "Boulder Angels",
+      "website": "https://www.boulderangels.org/",
+      "hq_city": "Boulder",
+      "investor_type": "angel-group",
+      "stages": [
+        "pre-seed",
+        "seed"
+      ],
+      "sectors": [
+        "Colorado startups",
+        "University spinouts"
+      ],
+      "description": "Boulder alumni angel investor group connecting accredited investors with startups tied to Colorado.",
+      "sources": [
+        "https://www.boulderangels.org/"
+      ],
+      "region": "photon-mountain"
+    },
+    {
+      "id": "boulder-investment-group",
+      "name": "Boulder Investment Group",
+      "website": "https://www.boulderinvestmentgroup.com/",
+      "hq_city": "Boulder",
+      "investor_type": "angel-group",
+      "stages": [
+        "seed",
+        "series-a",
+        "series-b"
+      ],
+      "sectors": [
+        "Alternative investments",
+        "Private equity",
+        "Venture capital"
+      ],
+      "description": "Boulder private investment club connecting accredited members with referred alternative investment offerings.",
+      "sources": [
+        "https://www.boulderinvestmentgroup.com/"
+      ],
+      "region": "photon-mountain"
     },
     {
       "id": "boulder-ventures",
@@ -173,6 +307,31 @@
       "geo_source": "https://www.boulderventures.com/"
     },
     {
+      "id": "bow-river-capital",
+      "name": "Bow River Capital",
+      "website": "https://bowrivercapital.com/",
+      "hq_city": "Denver",
+      "investor_type": "growth-equity",
+      "stages": [
+        "growth-late"
+      ],
+      "sectors": [
+        "Software",
+        "Industrial services",
+        "Healthcare services"
+      ],
+      "description": "Denver alternative asset manager providing growth capital to software and middle market companies.",
+      "sources": [
+        "https://bowrivercapital.com/",
+        "https://bowrivercapital.com/privacy-policy/"
+      ],
+      "region": "genome-basin",
+      "address": "205 Detroit Street, 8th Floor, Denver, Colorado 80206",
+      "lat": 39.719517,
+      "lon": -104.954699,
+      "geo_source": "https://bowrivercapital.com/privacy-policy/"
+    },
+    {
       "id": "break-trail-ventures",
       "name": "Break Trail Ventures",
       "website": "https://www.breaktrailventures.com/",
@@ -195,6 +354,51 @@
       "geo_source": "https://boulderreportinglab.org/2026/12/10/a-57-million-bet-on-reinventing-a-corner-of-boulders-pearl-street-day-and-night/"
     },
     {
+      "id": "brush-creek-partners",
+      "name": "Brush Creek Partners",
+      "website": "https://www.brushcreeklp.com/",
+      "hq_city": "Littleton",
+      "investor_type": "growth-equity",
+      "stages": [
+        "growth-late"
+      ],
+      "sectors": [
+        "Financial services",
+        "Manufacturing",
+        "Distribution"
+      ],
+      "description": "Littleton private equity firm investing growth capital in lower middle market operating businesses.",
+      "sources": [
+        "https://www.brushcreeklp.com/"
+      ],
+      "region": "genome-basin",
+      "address": "2549 W Main St, Suite 201, Littleton, Colorado 80120",
+      "lat": 39.613786,
+      "lon": -105.017841,
+      "geo_source": "https://www.brushcreeklp.com/"
+    },
+    {
+      "id": "buff-gold-ventures",
+      "name": "Buff Gold Ventures",
+      "website": "https://www.buffgoldventures.com/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed",
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Deep tech",
+        "University spinouts"
+      ],
+      "description": "Colorado venture firm backing University of Colorado Boulder founders and licensed university startups.",
+      "sources": [
+        "https://www.buffgoldventures.com/"
+      ],
+      "region": "photon-mountain"
+    },
+    {
       "id": "buoyant-ventures",
       "name": "Buoyant Ventures",
       "website": "https://www.buoyant.vc/",
@@ -210,6 +414,56 @@
       "description": "Climate investor with a Denver team member backing resilient industry technologies.",
       "sources": [
         "https://www.buoyant.vc/"
+      ],
+      "region": "elsewhere"
+    },
+    {
+      "id": "caruso-ventures",
+      "name": "Caruso Ventures",
+      "website": "https://carusoventures.com/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed",
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Aerospace",
+        "Quantum",
+        "Artificial intelligence"
+      ],
+      "description": "Boulder venture capital firm backing technical founders in aerospace, quantum, and artificial intelligence.",
+      "sources": [
+        "https://carusoventures.com/"
+      ],
+      "region": "photon-mountain",
+      "address": "1023 Walnut St, Suite 100, Boulder, Colorado 80302",
+      "lat": 40.016483,
+      "lon": -105.281831,
+      "geo_source": "https://carusoventures.com/"
+    },
+    {
+      "id": "climate-capital",
+      "name": "Climate Capital",
+      "website": "https://www.climatecapital.co/",
+      "hq_city": "San Francisco",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed",
+        "seed",
+        "series-a",
+        "series-b"
+      ],
+      "sectors": [
+        "Climate technology",
+        "Energy abundance",
+        "Resilience"
+      ],
+      "description": "Early stage climate venture fund investing in energy, physical infrastructure, and Colorado startups.",
+      "sources": [
+        "https://www.climatecapital.co/",
+        "https://www.climatecapital.co/team"
       ],
       "region": "elsewhere"
     },
@@ -237,6 +491,127 @@
       "geo_source": "https://www.coloradoimpactfund.com/"
     },
     {
+      "id": "cottonwood-technology-fund",
+      "name": "Cottonwood Technology Fund",
+      "website": "https://www.cottonwood.vc/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed",
+        "seed"
+      ],
+      "sectors": [
+        "Deep tech",
+        "Photonics",
+        "Robotics"
+      ],
+      "description": "Early stage deep technology venture fund in Denver backing hard science, photonics, and robotics teams.",
+      "sources": [
+        "https://www.cottonwood.vc/"
+      ],
+      "region": "photon-mountain",
+      "address": "1720 Wynkoop Street, #402, Denver, Colorado 80202",
+      "lat": 39.753025,
+      "lon": -104.999394,
+      "geo_source": "https://www.cottonwood.vc/"
+    },
+    {
+      "id": "crescendo-capital-partners",
+      "name": "Crescendo Capital Partners",
+      "website": "https://www.crescendocp.com/",
+      "hq_city": "Centennial",
+      "investor_type": "growth-equity",
+      "stages": [
+        "seed",
+        "series-a",
+        "growth-late"
+      ],
+      "sectors": [
+        "Manufacturing",
+        "Telecommunications",
+        "Healthcare"
+      ],
+      "description": "Centennial private investment firm providing capital to early stage and middle market businesses.",
+      "sources": [
+        "https://www.crescendocp.com/",
+        "https://www.crescendocp.com/contact"
+      ],
+      "region": "aero-plateau",
+      "address": "15055 E Hinsdale Drive, Centennial, Colorado 80112",
+      "lat": 39.582839,
+      "lon": -104.811763,
+      "geo_source": "https://www.crescendocp.com/contact"
+    },
+    {
+      "id": "cu-healthcare-innovation-fund",
+      "name": "CU Healthcare Innovation Fund",
+      "website": "https://www.cuvcfund.com/",
+      "hq_city": "Aurora",
+      "investor_type": "vc",
+      "stages": [
+        "series-a",
+        "series-b",
+        "growth-late"
+      ],
+      "sectors": [
+        "Healthtech",
+        "Medtech",
+        "Therapeutics"
+      ],
+      "description": "Independent healthcare venture fund at the University of Colorado Anschutz campus in Aurora.",
+      "sources": [
+        "https://www.cuvcfund.com/",
+        "https://www.cuvcfund.com/contact"
+      ],
+      "region": "genome-basin",
+      "address": "12635 E. Montview Blvd., Suite 100, Aurora, Colorado 80045",
+      "lat": 39.747481,
+      "lon": -104.839448,
+      "geo_source": "https://www.cuvcfund.com/contact"
+    },
+    {
+      "id": "d4-investments",
+      "name": "D4 Investments",
+      "website": "https://www.d4investments.com/",
+      "hq_city": "Denver",
+      "investor_type": "family-office",
+      "stages": [
+        "pre-seed",
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Industrial AI",
+        "Robotics",
+        "Quantum"
+      ],
+      "description": "Family office and venture investor operating in Denver backing industrial artificial intelligence and robotics.",
+      "sources": [
+        "https://www.d4investments.com/"
+      ],
+      "region": "photon-mountain"
+    },
+    {
+      "id": "delta-v-capital",
+      "name": "Delta-v Capital",
+      "website": "https://deltavcapital.com/",
+      "hq_city": "Denver",
+      "investor_type": "growth-equity",
+      "stages": [
+        "growth-late"
+      ],
+      "sectors": [
+        "Enterprise software",
+        "Cloud infrastructure",
+        "SaaS"
+      ],
+      "description": "Growth equity firm headquartered in Denver investing in expansion stage software and cloud companies.",
+      "sources": [
+        "https://deltavcapital.com/"
+      ],
+      "region": "photon-mountain"
+    },
+    {
       "id": "deming-center-venture-fund",
       "name": "Deming Center Venture Fund",
       "website": "https://www.colorado.edu/dcvf/",
@@ -257,6 +632,103 @@
       "lat": 40.004398,
       "lon": -105.267028,
       "geo_source": "https://www.colorado.edu/compliance/policies/privacy-statement"
+    },
+    {
+      "id": "denver-ventures",
+      "name": "Denver Ventures",
+      "website": "https://denverventures.co/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed",
+        "seed",
+        "series-a",
+        "series-b"
+      ],
+      "sectors": [
+        "Software",
+        "Deep tech",
+        "Aerospace"
+      ],
+      "description": "Denver venture capital firm backing founders from early stages through growth across technology sectors.",
+      "sources": [
+        "https://denverventures.co/",
+        "https://denverventures.co/contact/"
+      ],
+      "region": "photon-mountain",
+      "address": "1900 Lawrence Street, Suite 1930, Denver, Colorado 80202",
+      "lat": 39.751338,
+      "lon": -104.992823,
+      "geo_source": "https://denverventures.co/contact/"
+    },
+    {
+      "id": "dry-fly-capital",
+      "name": "Dry Fly Capital",
+      "website": "https://www.dryflycap.com/",
+      "hq_city": "Littleton",
+      "investor_type": "growth-equity",
+      "stages": [
+        "growth-late"
+      ],
+      "sectors": [
+        "Distribution",
+        "Manufacturing",
+        "Business services"
+      ],
+      "description": "Littleton private investment firm backing growth stage and lower middle market operating businesses.",
+      "sources": [
+        "https://www.dryflycap.com/"
+      ],
+      "region": "genome-basin",
+      "address": "5901 S Middlefield Rd, Suite 100, Littleton, Colorado 80123",
+      "lat": 39.608027,
+      "lon": -105.035078,
+      "geo_source": "https://www.dryflycap.com/"
+    },
+    {
+      "id": "ensemble-innovation-ventures",
+      "name": "Ensemble Innovation Ventures",
+      "website": "https://ensembleinnovationventures.com/",
+      "hq_city": "Broomfield",
+      "investor_type": "vc",
+      "stages": [
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Healthcare",
+        "Wellness",
+        "Innovation"
+      ],
+      "description": "Broomfield venture capital firm investing in companies advancing community health and wellness innovation.",
+      "sources": [
+        "https://ensembleinnovationventures.com/"
+      ],
+      "region": "photon-mountain",
+      "address": "8300 Arista Place, Suite 300, Broomfield, Colorado 80021",
+      "lat": 39.905758,
+      "lon": -105.089314,
+      "geo_source": "https://ensembleinnovationventures.com/"
+    },
+    {
+      "id": "everywhere-ventures",
+      "name": "Everywhere Ventures",
+      "website": "https://www.everywhere.vc/",
+      "hq_city": "Boulder",
+      "investor_type": "micro-vc",
+      "stages": [
+        "pre-seed"
+      ],
+      "sectors": [
+        "Software",
+        "Hardware",
+        "Emerging technology"
+      ],
+      "description": "Global founder collective venture fund with Colorado leadership backing early technology startups.",
+      "sources": [
+        "https://www.everywhere.vc/"
+      ],
+      "region": "photon-mountain"
     },
     {
       "id": "firebrand-ventures",
@@ -299,6 +771,30 @@
       "geo_source": "https://adviserinfo.sec.gov/firm/summary/311699"
     },
     {
+      "id": "flow-creek-capital",
+      "name": "Flow Creek Capital",
+      "website": "https://www.flowcreekcapital.com/",
+      "hq_city": "Louisville",
+      "investor_type": "family-office",
+      "stages": [
+        "growth-late"
+      ],
+      "sectors": [
+        "Energy",
+        "Manufacturing",
+        "Consumer services"
+      ],
+      "description": "Colorado private investment manager and family office deploying growth capital into operating companies.",
+      "sources": [
+        "https://www.flowcreekcapital.com/"
+      ],
+      "region": "photon-mountain",
+      "address": "357 S McCaslin Blvd, Suite 200, Louisville, Colorado 80027",
+      "lat": 39.949839,
+      "lon": -105.164842,
+      "geo_source": "https://www.flowcreekcapital.com/"
+    },
+    {
       "id": "foundry-group",
       "name": "Foundry Group",
       "website": "https://foundrygroup.com/",
@@ -319,6 +815,51 @@
       "lat": 40.015431,
       "lon": -105.286933,
       "geo_source": "https://adviserinfo.sec.gov/firm/summary/159541"
+    },
+    {
+      "id": "fovc",
+      "name": "FOVC",
+      "website": "https://www.fo.vc/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed",
+        "seed"
+      ],
+      "sectors": [
+        "Enterprise software",
+        "Fintech",
+        "Marketplaces"
+      ],
+      "description": "Early stage venture capital firm active in Boulder backing vertical software and fintech founders.",
+      "sources": [
+        "https://www.fo.vc/"
+      ],
+      "region": "photon-mountain"
+    },
+    {
+      "id": "free-radical-ventures",
+      "name": "Free Radical Ventures",
+      "website": "https://www.freeradicalventures.com/",
+      "hq_city": "Littleton",
+      "investor_type": "vc",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Energy tech",
+        "Deep tech",
+        "Clean tech"
+      ],
+      "description": "Denver area seed stage venture firm backing energy technology, hard tech, and clean tech founders.",
+      "sources": [
+        "https://www.freeradicalventures.com/"
+      ],
+      "region": "genome-basin",
+      "address": "5837 S Gallup St, Suite 130C, Littleton, Colorado 80120",
+      "lat": 39.610796,
+      "lon": -105.002182,
+      "geo_source": "https://www.freeradicalventures.com/"
     },
     {
       "id": "gan-ventures",
@@ -382,6 +923,73 @@
       ]
     },
     {
+      "id": "groundswell-ventures",
+      "name": "Groundswell Ventures",
+      "website": "https://www.groundswell-ventures.com/",
+      "hq_city": "Denver",
+      "investor_type": "impact-fund",
+      "stages": [
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Climate health",
+        "Clean energy",
+        "Sustainable agriculture"
+      ],
+      "description": "Denver venture fund investing at the intersection of human health and climate technology.",
+      "sources": [
+        "https://www.groundswell-ventures.com/"
+      ],
+      "region": "photon-mountain"
+    },
+    {
+      "id": "hannah-grey-ventures",
+      "name": "Hannah Grey Ventures",
+      "website": "https://www.hannahgrey.com/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed",
+        "seed"
+      ],
+      "sectors": [
+        "Consumer technology",
+        "Future of work",
+        "Digital health"
+      ],
+      "description": "Early stage venture firm with a Denver founding partner backing founders shaping everyday life and work.",
+      "sources": [
+        "https://www.hannahgrey.com/",
+        "https://www.hannahgrey.com/team"
+      ],
+      "region": "photon-mountain"
+    },
+    {
+      "id": "highpoint-ventures",
+      "name": "Highpoint Ventures",
+      "website": "https://highpointvc.com/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed",
+        "seed"
+      ],
+      "sectors": [
+        "Healthcare",
+        "Enterprise technology"
+      ],
+      "description": "Boulder early stage venture capital firm backing healthcare and technology founders.",
+      "sources": [
+        "https://highpointvc.com/"
+      ],
+      "region": "photon-mountain",
+      "address": "1941 Pearl St, Suite 200, Boulder, Colorado 80302",
+      "lat": 40.019983,
+      "lon": -105.270092,
+      "geo_source": "https://highpointvc.com/"
+    },
+    {
       "id": "howdy-partners",
       "name": "Howdy Partners",
       "website": "https://www.howdypartners.com",
@@ -426,6 +1034,52 @@
       "geo_source": "https://ibexinvestors.com/contact"
     },
     {
+      "id": "industrious-ventures",
+      "name": "Industrious Ventures",
+      "website": "https://industrious.vc/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed",
+        "seed"
+      ],
+      "sectors": [
+        "Industrial technology",
+        "Software",
+        "Deep tech"
+      ],
+      "description": "Early stage venture capital firm with Denver team members backing technical industrial founders.",
+      "sources": [
+        "https://industrious.vc/",
+        "https://industrious.vc/team/"
+      ],
+      "region": "photon-mountain"
+    },
+    {
+      "id": "innosphere-ventures-fund",
+      "name": "Innosphere Ventures Fund",
+      "website": "https://innospherefund.com/",
+      "hq_city": "Fort Collins",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed",
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "SaaS",
+        "Cleantech",
+        "Medtech"
+      ],
+      "description": "Northern Colorado venture capital firm backing science and technology startups across the Mountain Plains.",
+      "sources": [
+        "https://innospherefund.com/",
+        "https://innospherefund.com/firm/",
+        "https://innospherefund.com/leaders/"
+      ],
+      "region": "fusion-canyon"
+    },
+    {
       "id": "iron-gate-capital",
       "name": "Iron Gate Capital",
       "website": "https://irongatecapital.com/",
@@ -446,6 +1100,27 @@
       "lat": 39.753681,
       "lon": -104.999194,
       "geo_source": "https://irongatecapital.com/contact"
+    },
+    {
+      "id": "kickstart-fund",
+      "name": "Kickstart Fund",
+      "website": "https://kickstart.com/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed",
+        "seed"
+      ],
+      "sectors": [
+        "SaaS",
+        "Fintech",
+        "Healthtech"
+      ],
+      "description": "Early stage venture capital firm backing technology founders across Colorado and Utah.",
+      "sources": [
+        "https://kickstart.com/"
+      ],
+      "region": "photon-mountain"
     },
     {
       "id": "kokopelli-capital",
@@ -613,6 +1288,143 @@
       "geo_source": "https://www.meritage.vc/"
     },
     {
+      "id": "monarch-investment-group",
+      "name": "Monarch Investment and Management Group",
+      "website": "https://www.mimginvestment.com/",
+      "hq_city": "Franktown",
+      "investor_type": "growth-equity",
+      "stages": [
+        "growth-late"
+      ],
+      "sectors": [
+        "Real estate",
+        "Multifamily"
+      ],
+      "description": "Private real estate investment and management firm headquartered in Franktown, Colorado.",
+      "sources": [
+        "https://www.mimginvestment.com/"
+      ],
+      "region": "elsewhere"
+    },
+    {
+      "id": "moxxie-ventures",
+      "name": "Moxxie Ventures",
+      "website": "https://www.moxxie.vc/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "Enterprise software",
+        "Consumer technology",
+        "Fintech"
+      ],
+      "description": "Seed stage venture capital firm operating in Boulder and San Francisco backing mission driven founders.",
+      "sources": [
+        "https://www.moxxie.vc/"
+      ],
+      "region": "photon-mountain"
+    },
+    {
+      "id": "next-frontier-capital",
+      "name": "Next Frontier Capital",
+      "website": "https://nextfrontiercapital.com/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Enterprise software",
+        "National security",
+        "Climate technology"
+      ],
+      "description": "Rocky Mountain venture capital firm with a Boulder office backing mission driven technology founders.",
+      "sources": [
+        "https://nextfrontiercapital.com/"
+      ],
+      "region": "photon-mountain",
+      "address": "1801 13th St, Suite 302, Boulder, Colorado 80302",
+      "lat": 40.016229,
+      "lon": -105.2781,
+      "geo_source": "https://nextfrontiercapital.com/"
+    },
+    {
+      "id": "nomadic-venture-partners",
+      "name": "Nomadic Venture Partners",
+      "website": "https://nomadicvp.com/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed",
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Climate technology",
+        "Critical minerals",
+        "Industrial decarbonization"
+      ],
+      "description": "Early stage venture firm investing in industrial decarbonization and critical mineral companies.",
+      "sources": [
+        "https://nomadicvp.com/"
+      ],
+      "region": "photon-mountain"
+    },
+    {
+      "id": "one-funds",
+      "name": "ONE Funds",
+      "website": "https://onefunds.com/",
+      "hq_city": "Colorado Springs",
+      "investor_type": "vc",
+      "stages": [
+        "seed",
+        "series-a",
+        "series-b"
+      ],
+      "sectors": [
+        "Defense technology",
+        "Aerospace",
+        "Cybersecurity"
+      ],
+      "description": "Colorado Springs venture capital firm backing critical defense, aerospace, and cybersecurity startups.",
+      "sources": [
+        "https://onefunds.com/",
+        "https://onefunds.com/contact/"
+      ],
+      "region": "space-peak",
+      "address": "422 E Vermijo Avenue, Colorado Springs, Colorado 80903",
+      "lat": 38.829487,
+      "lon": -104.817023,
+      "geo_source": "https://onefunds.com/contact/"
+    },
+    {
+      "id": "rallyday-partners",
+      "name": "Rallyday Partners",
+      "website": "https://rallydaypartners.com/",
+      "hq_city": "Denver",
+      "investor_type": "growth-equity",
+      "stages": [
+        "growth-late"
+      ],
+      "sectors": [
+        "Healthcare services",
+        "Education",
+        "IT services"
+      ],
+      "description": "Denver private equity firm partnering with founder led lower middle market growth companies.",
+      "sources": [
+        "https://rallydaypartners.com/"
+      ],
+      "region": "genome-basin",
+      "address": "250 Fillmore St, Suite 225, Denver, Colorado 80206",
+      "lat": 39.720208,
+      "lon": -104.953344,
+      "geo_source": "https://rallydaypartners.com/"
+    },
+    {
       "id": "range-ventures",
       "name": "Range Ventures",
       "website": "https://range.vc/",
@@ -652,6 +1464,30 @@
       "lat": 39.756612,
       "lon": -104.989942,
       "geo_source": "https://www.rockiesventureclub.org/"
+    },
+    {
+      "id": "rubicon-technology-partners",
+      "name": "Rubicon Technology Partners",
+      "website": "https://www.rubicontp.com/",
+      "hq_city": "Boulder",
+      "investor_type": "growth-equity",
+      "stages": [
+        "growth-late"
+      ],
+      "sectors": [
+        "Enterprise software",
+        "Technology services"
+      ],
+      "description": "Boulder private equity firm investing in and scaling enterprise software businesses across North America.",
+      "sources": [
+        "https://www.rubicontp.com/",
+        "https://www.rubicontp.com/contact/"
+      ],
+      "region": "photon-mountain",
+      "address": "1470 Walnut Street, Suite 400, Boulder, Colorado 80302",
+      "lat": 40.01755,
+      "lon": -105.276085,
+      "geo_source": "https://www.rubicontp.com/contact/"
     },
     {
       "id": "scape-invest",
@@ -697,6 +1533,107 @@
       "lat": 40.014444,
       "lon": -105.244096,
       "geo_source": "https://www.sequelvc.com/contact-us/"
+    },
+    {
+      "id": "service-provider-capital",
+      "name": "Service Provider Capital",
+      "website": "https://www.serviceprovidercapital.com/",
+      "hq_city": "Vail",
+      "investor_type": "vc",
+      "stages": [
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Enterprise SaaS",
+        "Fintech",
+        "Artificial intelligence"
+      ],
+      "description": "Vail venture capital firm investing alongside institutional leads through Rocky Mountain and regional funds.",
+      "sources": [
+        "https://www.serviceprovidercapital.com/"
+      ],
+      "region": "elsewhere",
+      "address": "2121 Frontage Road W, Suite 256, Vail, Colorado 81657",
+      "lat": 39.627358,
+      "lon": -106.420579,
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/2025983/000123191925000272/xslFormDX01/primary_doc.xml"
+    },
+    {
+      "id": "sopris-capital",
+      "name": "Sopris Capital",
+      "website": "https://sopriscapital.com/",
+      "hq_city": "Aspen",
+      "investor_type": "family-office",
+      "stages": [
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Healthcare",
+        "SaaS",
+        "Growth equity"
+      ],
+      "description": "Aspen family office and investment firm deploying permanent capital into healthcare and software firms.",
+      "sources": [
+        "https://sopriscapital.com/"
+      ],
+      "region": "elsewhere",
+      "address": "409 Aspen Airport Business Center, Suite B, Aspen, Colorado 81611",
+      "lat": 39.218959,
+      "lon": -106.859968,
+      "geo_source": "https://sopriscapital.com/"
+    },
+    {
+      "id": "springtime-ventures",
+      "name": "SpringTime Ventures",
+      "website": "https://springtimeventures.com/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed",
+        "seed"
+      ],
+      "sectors": [
+        "Healthcare",
+        "Fintech",
+        "Logistics"
+      ],
+      "description": "Seed stage venture firm in Colorado backing healthcare, fintech, and logistics technology startups.",
+      "sources": [
+        "https://springtimeventures.com/"
+      ],
+      "region": "photon-mountain",
+      "address": "1962 Blake Street, Suite 200, Denver, Colorado 80202",
+      "lat": 39.753919,
+      "lon": -104.99469,
+      "geo_source": "https://springtimeventures.com/"
+    },
+    {
+      "id": "stormbreaker-vc",
+      "name": "Stormbreaker VC",
+      "website": "https://stormbreaker.vc/",
+      "hq_city": "Arvada",
+      "investor_type": "vc",
+      "stages": [
+        "seed",
+        "series-a",
+        "series-b"
+      ],
+      "sectors": [
+        "Mobility",
+        "Cybersecurity",
+        "Artificial intelligence"
+      ],
+      "description": "Early stage venture capital firm active in Arvada backing mobility, wireless, and enterprise startups.",
+      "sources": [
+        "https://stormbreaker.vc/"
+      ],
+      "region": "photon-mountain",
+      "address": "6870 W 52nd Avenue, Suite 210, Arvada, Colorado 80002",
+      "lat": 39.791001,
+      "lon": -105.073302,
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/2001903/000200190323000002/xslFormDX01/primary_doc.xml"
     },
     {
       "id": "stout-street-capital",
@@ -784,6 +1721,178 @@
       "geo_source": "https://telluridefoundation.org/telluride-venture-accelerator/"
     },
     {
+      "id": "teneleven-ventures",
+      "name": "TenEleven Ventures",
+      "website": "https://www.1011vc.com/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "seed",
+        "series-a",
+        "series-b",
+        "growth-late"
+      ],
+      "sectors": [
+        "Cybersecurity"
+      ],
+      "description": "Specialized cybersecurity venture capital firm with a Boulder office investing from seed through growth.",
+      "sources": [
+        "https://www.1011vc.com/"
+      ],
+      "region": "photon-mountain",
+      "address": "777 Pearl Street, Suite 211, Boulder, Colorado 80302",
+      "lat": 40.016786,
+      "lon": -105.285598,
+      "geo_source": "https://www.1011vc.com/"
+    },
+    {
+      "id": "terraforge-capital",
+      "name": "TerraForge Capital",
+      "website": "https://www.terraforgecapital.com/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Energy",
+        "Space",
+        "Critical minerals"
+      ],
+      "description": "Boulder venture firm backing founders building energy, space, transportation, and industrial technologies.",
+      "sources": [
+        "https://www.terraforgecapital.com/"
+      ],
+      "region": "photon-mountain"
+    },
+    {
+      "id": "the-broe-group",
+      "name": "The Broe Group",
+      "website": "https://broe.com/",
+      "hq_city": "Denver",
+      "investor_type": "family-office",
+      "stages": [
+        "growth-late"
+      ],
+      "sectors": [
+        "Real estate",
+        "Rail",
+        "Infrastructure"
+      ],
+      "description": "Denver private investment group deploying capital across real estate, rail, energy, and infrastructure.",
+      "sources": [
+        "https://broe.com/",
+        "https://broe.com/contact/"
+      ],
+      "region": "genome-basin",
+      "address": "252 Clayton St, Denver, Colorado 80206",
+      "lat": 39.72023,
+      "lon": -104.955767,
+      "geo_source": "https://broe.com/contact/"
+    },
+    {
+      "id": "thermo-companies",
+      "name": "Thermo Companies",
+      "website": "https://www.thermoco.com/",
+      "hq_city": "Denver",
+      "investor_type": "family-office",
+      "stages": [
+        "seed",
+        "series-a",
+        "series-b",
+        "growth-late"
+      ],
+      "sectors": [
+        "Energy",
+        "Satellite",
+        "Cybersecurity"
+      ],
+      "description": "Denver private investment company deploying permanent capital across energy, satellite, and data sectors.",
+      "sources": [
+        "https://www.thermoco.com/",
+        "https://www.thermoco.com/investments/"
+      ],
+      "region": "photon-mountain",
+      "address": "1735 19th Street, #200, Denver, Colorado 80202",
+      "lat": 39.755125,
+      "lon": -104.997567,
+      "geo_source": "https://www.thermoco.com/"
+    },
+    {
+      "id": "trailhead-capital",
+      "name": "Trailhead Capital",
+      "website": "https://www.trailheadcap.com/",
+      "hq_city": "Denver",
+      "investor_type": "impact-fund",
+      "stages": [
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Regenerative agriculture",
+        "Food systems"
+      ],
+      "description": "Denver impact investment firm backing entrepreneurs building regenerative food and agriculture businesses.",
+      "sources": [
+        "https://www.trailheadcap.com/"
+      ],
+      "region": "genome-basin",
+      "address": "100 Garfield St, Suite 305, Denver, Colorado 80206",
+      "lat": 39.717867,
+      "lon": -104.943685,
+      "geo_source": "https://www.trailheadcap.com/"
+    },
+    {
+      "id": "tranquillion",
+      "name": "Tranquillion",
+      "website": "https://tranquillion.com/",
+      "hq_city": "Denver",
+      "investor_type": "family-office",
+      "stages": [
+        "seed",
+        "series-a",
+        "series-b"
+      ],
+      "sectors": [
+        "Climate technology",
+        "Health",
+        "Impact investing"
+      ],
+      "description": "Colorado family office and impact platform deploying capital across climate, health, and resilience.",
+      "sources": [
+        "https://tranquillion.com/",
+        "https://tranquillion.com/about/"
+      ],
+      "region": "photon-mountain"
+    },
+    {
+      "id": "unless-vc",
+      "name": "Unless VC",
+      "website": "https://www.unless.co/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "seed",
+        "series-a",
+        "series-b"
+      ],
+      "sectors": [
+        "Industrial systems",
+        "Manufacturing",
+        "Energy"
+      ],
+      "description": "Boulder venture firm providing patient capital for industrial, manufacturing, energy, and logistics teams.",
+      "sources": [
+        "https://www.unless.co/"
+      ],
+      "region": "photon-mountain",
+      "address": "1120-1/2 Pine Street, Boulder, Colorado 80302",
+      "lat": 40.01965,
+      "lon": -105.281669,
+      "geo_source": "https://www.unless.co/"
+    },
+    {
       "id": "upslope-ventures",
       "name": "Upslope Ventures",
       "website": "https://www.upslope.vc/",
@@ -824,6 +1933,54 @@
       "geo_source": "https://www.sec.gov/Archives/edgar/data/0002056023/000205602325000001/0002056023-25-000001.txt"
     },
     {
+      "id": "vault-fund",
+      "name": "Vault Fund",
+      "website": "https://vaultfund.com/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Venture studios",
+        "Company builders"
+      ],
+      "description": "Boulder investment fund backing venture studios and company building firms across technology sectors.",
+      "sources": [
+        "https://vaultfund.com/"
+      ],
+      "region": "photon-mountain",
+      "address": "1919 14th Street, Suite 700, Boulder, Colorado 80302",
+      "lat": 40.017633,
+      "lon": -105.277172,
+      "geo_source": "https://vaultfund.com/"
+    },
+    {
+      "id": "vision-ridge-partners",
+      "name": "Vision Ridge Partners",
+      "website": "https://vision-ridge.com/",
+      "hq_city": "Boulder",
+      "investor_type": "growth-equity",
+      "stages": [
+        "growth-late"
+      ],
+      "sectors": [
+        "Clean energy",
+        "Transportation",
+        "Agriculture"
+      ],
+      "description": "Boulder sustainable real assets investor transforming energy, transportation, and agriculture businesses.",
+      "sources": [
+        "https://vision-ridge.com/"
+      ],
+      "region": "photon-mountain",
+      "address": "1011 Walnut St, Suite 400, Boulder, Colorado 80302",
+      "lat": 40.016458,
+      "lon": -105.281958,
+      "geo_source": "https://vision-ridge.com/"
+    },
+    {
       "id": "west-slope-angels",
       "name": "West Slope Angels",
       "website": "https://www.westslopeangels.com/",
@@ -837,13 +1994,31 @@
       ],
       "description": "Angel network connecting western Colorado founders with investors and mentors.",
       "sources": [
-        "https://www.westslopeangels.com/"
+        "https://www.westslopeangels.com/",
+        "https://www.westslopeangels.com/contact"
       ],
-      "region": "genome-basin",
-      "address": "250 Filmore St #225, Denver, Colorado 80206",
-      "lat": 39.720208,
-      "lon": -104.953344,
-      "geo_source": "https://www.westslopeangels.com/contact"
+      "region": "helios-mesa"
+    },
+    {
+      "id": "wildwood-ventures",
+      "name": "Wildwood Ventures",
+      "website": "https://wildwood.vc/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed",
+        "seed"
+      ],
+      "sectors": [
+        "Health",
+        "Wellness",
+        "Active lifestyle"
+      ],
+      "description": "Denver early stage venture firm backing technology startups focused on health and active living.",
+      "sources": [
+        "https://wildwood.vc/"
+      ],
+      "region": "photon-mountain"
     },
     {
       "id": "xfactor-ventures",
@@ -862,6 +2037,29 @@
       "sources": [
         "https://www.xfactor.ventures/"
       ]
+    },
+    {
+      "id": "zf-capital",
+      "name": "ZF Capital",
+      "website": "https://zfcdenver.com/",
+      "hq_city": "Denver",
+      "investor_type": "family-office",
+      "stages": [
+        "growth-late"
+      ],
+      "sectors": [
+        "Real estate",
+        "Development"
+      ],
+      "description": "Denver family office and real estate investment firm deploying patient capital across the Front Range.",
+      "sources": [
+        "https://zfcdenver.com/"
+      ],
+      "region": "photon-mountain",
+      "address": "1601 Arapahoe Street, D&F Clocktower, 2nd Floor, Denver, Colorado 80202",
+      "lat": 39.747957,
+      "lon": -104.995688,
+      "geo_source": "https://zfcdenver.com/"
     },
     {
       "id": "zoma-capital",

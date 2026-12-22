@@ -1,0 +1,15 @@
+id: moxxie-ventures
+name: "Moxxie Ventures"
+website: "https://www.moxxie.vc/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Enterprise software"
+  - "Consumer technology"
+  - "Fintech"
+description: "Seed stage venture capital firm operating in Boulder and San Francisco backing mission driven founders."
+sources:
+  - "https://www.moxxie.vc/"
+region: photon-mountain

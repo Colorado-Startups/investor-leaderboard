@@ -1,0 +1,20 @@
+id: ensemble-innovation-ventures
+name: "Ensemble Innovation Ventures"
+website: "https://ensembleinnovationventures.com/"
+hq_city: "Broomfield"
+investor_type: "vc"
+stages:
+  - "seed"
+  - "series-a"
+sectors:
+  - "Healthcare"
+  - "Wellness"
+  - "Innovation"
+description: "Broomfield venture capital firm investing in companies advancing community health and wellness innovation."
+sources:
+  - "https://ensembleinnovationventures.com/"
+region: photon-mountain
+address: "8300 Arista Place, Suite 300, Broomfield, Colorado 80021"
+lat: 39.905758
+lon: -105.089314
+geo_source: "https://ensembleinnovationventures.com/"

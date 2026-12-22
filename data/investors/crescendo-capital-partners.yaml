@@ -1,0 +1,22 @@
+id: crescendo-capital-partners
+name: "Crescendo Capital Partners"
+website: "https://www.crescendocp.com/"
+hq_city: "Centennial"
+investor_type: "growth-equity"
+stages:
+  - "seed"
+  - "series-a"
+  - "growth-late"
+sectors:
+  - "Manufacturing"
+  - "Telecommunications"
+  - "Healthcare"
+description: "Centennial private investment firm providing capital to early stage and middle market businesses."
+sources:
+  - "https://www.crescendocp.com/"
+  - "https://www.crescendocp.com/contact"
+region: aero-plateau
+address: "15055 E Hinsdale Drive, Centennial, Colorado 80112"
+lat: 39.582839
+lon: -104.811763
+geo_source: "https://www.crescendocp.com/contact"

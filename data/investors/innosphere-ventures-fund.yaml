@@ -1,0 +1,19 @@
+id: innosphere-ventures-fund
+name: "Innosphere Ventures Fund"
+website: "https://innospherefund.com/"
+hq_city: "Fort Collins"
+investor_type: "vc"
+stages:
+  - "pre-seed"
+  - "seed"
+  - "series-a"
+sectors:
+  - "SaaS"
+  - "Cleantech"
+  - "Medtech"
+description: "Northern Colorado venture capital firm backing science and technology startups across the Mountain Plains."
+sources:
+  - "https://innospherefund.com/"
+  - "https://innospherefund.com/firm/"
+  - "https://innospherefund.com/leaders/"
+region: fusion-canyon

@@ -1,0 +1,19 @@
+id: vault-fund
+name: "Vault Fund"
+website: "https://vaultfund.com/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "seed"
+  - "series-a"
+sectors:
+  - "Venture studios"
+  - "Company builders"
+description: "Boulder investment fund backing venture studios and company building firms across technology sectors."
+sources:
+  - "https://vaultfund.com/"
+region: photon-mountain
+address: "1919 14th Street, Suite 700, Boulder, Colorado 80302"
+lat: 40.017633
+lon: -105.277172
+geo_source: "https://vaultfund.com/"

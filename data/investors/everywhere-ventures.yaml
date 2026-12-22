@@ -1,0 +1,15 @@
+id: everywhere-ventures
+name: "Everywhere Ventures"
+website: "https://www.everywhere.vc/"
+hq_city: "Boulder"
+investor_type: "micro-vc"
+stages:
+  - "pre-seed"
+sectors:
+  - "Software"
+  - "Hardware"
+  - "Emerging technology"
+description: "Global founder collective venture fund with Colorado leadership backing early technology startups."
+sources:
+  - "https://www.everywhere.vc/"
+region: photon-mountain

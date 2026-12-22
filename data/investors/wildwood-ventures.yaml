@@ -1,0 +1,16 @@
+id: wildwood-ventures
+name: "Wildwood Ventures"
+website: "https://wildwood.vc/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "pre-seed"
+  - "seed"
+sectors:
+  - "Health"
+  - "Wellness"
+  - "Active lifestyle"
+description: "Denver early stage venture firm backing technology startups focused on health and active living."
+sources:
+  - "https://wildwood.vc/"
+region: photon-mountain

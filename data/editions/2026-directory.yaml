@@ -13,40 +13,98 @@ entries:
     name: "AI Capital"
   - investor: alta-partners
     name: "Alta Partners"
+  - investor: avesta-fund
+    name: "Avesta Fund"
+  - investor: bee-partners
+    name: "Bee Partners"
   - investor: bfg-partners
     name: "BFG Partners"
   - investor: bigr-ventures
     name: "Bigr Ventures"
+  - investor: bitkraft-ventures
+    name: "BITKRAFT Ventures"
+  - investor: blackhorn-ventures
+    name: "Blackhorn Ventures"
   - investor: boomtown-accelerators
     name: "Boomtown Accelerators"
+  - investor: boulder-angels
+    name: "Boulder Angels"
+  - investor: boulder-investment-group
+    name: "Boulder Investment Group"
   - investor: boulder-ventures
     name: "Boulder Ventures"
+  - investor: bow-river-capital
+    name: "Bow River Capital"
   - investor: break-trail-ventures
     name: "Break Trail Ventures"
+  - investor: brush-creek-partners
+    name: "Brush Creek Partners"
+  - investor: buff-gold-ventures
+    name: "Buff Gold Ventures"
   - investor: buoyant-ventures
     name: "Buoyant Ventures"
+  - investor: caruso-ventures
+    name: "Caruso Ventures"
+  - investor: climate-capital
+    name: "Climate Capital"
   - investor: colorado-impact-fund
     name: "Colorado Impact Fund"
+  - investor: cottonwood-technology-fund
+    name: "Cottonwood Technology Fund"
+  - investor: crescendo-capital-partners
+    name: "Crescendo Capital Partners"
+  - investor: cu-healthcare-innovation-fund
+    name: "CU Healthcare Innovation Fund"
+  - investor: d4-investments
+    name: "D4 Investments"
+  - investor: delta-v-capital
+    name: "Delta-v Capital"
   - investor: deming-center-venture-fund
     name: "Deming Center Venture Fund"
+  - investor: denver-ventures
+    name: "Denver Ventures"
+  - investor: dry-fly-capital
+    name: "Dry Fly Capital"
+  - investor: ensemble-innovation-ventures
+    name: "Ensemble Innovation Ventures"
+  - investor: everywhere-ventures
+    name: "Everywhere Ventures"
   - investor: firebrand-ventures
     name: "Firebrand Ventures"
   - investor: firstmile-ventures
     name: "FirstMile Ventures"
+  - investor: flow-creek-capital
+    name: "Flow Creek Capital"
   - investor: foundry-group
     name: "Foundry Group"
+  - investor: fovc
+    name: "FOVC"
+  - investor: free-radical-ventures
+    name: "Free Radical Ventures"
   - investor: gan-ventures
     name: "GAN Ventures"
   - investor: greenmont-capital
     name: "Greenmont Capital"
   - investor: grotech-ventures
     name: "Grotech Ventures"
+  - investor: groundswell-ventures
+    name: "Groundswell Ventures"
+  - investor: hannah-grey-ventures
+    name: "Hannah Grey Ventures"
+  - investor: highpoint-ventures
+    name: "Highpoint Ventures"
   - investor: howdy-partners
     name: "Howdy Partners"
   - investor: ibex-investors
     name: "Ibex Investors"
+  - investor: industrious-ventures
+    name: "Industrious Ventures"
+  - investor: innosphere-ventures-fund
+    name: "Innosphere Ventures Fund"
   - investor: iron-gate-capital
     name: "Iron Gate Capital"
+  - investor: kickstart-fund
+    name: "Kickstart Fund"
   - investor: kokopelli-capital
     name: "Kokopelli Capital"
   - investor: konvoy-ventures
@@ -63,14 +121,36 @@ entries:
     name: "MergeLane"
   - investor: meritage-funds
     name: "Meritage Funds"
+  - investor: monarch-investment-group
+    name: "Monarch Investment and Management Group"
+  - investor: moxxie-ventures
+    name: "Moxxie Ventures"
+  - investor: next-frontier-capital
+    name: "Next Frontier Capital"
+  - investor: nomadic-venture-partners
+    name: "Nomadic Venture Partners"
+  - investor: one-funds
+    name: "ONE Funds"
+  - investor: rallyday-partners
+    name: "Rallyday Partners"
   - investor: range-ventures
     name: "Range Ventures"
   - investor: rockies-venture-club
     name: "Rockies Venture Club"
+  - investor: rubicon-technology-partners
+    name: "Rubicon Technology Partners"
   - investor: scape-invest
     name: "SCAPE Invest"
   - investor: sequel-venture-partners
     name: "Sequel Venture Partners"
+  - investor: service-provider-capital
+    name: "Service Provider Capital"
+  - investor: sopris-capital
+    name: "Sopris Capital"
+  - investor: springtime-ventures
+    name: "SpringTime Ventures"
+  - investor: stormbreaker-vc
+    name: "Stormbreaker VC"
   - investor: stout-street-capital
     name: "Stout Street Capital"
   - investor: tahoma-ventures
@@ -79,13 +159,35 @@ entries:
     name: "Techstars Ventures"
   - investor: telluride-venture-accelerator
     name: "Telluride Venture Accelerator"
+  - investor: teneleven-ventures
+    name: "TenEleven Ventures"
+  - investor: terraforge-capital
+    name: "TerraForge Capital"
+  - investor: the-broe-group
+    name: "The Broe Group"
+  - investor: thermo-companies
+    name: "Thermo Companies"
+  - investor: trailhead-capital
+    name: "Trailhead Capital"
+  - investor: tranquillion
+    name: "Tranquillion"
+  - investor: unless-vc
+    name: "Unless VC"
   - investor: upslope-ventures
     name: "Upslope Ventures"
   - investor: v1-vc
     name: "V1.VC"
+  - investor: vault-fund
+    name: "Vault Fund"
+  - investor: vision-ridge-partners
+    name: "Vision Ridge Partners"
   - investor: west-slope-angels
     name: "West Slope Angels"
+  - investor: wildwood-ventures
+    name: "Wildwood Ventures"
   - investor: xfactor-ventures
     name: "XFactor Ventures"
+  - investor: zf-capital
+    name: "ZF Capital"
   - investor: zoma-capital
     name: "Zoma Capital"

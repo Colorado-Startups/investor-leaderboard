@@ -1,0 +1,17 @@
+id: boulder-investment-group
+name: "Boulder Investment Group"
+website: "https://www.boulderinvestmentgroup.com/"
+hq_city: "Boulder"
+investor_type: "angel-group"
+stages:
+  - "seed"
+  - "series-a"
+  - "series-b"
+sectors:
+  - "Alternative investments"
+  - "Private equity"
+  - "Venture capital"
+description: "Boulder private investment club connecting accredited members with referred alternative investment offerings."
+sources:
+  - "https://www.boulderinvestmentgroup.com/"
+region: photon-mountain

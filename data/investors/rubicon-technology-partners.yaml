@@ -1,0 +1,19 @@
+id: rubicon-technology-partners
+name: "Rubicon Technology Partners"
+website: "https://www.rubicontp.com/"
+hq_city: "Boulder"
+investor_type: "growth-equity"
+stages:
+  - "growth-late"
+sectors:
+  - "Enterprise software"
+  - "Technology services"
+description: "Boulder private equity firm investing in and scaling enterprise software businesses across North America."
+sources:
+  - "https://www.rubicontp.com/"
+  - "https://www.rubicontp.com/contact/"
+region: photon-mountain
+address: "1470 Walnut Street, Suite 400, Boulder, Colorado 80302"
+lat: 40.01755
+lon: -105.276085
+geo_source: "https://www.rubicontp.com/contact/"

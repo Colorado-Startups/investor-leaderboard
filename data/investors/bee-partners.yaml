@@ -1,0 +1,17 @@
+id: bee-partners
+name: "Bee Partners"
+website: "https://beepartners.vc/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "pre-seed"
+  - "seed"
+sectors:
+  - "Artificial intelligence"
+  - "Robotics"
+  - "Deep tech"
+description: "Early stage venture firm with a Denver office backing technical founders in machine intelligence and robotics."
+sources:
+  - "https://beepartners.vc/"
+  - "https://beepartners.vc/about-us"
+region: photon-mountain

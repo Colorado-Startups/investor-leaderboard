@@ -1,0 +1,20 @@
+id: the-broe-group
+name: "The Broe Group"
+website: "https://broe.com/"
+hq_city: "Denver"
+investor_type: "family-office"
+stages:
+  - "growth-late"
+sectors:
+  - "Real estate"
+  - "Rail"
+  - "Infrastructure"
+description: "Denver private investment group deploying capital across real estate, rail, energy, and infrastructure."
+sources:
+  - "https://broe.com/"
+  - "https://broe.com/contact/"
+region: genome-basin
+address: "252 Clayton St, Denver, Colorado 80206"
+lat: 39.72023
+lon: -104.955767
+geo_source: "https://broe.com/contact/"

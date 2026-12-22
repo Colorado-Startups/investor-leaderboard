@@ -1,0 +1,21 @@
+id: caruso-ventures
+name: "Caruso Ventures"
+website: "https://carusoventures.com/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "pre-seed"
+  - "seed"
+  - "series-a"
+sectors:
+  - "Aerospace"
+  - "Quantum"
+  - "Artificial intelligence"
+description: "Boulder venture capital firm backing technical founders in aerospace, quantum, and artificial intelligence."
+sources:
+  - "https://carusoventures.com/"
+region: photon-mountain
+address: "1023 Walnut St, Suite 100, Boulder, Colorado 80302"
+lat: 40.016483
+lon: -105.281831
+geo_source: "https://carusoventures.com/"

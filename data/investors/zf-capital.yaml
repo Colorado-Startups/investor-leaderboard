@@ -1,0 +1,18 @@
+id: zf-capital
+name: "ZF Capital"
+website: "https://zfcdenver.com/"
+hq_city: "Denver"
+investor_type: "family-office"
+stages:
+  - "growth-late"
+sectors:
+  - "Real estate"
+  - "Development"
+description: "Denver family office and real estate investment firm deploying patient capital across the Front Range."
+sources:
+  - "https://zfcdenver.com/"
+region: photon-mountain
+address: "1601 Arapahoe Street, D&F Clocktower, 2nd Floor, Denver, Colorado 80202"
+lat: 39.747957
+lon: -104.995688
+geo_source: "https://zfcdenver.com/"

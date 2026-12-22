@@ -1,0 +1,20 @@
+id: cottonwood-technology-fund
+name: "Cottonwood Technology Fund"
+website: "https://www.cottonwood.vc/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "pre-seed"
+  - "seed"
+sectors:
+  - "Deep tech"
+  - "Photonics"
+  - "Robotics"
+description: "Early stage deep technology venture fund in Denver backing hard science, photonics, and robotics teams."
+sources:
+  - "https://www.cottonwood.vc/"
+region: photon-mountain
+address: "1720 Wynkoop Street, #402, Denver, Colorado 80202"
+lat: 39.753025
+lon: -104.999394
+geo_source: "https://www.cottonwood.vc/"

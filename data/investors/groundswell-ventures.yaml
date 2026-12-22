@@ -1,0 +1,16 @@
+id: groundswell-ventures
+name: "Groundswell Ventures"
+website: "https://www.groundswell-ventures.com/"
+hq_city: "Denver"
+investor_type: "impact-fund"
+stages:
+  - "seed"
+  - "series-a"
+sectors:
+  - "Climate health"
+  - "Clean energy"
+  - "Sustainable agriculture"
+description: "Denver venture fund investing at the intersection of human health and climate technology."
+sources:
+  - "https://www.groundswell-ventures.com/"
+region: photon-mountain

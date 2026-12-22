@@ -1,0 +1,15 @@
+id: boulder-angels
+name: "Boulder Angels"
+website: "https://www.boulderangels.org/"
+hq_city: "Boulder"
+investor_type: "angel-group"
+stages:
+  - "pre-seed"
+  - "seed"
+sectors:
+  - "Colorado startups"
+  - "University spinouts"
+description: "Boulder alumni angel investor group connecting accredited investors with startups tied to Colorado."
+sources:
+  - "https://www.boulderangels.org/"
+region: photon-mountain

@@ -1,0 +1,22 @@
+id: one-funds
+name: "ONE Funds"
+website: "https://onefunds.com/"
+hq_city: "Colorado Springs"
+investor_type: "vc"
+stages:
+  - "seed"
+  - "series-a"
+  - "series-b"
+sectors:
+  - "Defense technology"
+  - "Aerospace"
+  - "Cybersecurity"
+description: "Colorado Springs venture capital firm backing critical defense, aerospace, and cybersecurity startups."
+sources:
+  - "https://onefunds.com/"
+  - "https://onefunds.com/contact/"
+region: space-peak
+address: "422 E Vermijo Avenue, Colorado Springs, Colorado 80903"
+lat: 38.829487
+lon: -104.817023
+geo_source: "https://onefunds.com/contact/"

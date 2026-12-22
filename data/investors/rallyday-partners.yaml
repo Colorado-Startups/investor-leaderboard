@@ -1,0 +1,19 @@
+id: rallyday-partners
+name: "Rallyday Partners"
+website: "https://rallydaypartners.com/"
+hq_city: "Denver"
+investor_type: "growth-equity"
+stages:
+  - "growth-late"
+sectors:
+  - "Healthcare services"
+  - "Education"
+  - "IT services"
+description: "Denver private equity firm partnering with founder led lower middle market growth companies."
+sources:
+  - "https://rallydaypartners.com/"
+region: genome-basin
+address: "250 Fillmore St, Suite 225, Denver, Colorado 80206"
+lat: 39.720208
+lon: -104.953344
+geo_source: "https://rallydaypartners.com/"

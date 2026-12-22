@@ -1,0 +1,19 @@
+id: climate-capital
+name: "Climate Capital"
+website: "https://www.climatecapital.co/"
+hq_city: "San Francisco"
+investor_type: "vc"
+stages:
+  - "pre-seed"
+  - "seed"
+  - "series-a"
+  - "series-b"
+sectors:
+  - "Climate technology"
+  - "Energy abundance"
+  - "Resilience"
+description: "Early stage climate venture fund investing in energy, physical infrastructure, and Colorado startups."
+sources:
+  - "https://www.climatecapital.co/"
+  - "https://www.climatecapital.co/team"
+region: elsewhere

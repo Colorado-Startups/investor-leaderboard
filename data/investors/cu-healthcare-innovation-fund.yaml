@@ -1,0 +1,22 @@
+id: cu-healthcare-innovation-fund
+name: "CU Healthcare Innovation Fund"
+website: "https://www.cuvcfund.com/"
+hq_city: "Aurora"
+investor_type: "vc"
+stages:
+  - "series-a"
+  - "series-b"
+  - "growth-late"
+sectors:
+  - "Healthtech"
+  - "Medtech"
+  - "Therapeutics"
+description: "Independent healthcare venture fund at the University of Colorado Anschutz campus in Aurora."
+sources:
+  - "https://www.cuvcfund.com/"
+  - "https://www.cuvcfund.com/contact"
+region: genome-basin
+address: "12635 E. Montview Blvd., Suite 100, Aurora, Colorado 80045"
+lat: 39.747481
+lon: -104.839448
+geo_source: "https://www.cuvcfund.com/contact"
