@@ -1,0 +1,17 @@
+id: nomadic-venture-partners
+name: "Nomadic Venture Partners"
+website: "https://nomadicvp.com/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "pre-seed"
+  - "seed"
+  - "series-a"
+sectors:
+  - "Climate technology"
+  - "Critical minerals"
+  - "Industrial decarbonization"
+description: "Early stage venture firm investing in industrial decarbonization and critical mineral companies."
+sources:
+  - "https://nomadicvp.com/"
+region: photon-mountain

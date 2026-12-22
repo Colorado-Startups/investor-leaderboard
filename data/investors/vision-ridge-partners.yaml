@@ -1,0 +1,19 @@
+id: vision-ridge-partners
+name: "Vision Ridge Partners"
+website: "https://vision-ridge.com/"
+hq_city: "Boulder"
+investor_type: "growth-equity"
+stages:
+  - "growth-late"
+sectors:
+  - "Clean energy"
+  - "Transportation"
+  - "Agriculture"
+description: "Boulder sustainable real assets investor transforming energy, transportation, and agriculture businesses."
+sources:
+  - "https://vision-ridge.com/"
+region: photon-mountain
+address: "1011 Walnut St, Suite 400, Boulder, Colorado 80302"
+lat: 40.016458
+lon: -105.281958
+geo_source: "https://vision-ridge.com/"

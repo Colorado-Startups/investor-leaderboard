@@ -1,0 +1,19 @@
+id: brush-creek-partners
+name: "Brush Creek Partners"
+website: "https://www.brushcreeklp.com/"
+hq_city: "Littleton"
+investor_type: "growth-equity"
+stages:
+  - "growth-late"
+sectors:
+  - "Financial services"
+  - "Manufacturing"
+  - "Distribution"
+description: "Littleton private equity firm investing growth capital in lower middle market operating businesses."
+sources:
+  - "https://www.brushcreeklp.com/"
+region: genome-basin
+address: "2549 W Main St, Suite 201, Littleton, Colorado 80120"
+lat: 39.613786
+lon: -105.017841
+geo_source: "https://www.brushcreeklp.com/"

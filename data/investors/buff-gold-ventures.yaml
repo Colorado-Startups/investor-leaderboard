@@ -1,0 +1,16 @@
+id: buff-gold-ventures
+name: "Buff Gold Ventures"
+website: "https://www.buffgoldventures.com/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "pre-seed"
+  - "seed"
+  - "series-a"
+sectors:
+  - "Deep tech"
+  - "University spinouts"
+description: "Colorado venture firm backing University of Colorado Boulder founders and licensed university startups."
+sources:
+  - "https://www.buffgoldventures.com/"
+region: photon-mountain

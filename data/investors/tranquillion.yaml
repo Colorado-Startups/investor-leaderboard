@@ -1,0 +1,18 @@
+id: tranquillion
+name: "Tranquillion"
+website: "https://tranquillion.com/"
+hq_city: "Denver"
+investor_type: "family-office"
+stages:
+  - "seed"
+  - "series-a"
+  - "series-b"
+sectors:
+  - "Climate technology"
+  - "Health"
+  - "Impact investing"
+description: "Colorado family office and impact platform deploying capital across climate, health, and resilience."
+sources:
+  - "https://tranquillion.com/"
+  - "https://tranquillion.com/about/"
+region: photon-mountain

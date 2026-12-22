@@ -1,0 +1,20 @@
+id: bow-river-capital
+name: "Bow River Capital"
+website: "https://bowrivercapital.com/"
+hq_city: "Denver"
+investor_type: "growth-equity"
+stages:
+  - "growth-late"
+sectors:
+  - "Software"
+  - "Industrial services"
+  - "Healthcare services"
+description: "Denver alternative asset manager providing growth capital to software and middle market companies."
+sources:
+  - "https://bowrivercapital.com/"
+  - "https://bowrivercapital.com/privacy-policy/"
+region: genome-basin
+address: "205 Detroit Street, 8th Floor, Denver, Colorado 80206"
+lat: 39.719517
+lon: -104.954699
+geo_source: "https://bowrivercapital.com/privacy-policy/"

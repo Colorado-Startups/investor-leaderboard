@@ -1,0 +1,20 @@
+id: springtime-ventures
+name: "SpringTime Ventures"
+website: "https://springtimeventures.com/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "pre-seed"
+  - "seed"
+sectors:
+  - "Healthcare"
+  - "Fintech"
+  - "Logistics"
+description: "Seed stage venture firm in Colorado backing healthcare, fintech, and logistics technology startups."
+sources:
+  - "https://springtimeventures.com/"
+region: photon-mountain
+address: "1962 Blake Street, Suite 200, Denver, Colorado 80202"
+lat: 39.753919
+lon: -104.99469
+geo_source: "https://springtimeventures.com/"

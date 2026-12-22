@@ -1,0 +1,19 @@
+id: dry-fly-capital
+name: "Dry Fly Capital"
+website: "https://www.dryflycap.com/"
+hq_city: "Littleton"
+investor_type: "growth-equity"
+stages:
+  - "growth-late"
+sectors:
+  - "Distribution"
+  - "Manufacturing"
+  - "Business services"
+description: "Littleton private investment firm backing growth stage and lower middle market operating businesses."
+sources:
+  - "https://www.dryflycap.com/"
+region: genome-basin
+address: "5901 S Middlefield Rd, Suite 100, Littleton, Colorado 80123"
+lat: 39.608027
+lon: -105.035078
+geo_source: "https://www.dryflycap.com/"

@@ -1,0 +1,23 @@
+id: denver-ventures
+name: "Denver Ventures"
+website: "https://denverventures.co/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "pre-seed"
+  - "seed"
+  - "series-a"
+  - "series-b"
+sectors:
+  - "Software"
+  - "Deep tech"
+  - "Aerospace"
+description: "Denver venture capital firm backing founders from early stages through growth across technology sectors."
+sources:
+  - "https://denverventures.co/"
+  - "https://denverventures.co/contact/"
+region: photon-mountain
+address: "1900 Lawrence Street, Suite 1930, Denver, Colorado 80202"
+lat: 39.751338
+lon: -104.992823
+geo_source: "https://denverventures.co/contact/"

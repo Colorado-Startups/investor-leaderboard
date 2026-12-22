@@ -1,0 +1,23 @@
+id: thermo-companies
+name: "Thermo Companies"
+website: "https://www.thermoco.com/"
+hq_city: "Denver"
+investor_type: "family-office"
+stages:
+  - "seed"
+  - "series-a"
+  - "series-b"
+  - "growth-late"
+sectors:
+  - "Energy"
+  - "Satellite"
+  - "Cybersecurity"
+description: "Denver private investment company deploying permanent capital across energy, satellite, and data sectors."
+sources:
+  - "https://www.thermoco.com/"
+  - "https://www.thermoco.com/investments/"
+region: photon-mountain
+address: "1735 19th Street, #200, Denver, Colorado 80202"
+lat: 39.755125
+lon: -104.997567
+geo_source: "https://www.thermoco.com/"

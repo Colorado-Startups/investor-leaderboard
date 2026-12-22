@@ -1,0 +1,14 @@
+id: monarch-investment-group
+name: "Monarch Investment and Management Group"
+website: "https://www.mimginvestment.com/"
+hq_city: "Franktown"
+investor_type: "growth-equity"
+stages:
+  - "growth-late"
+sectors:
+  - "Real estate"
+  - "Multifamily"
+description: "Private real estate investment and management firm headquartered in Franktown, Colorado."
+sources:
+  - "https://www.mimginvestment.com/"
+region: elsewhere

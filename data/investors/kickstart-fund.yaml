@@ -1,0 +1,16 @@
+id: kickstart-fund
+name: "Kickstart Fund"
+website: "https://kickstart.com/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "pre-seed"
+  - "seed"
+sectors:
+  - "SaaS"
+  - "Fintech"
+  - "Healthtech"
+description: "Early stage venture capital firm backing technology founders across Colorado and Utah."
+sources:
+  - "https://kickstart.com/"
+region: photon-mountain

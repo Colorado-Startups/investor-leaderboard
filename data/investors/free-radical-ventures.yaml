@@ -1,0 +1,19 @@
+id: free-radical-ventures
+name: "Free Radical Ventures"
+website: "https://www.freeradicalventures.com/"
+hq_city: "Littleton"
+investor_type: "vc"
+stages:
+  - "seed"
+sectors:
+  - "Energy tech"
+  - "Deep tech"
+  - "Clean tech"
+description: "Denver area seed stage venture firm backing energy technology, hard tech, and clean tech founders."
+sources:
+  - "https://www.freeradicalventures.com/"
+region: genome-basin
+address: "5837 S Gallup St, Suite 130C, Littleton, Colorado 80120"
+lat: 39.610796
+lon: -105.002182
+geo_source: "https://www.freeradicalventures.com/"

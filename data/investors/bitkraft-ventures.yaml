@@ -1,0 +1,17 @@
+id: bitkraft-ventures
+name: "BITKRAFT Ventures"
+website: "https://www.bitkraft.vc/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "seed"
+  - "series-a"
+  - "series-b"
+sectors:
+  - "Gaming"
+  - "Interactive media"
+  - "Artificial intelligence"
+description: "Global venture capital firm backing founders building gaming, interactive media, and digital experiences."
+sources:
+  - "https://www.bitkraft.vc/"
+region: photon-mountain

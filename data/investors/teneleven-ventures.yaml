@@ -1,0 +1,20 @@
+id: teneleven-ventures
+name: "TenEleven Ventures"
+website: "https://www.1011vc.com/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "seed"
+  - "series-a"
+  - "series-b"
+  - "growth-late"
+sectors:
+  - "Cybersecurity"
+description: "Specialized cybersecurity venture capital firm with a Boulder office investing from seed through growth."
+sources:
+  - "https://www.1011vc.com/"
+region: photon-mountain
+address: "777 Pearl Street, Suite 211, Boulder, Colorado 80302"
+lat: 40.016786
+lon: -105.285598
+geo_source: "https://www.1011vc.com/"

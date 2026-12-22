@@ -1,0 +1,19 @@
+id: flow-creek-capital
+name: "Flow Creek Capital"
+website: "https://www.flowcreekcapital.com/"
+hq_city: "Louisville"
+investor_type: "family-office"
+stages:
+  - "growth-late"
+sectors:
+  - "Energy"
+  - "Manufacturing"
+  - "Consumer services"
+description: "Colorado private investment manager and family office deploying growth capital into operating companies."
+sources:
+  - "https://www.flowcreekcapital.com/"
+region: photon-mountain
+address: "357 S McCaslin Blvd, Suite 200, Louisville, Colorado 80027"
+lat: 39.949839
+lon: -105.164842
+geo_source: "https://www.flowcreekcapital.com/"

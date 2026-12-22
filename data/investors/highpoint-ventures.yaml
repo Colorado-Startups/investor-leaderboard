@@ -1,0 +1,19 @@
+id: highpoint-ventures
+name: "Highpoint Ventures"
+website: "https://highpointvc.com/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "pre-seed"
+  - "seed"
+sectors:
+  - "Healthcare"
+  - "Enterprise technology"
+description: "Boulder early stage venture capital firm backing healthcare and technology founders."
+sources:
+  - "https://highpointvc.com/"
+region: photon-mountain
+address: "1941 Pearl St, Suite 200, Boulder, Colorado 80302"
+lat: 40.019983
+lon: -105.270092
+geo_source: "https://highpointvc.com/"

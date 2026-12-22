@@ -1,0 +1,21 @@
+id: unless-vc
+name: "Unless VC"
+website: "https://www.unless.co/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "seed"
+  - "series-a"
+  - "series-b"
+sectors:
+  - "Industrial systems"
+  - "Manufacturing"
+  - "Energy"
+description: "Boulder venture firm providing patient capital for industrial, manufacturing, energy, and logistics teams."
+sources:
+  - "https://www.unless.co/"
+region: photon-mountain
+address: "1120-1/2 Pine Street, Boulder, Colorado 80302"
+lat: 40.01965
+lon: -105.281669
+geo_source: "https://www.unless.co/"

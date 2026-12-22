@@ -1,0 +1,19 @@
+id: trailhead-capital
+name: "Trailhead Capital"
+website: "https://www.trailheadcap.com/"
+hq_city: "Denver"
+investor_type: "impact-fund"
+stages:
+  - "seed"
+  - "series-a"
+sectors:
+  - "Regenerative agriculture"
+  - "Food systems"
+description: "Denver impact investment firm backing entrepreneurs building regenerative food and agriculture businesses."
+sources:
+  - "https://www.trailheadcap.com/"
+region: genome-basin
+address: "100 Garfield St, Suite 305, Denver, Colorado 80206"
+lat: 39.717867
+lon: -104.943685
+geo_source: "https://www.trailheadcap.com/"

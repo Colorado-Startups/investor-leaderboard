@@ -1,0 +1,17 @@
+id: industrious-ventures
+name: "Industrious Ventures"
+website: "https://industrious.vc/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "pre-seed"
+  - "seed"
+sectors:
+  - "Industrial technology"
+  - "Software"
+  - "Deep tech"
+description: "Early stage venture capital firm with Denver team members backing technical industrial founders."
+sources:
+  - "https://industrious.vc/"
+  - "https://industrious.vc/team/"
+region: photon-mountain

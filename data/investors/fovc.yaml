@@ -1,0 +1,16 @@
+id: fovc
+name: "FOVC"
+website: "https://www.fo.vc/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "pre-seed"
+  - "seed"
+sectors:
+  - "Enterprise software"
+  - "Fintech"
+  - "Marketplaces"
+description: "Early stage venture capital firm active in Boulder backing vertical software and fintech founders."
+sources:
+  - "https://www.fo.vc/"
+region: photon-mountain

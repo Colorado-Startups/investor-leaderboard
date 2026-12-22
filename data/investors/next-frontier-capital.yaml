@@ -1,0 +1,20 @@
+id: next-frontier-capital
+name: "Next Frontier Capital"
+website: "https://nextfrontiercapital.com/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "seed"
+  - "series-a"
+sectors:
+  - "Enterprise software"
+  - "National security"
+  - "Climate technology"
+description: "Rocky Mountain venture capital firm with a Boulder office backing mission driven technology founders."
+sources:
+  - "https://nextfrontiercapital.com/"
+region: photon-mountain
+address: "1801 13th St, Suite 302, Boulder, Colorado 80302"
+lat: 40.016229
+lon: -105.2781
+geo_source: "https://nextfrontiercapital.com/"

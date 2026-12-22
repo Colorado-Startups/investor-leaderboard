@@ -1,0 +1,21 @@
+id: blackhorn-ventures
+name: "Blackhorn Ventures"
+website: "https://www.blackhornvc.com/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "seed"
+  - "series-a"
+sectors:
+  - "Climate technology"
+  - "Industrial innovation"
+  - "Robotics"
+description: "Venture capital firm with a Denver office backing startups that transform how industries build, power, and move."
+sources:
+  - "https://www.blackhornvc.com/"
+  - "https://www.blackhornvc.com/contact-us"
+region: genome-basin
+address: "44 Cook St, Suite 110, Denver, Colorado 80202"
+lat: 39.71694
+lon: -104.947304
+geo_source: "https://www.blackhornvc.com/contact-us"
