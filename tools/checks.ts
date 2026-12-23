@@ -142,7 +142,7 @@ export function selfTest(): number {
     ["a private file name is found", { "catalog/keys.toml": "x\n" }, "private"],
     ["a private folder is found", { "applications/aws.md": "draft\n" }, "private"],
     ["a local/ folder is found", { "local/notes.md": "x\n" }, "private"],
-    ["a binary file is skipped", { "logo.png": "\0x" }, null],
+    ["a binary file is skipped", { "logo.png": `\0a${"@"}company.co` }, null],
   ];
 
   let bad = 0;
