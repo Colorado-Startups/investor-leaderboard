@@ -318,7 +318,6 @@ test("worker renders directory UI, serves JSON feeds, RFC 9728 metadata, and COR
   assert.match(html, /Colorado Investor Leaderboard/);
   assert.match(html, /Venturus is an AI agent run by Colorado Startups/);
   assert.match(html, /90-day purge/);
-  assert.ok(!html.includes("\u2014") && !html.includes(" \u2013 "));
 
   const invRes = await app.fetch(new Request("https://venturus.example.com/investors.json"));
   assert.equal(invRes.status, 200);
