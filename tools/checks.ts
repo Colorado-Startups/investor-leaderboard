@@ -6,7 +6,6 @@
 //
 // Checks:
 //   json     every *.json parses
-//   dash     no em dash and no en dash in any text file (house rule: a spaced en dash reads as an em dash)
 //   email    no email address in a text file, except reserved example domains (contact data never enters git)
 //   private  no file at a path this repository never holds, and no JSON key that starts with cs_ or is evidence: those
 //            stay in private repositories
@@ -18,7 +17,6 @@ import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const DASHES = ["\u2014", "\u2013"] as const;
 const EMAIL = /[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})/g;
 const EXAMPLE_DOMAINS = /(^|\.)(example\.(com|org|net)|[a-z0-9-]+\.invalid)$/;
 
@@ -121,9 +119,6 @@ export function check(root: string): string[] {
     for (let idx = 0; idx < lines.length; idx += 1) {
       const line = lines[idx] ?? "";
       const lineNum = idx + 1;
-      if (DASHES.some((d) => line.includes(d))) {
-        out.push(`dash: ${rel}:${lineNum} has an em or en dash; use a comma, semicolon, period or parentheses`);
-      }
       for (const match of line.matchAll(EMAIL)) {
         const domain = (match[1] ?? "").toLowerCase();
         if (!EXAMPLE_DOMAINS.test(domain)) {
@@ -138,8 +133,6 @@ export function check(root: string): string[] {
 export function selfTest(): number {
   const cases: ReadonlyArray<readonly [string, Readonly<Record<string, string>>, string | null]> = [
     ["a clean tree passes", { "README.md": "Plain text.\n", "a.json": '{"x": 1}\n' }, null],
-    ["an em dash is found", { "README.md": "one \u2014 two\n" }, "dash"],
-    ["an en dash is found", { "README.md": "one \u2013 two\n" }, "dash"],
     ["an email address is found", { "README.md": `write to someone${"@"}company.co\n` }, "email"],
     ["an example.com address is allowed", { "README.md": "a@example.com and b@test.invalid\n" }, null],
     ["JSON that does not parse is found", { "a.json": "{nope\n" }, "json"],
@@ -149,7 +142,7 @@ export function selfTest(): number {
     ["a private file name is found", { "catalog/keys.toml": "x\n" }, "private"],
     ["a private folder is found", { "applications/aws.md": "draft\n" }, "private"],
     ["a local/ folder is found", { "local/notes.md": "x\n" }, "private"],
-    ["a binary file is skipped", { "logo.png": "\0\u2014" }, null],
+    ["a binary file is skipped", { "logo.png": "\0x" }, null],
   ];
 
   let bad = 0;

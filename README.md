@@ -41,7 +41,7 @@ flowchart LR
 
 | Mode | Connection | Availability |
 | --- | --- | --- |
-| Remote | `https://coloradostartups.org/mcp/venturus` | Cloudflare Worker in `worker/` serving dual-spec Streamable HTTP (`2026-07-28` `server/discover` and `2025-06-18` `initialize`). |
+| Remote | `https://coloradostartups.org/mcp/venturus` | Cloudflare Worker in `worker/` serving dual-spec remote (`2026-07-28` `server/discover` and `2025-06-18` `initialize`). |
 | Local Offline | `node mcp/stdio-server.ts` | Available now over stdio against tracked `dist/investors.json`. |
 
 | Desktop app | Live remote connect card (`https://coloradostartups.org/mcp/venturus`) |
@@ -50,7 +50,7 @@ flowchart LR
 | OpenCode | `opencode mcp add venturus --url https://coloradostartups.org/mcp/venturus`, or in `opencode.jsonc` under `mcp.servers`: `{"mcp":{"servers":{"venturus":{"type":"remote","url":"https://coloradostartups.org/mcp/venturus","oauth":false}}}}`. |
 | Devin Desktop | `devin mcp add -s user venturus https://coloradostartups.org/mcp/venturus`, or `mcpServers.venturus` in `~/.config/devin/mcp_config.json`. |
 | Zed | Settings > AI > MCP Servers > Add Remote Server: name `venturus`, remote URL. Or add `"venturus": {"url":"https://coloradostartups.org/mcp/venturus"}` under `context_servers` in settings. |
-| Goose | Sidebar > Extensions > Add custom extension: name `venturus`, type `Streamable HTTP`, URL `https://coloradostartups.org/mcp/venturus`. |
+| Goose | Sidebar > Extensions > Add custom extension: name `venturus`, type `remote`, URL `https://coloradostartups.org/mcp/venturus`. |
 | Copilot Desktop | VS Code `.vscode/mcp.json`: `{"servers":{"venturus":{"type":"http","url":"https://coloradostartups.org/mcp/venturus"}}}`. Copilot Global `~/.copilot/mcp-config.json`: `{"mcpServers":{"venturus":{"type":"http","url":"https://coloradostartups.org/mcp/venturus"}}}`. |
 | Gemini Desktop | `gemini mcp add -t http venturus https://coloradostartups.org/mcp/venturus`, or `{"mcpServers":{"venturus":{"httpUrl":"https://coloradostartups.org/mcp/venturus"}}}` in `~/.gemini/settings.json`. |
 
