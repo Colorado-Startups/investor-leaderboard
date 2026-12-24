@@ -20,6 +20,10 @@ karma:
   halfLifeMonths: 24
   minPublicRatings: 5
   visibilityMode: "top-public"
+  rateAnchor: "#rate-karma"
+  questKey: "karma-investors"
+  rateUrl: "https://coloradostartups.org/investors/rate/#rate-karma"
+  verifiedSessionFastPath: true
   criteria:
     - id: "founder_friendliness"
       label: "Founder Friendliness & Terms"

@@ -318,6 +318,11 @@ test("worker renders directory UI, serves JSON feeds, RFC 9728 metadata, and COR
   assert.match(html, /Colorado Investor Leaderboard/);
   assert.match(html, /Venturus is an AI agent run by Colorado Startups/);
   assert.match(html, /90-day purge/);
+  assert.equal((html.match(/id="rate-karma"/g) ?? []).length, 1);
+  assert.ok(html.includes('data-quest-key="karma-investors"'));
+  assert.ok(html.includes('data-member-quest-id="karma_investors"'));
+  assert.ok(html.includes('data-fast-path="verified-member"'));
+  assert.ok(html.includes("https://coloradostartups.org/investors/rate/#rate-karma"));
 
   const invRes = await app.fetch(new Request("https://venturus.example.com/investors.json"));
   assert.equal(invRes.status, 200);
@@ -487,9 +492,18 @@ test("ratings require fail-closed Turnstile, mailer webhook + rollback, and one-
       env,
     );
     assert.equal(postRes.status, 202);
-    const postBody = (await postRes.json()) as { status: string; token?: string };
+    const postBody = (await postRes.json()) as {
+      status: string;
+      token?: string;
+      rate_anchor: string;
+      quest_key: string;
+      member_quest_id: string;
+    };
     assert.equal(postBody.status, "verification_sent");
     assert.equal(postBody.token, undefined);
+    assert.equal(postBody.rate_anchor, "#rate-karma");
+    assert.equal(postBody.quest_key, "karma-investors");
+    assert.equal(postBody.member_quest_id, "karma_investors");
   }
   assert.equal(db.ratings.length, 0);
   assert.equal(sentUrls.length, 5);
