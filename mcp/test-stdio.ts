@@ -159,7 +159,7 @@ test("Venturus offline MCP is read-only and discloses its operator", async (t) =
     assert.ok(disc.result?.supportedVersions?.includes("2026-07-28"));
     assert.ok(disc.result?.supportedVersions?.includes("2025-06-18"));
     assert.equal(disc.result?.serverInfo?.id, "io.github.Colorado-Startups/venturus");
-    assert.match(disc.result?.instructions ?? "", /Venturus is an AI agent run by Colorado Startups/);
+    assert.match(disc.result?.instructions ?? "", /Venturus is a Hero Agent run by Colorado Startups\. It is read-only, powered by AI/);
 
     const init = await server.request("initialize");
     assert.equal(init.result?.serverInfo?.id, "io.github.Colorado-Startups/venturus");
@@ -173,7 +173,7 @@ test("Venturus offline MCP is read-only and discloses its operator", async (t) =
 
     const unknown = await server.request("initialize", { protocolVersion: "2099-01-01" });
     assert.equal(unknown.result?.protocolVersion, "2025-06-18");
-    assert.match(init.result?.serverInfo?.description ?? "", /AI agent run by Colorado Startups/);
+    assert.match(init.result?.serverInfo?.description ?? "", /Hero Agent run by Colorado Startups\. It is read-only, powered by AI/);
 
     const list = await server.request("tools/list");
     const listedTools = list.result?.tools ?? [];
@@ -200,7 +200,7 @@ test("Venturus offline MCP is read-only and discloses its operator", async (t) =
     const search = await server.call("search_investors", { query: "Access Venture Partners" });
     assert.equal(search.kind, "honorees");
     assert.equal(search.count, 1);
-    assert.match(String(search.disclosure), /AI agent run by Colorado Startups/);
+    assert.match(String(search.disclosure), /Hero Agent run by Colorado Startups\. It is read-only, powered by AI/);
 
     const profile = await server.call("investor_profile", { id: "access-venture-partners" });
     assert.equal((profile.investor as { id: string }).id, "access-venture-partners");

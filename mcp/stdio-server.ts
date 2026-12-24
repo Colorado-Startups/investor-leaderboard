@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Venturus is an AI agent run by Colorado Startups. Offline, read-only MCP over stdio.
+// Venturus is an AI-powered Hero Agent run by Colorado Startups. Offline, read-only MCP over stdio.
 import { readFileSync } from "node:fs";
 
 import {

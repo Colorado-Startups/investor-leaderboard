@@ -3,7 +3,7 @@
 ```mermaid
 flowchart LR
   S[Official investor websites] --> D[93 firm directory: A to Z]
-  D --> V[Venturus: AI agent run by Colorado Startups]
+  D --> V[Venturus: Hero Agent run by Colorado Startups]
   V --> F[Founder discovery]
   M[Private March D1 submissions] --> P[Paul verifies Colorado-only deployments]
   P --> A[Early April verified capital edition]
@@ -37,7 +37,7 @@ flowchart LR
 
 ## 🔌 Venturus MCP | Seven desktop connect cards
 
-**Venturus is an AI agent run by Colorado Startups.** Its tools are read-only: `search_investors`, `match_investor`, `top_deployers`, `investor_fan_favorites`, and `investor_profile`.
+**Venturus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Investor Leaderboard data** ([`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0), Decision 147). Its tools are read-only: `search_investors`, `match_investor`, `top_deployers`, `investor_fan_favorites`, and `investor_profile`.
 
 | Mode | Connection | Availability |
 | --- | --- | --- |
@@ -54,7 +54,7 @@ flowchart LR
 | Copilot Desktop | VS Code `.vscode/mcp.json`: `{"servers":{"venturus":{"type":"http","url":"https://coloradostartups.org/mcp/venturus"}}}`. Copilot Global `~/.copilot/mcp-config.json`: `{"mcpServers":{"venturus":{"type":"http","url":"https://coloradostartups.org/mcp/venturus"}}}`. |
 | Gemini Desktop | `gemini mcp add -t http venturus https://coloradostartups.org/mcp/venturus`, or `{"mcpServers":{"venturus":{"httpUrl":"https://coloradostartups.org/mcp/venturus"}}}` in `~/.gemini/settings.json`. |
 
-For local stdio today, point any compatible app to `node` with the absolute path to `mcp/stdio-server.ts` and this repository as working directory. The server reads tracked `dist/investors.json`; the directory and initial aggregates contain no rankings. Venturus is an AI agent run by Colorado Startups in both modes.
+For local stdio today, point any compatible app to `node` with the absolute path to `mcp/stdio-server.ts` and this repository as working directory. The server reads tracked `dist/investors.json`; the directory and initial aggregates contain no rankings. Venturus is an AI-powered Hero Agent run by Colorado Startups in both modes.
 
 ## 🧭 Public data and project board
 

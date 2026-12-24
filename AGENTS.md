@@ -6,7 +6,7 @@
 | 📊 Directory | Keep `2026-directory` unranked and alphabetically complete. Verified rankings require Colorado-headquartered deals only. |
 | 🔒 Privacy | No contact data, raw deal sheets, or key values. Example domains only in tests. |
 | ✍️ Writing | Visuals first. No unsupported claims. |
-| 🤖 Disclosure | Venturus is an AI agent run by Colorado Startups wherever it appears. |
+| 🤖 Disclosure | Venturus is an AI-powered Hero Agent run by Colorado Startups wherever it appears (Brand Decision 147, [`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0)). |
 | 🧩 Engine Pin | Pin upstream `Colorado-Startups/leaderbeard` via `product.lock`, `.github/workflows/bump.yml`, and `leaderboard.config.yaml`. |
 | 🧪 Checks | Run `npx tsc --noEmit`, `node tools/checks.ts --self-test`, `node tools/checks.ts`, `node scripts/validate_and_build.ts --self-test`, `node scripts/validate_and_build.ts --check`, `node --test scripts/test_investors.ts`, `node --test mcp/test-stdio.ts`, and `node --test worker/test/worker.test.ts`. |
 | 🚢 Shipping | Branch, sign off commits, review CI, and disclose agent assistance in a PR. Never push main or bypass hooks. |
