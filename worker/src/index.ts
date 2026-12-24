@@ -71,6 +71,11 @@ export interface WorkerAppOptions {
   }) => Promise<boolean>;
 }
 
+export const RATE_KARMA_ANCHOR = "#rate-karma";
+export const KARMA_QUEST_KEY = "karma-investors";
+export const MEMBER_QUEST_ID = "karma_investors";
+export const CANONICAL_RATE_URL = "https://coloradostartups.org/investors/rate/#rate-karma";
+
 const DEFAULT_SEED: FanFavoritesSeed = {
   edition: "2026-directory",
   status: "collecting",
@@ -170,6 +175,11 @@ table{width:100%;border-collapse:collapse;background:var(--bg)}td,th{text-align:
   <h2>Open Data &amp; API Feeds</h2>
   <p><a class="btn" href="/investors.json">investors.json</a> <a href="/stats.json">stats.json</a> | <a href="/rubric/tracks.json">tracks.json</a> | <a href="/api/karma">api/karma</a> | <a href="/api/proof">api/proof</a> | <a href="/mcp/venturus">/mcp/venturus discovery</a></p>
 </div>
+<section id="rate-karma" class="card" data-quest-key="${KARMA_QUEST_KEY}" data-member-quest-id="${MEMBER_QUEST_ID}" data-fast-path="verified-member">
+  <h2>Rate World Impact Karma (7 Criteria)</h2>
+  <p>Verified Colorado Startups community members complete the first-rating quest (<code>${KARMA_QUEST_KEY}</code> / <code>${MEMBER_QUEST_ID}</code>) in one step with no extra confirmation email; anonymous raters confirm via Turnstile plus one-click email verification.</p>
+  <p><a class="btn" href="${CANONICAL_RATE_URL}">Rate an Investor</a></p>
+</section>
 <div class="card">
   <h2>Investor Types</h2>
   <table><thead><tr><th>Type</th><th>Firms</th></tr></thead><tbody>${typeRows}</tbody></table>
@@ -260,6 +270,9 @@ export function createWorkerApp(
           edition: result.edition,
           target_id: result.target_id,
           weighted_score: result.weighted_score,
+          rate_anchor: RATE_KARMA_ANCHOR,
+          quest_key: KARMA_QUEST_KEY,
+          member_quest_id: MEMBER_QUEST_ID,
         });
       }
 
@@ -338,6 +351,9 @@ export function createWorkerApp(
             edition,
             target_id: targetId,
             expires_at: pending.expiresAt,
+            rate_anchor: RATE_KARMA_ANCHOR,
+            quest_key: KARMA_QUEST_KEY,
+            member_quest_id: MEMBER_QUEST_ID,
           },
           202,
         );
