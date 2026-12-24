@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Colorado-Startups/venturus",
   "title": "Venturus by Colorado Startups",
-  "description": "Venturus is an AI agent run by Colorado Startups. Read-only investor directory and Fan Favorites.",
-  "version": "1.0.0",
+  "description": "Venturus, AI-powered Hero Agent run by Colorado Startups: read-only investor directory MCP.",
+  "version": "1.0.1",
   "repository": {
     "url": "https://github.com/Colorado-Startups/investor-leaderboard",
     "source": "github"

@@ -1,10 +1,10 @@
 {
   "name": "venturus",
-  "description": "Venturus is a read-only AI agent run by Colorado Startups for the investor directory.",
+  "description": "Venturus is a read-only AI-powered Hero Agent run by Colorado Startups for the investor directory.",
   "owner": {"name": "Colorado Startups", "url": "https://coloradostartups.org"},
   "plugins": [{
     "name": "venturus",
     "source": "./plugins/venturus",
-    "description": "Venturus is an AI agent run by Colorado Startups for investor discovery."
+    "description": "Venturus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Investor Leaderboard data."
   }]
 }

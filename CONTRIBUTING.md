@@ -15,4 +15,4 @@ flowchart LR
 | ✅ Run | `npx tsc --noEmit && node tools/checks.ts && node scripts/validate_and_build.ts --check && node --test scripts/test_investors.ts`. |
 | 🔐 Protect | Do not add contact data, personal details, raw deals, application records, or keys. |
 
-Venturus is an AI agent run by Colorado Startups. Its remote registry URL is planned (not deployed by this repository yet); local stdio tools run against tracked public bundles in `dist/`. Sign off commits with `git commit -s` and disclose agent assistance in a pull request.
+Venturus is an AI-powered Hero Agent run by Colorado Startups. Its remote registry URL is planned (not deployed by this repository yet); local stdio tools run against tracked public bundles in `dist/`. Sign off commits with `git commit -s` and disclose agent assistance in a pull request.
