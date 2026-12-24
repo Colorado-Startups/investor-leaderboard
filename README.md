@@ -3,7 +3,7 @@
 ```mermaid
 flowchart LR
   S[Official investor websites] --> D[93 firm directory: A to Z]
-  D --> V[Venturus: Hero Agent run by Colorado Startups]
+  D --> V[Venturus: AI-powered Hero Agent run by Colorado Startups]
   V --> F[Founder discovery]
   M[Private March D1 submissions] --> P[Paul verifies Colorado-only deployments]
   P --> A[Early April verified capital edition]
