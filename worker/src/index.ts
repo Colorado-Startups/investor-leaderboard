@@ -220,6 +220,9 @@ export function createWorkerApp(
     async fetch(request: Request, env: WorkerEnv = {}): Promise<Response> {
       const url = new URL(request.url);
       if (request.method === "OPTIONS") {
+        if (url.pathname === "/api/ratings" || url.pathname === "/api/ratings/mine") {
+          return new Response(null, { status: 204, headers: PRIVATE_API_HEADERS });
+        }
         return new Response(null, { status: 204, headers: CORS_HEADERS });
       }
       if (url.pathname === "/" && request.method === "GET") {
@@ -265,7 +268,7 @@ export function createWorkerApp(
       }
 
       if (url.pathname === "/api/ratings/mine") {
-        if (!env.DB) {
+        if (!env.DB || !env.VERIFIED_SESSION_SECRET?.trim()) {
           return privateJsonResponse({ ok: false, error: "Rating lookup is not configured on this environment" }, 503);
         }
         if (request.method !== "GET") {
@@ -310,7 +313,7 @@ export function createWorkerApp(
       }
 
       if (url.pathname === "/api/ratings" && request.method === "POST") {
-        if (!env.DB || !env.TURNSTILE_SECRET) {
+        if (!env.DB || !env.TURNSTILE_SECRET || !env.VERIFIED_SESSION_SECRET?.trim()) {
           return privateJsonResponse({ ok: false, error: "Rating intake is not configured on this environment" }, 503);
         }
         const originHeader = request.headers.get("Origin");

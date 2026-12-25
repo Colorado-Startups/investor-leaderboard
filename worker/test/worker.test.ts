@@ -264,7 +264,7 @@ test("ratings enforce verified account session, fail-closed Turnstile, single up
   const validExp = Math.floor(Date.parse("2027-12-20T00:00:00.000Z") / 1000);
   const expiredExp = Math.floor(Date.parse("2026-12-19T00:00:00.000Z") / 1000);
 
-  // Fail closed when Turnstile config is absent.
+  // Fail closed when Turnstile or VERIFIED_SESSION_SECRET config is absent.
   const unconfigured = await app.fetch(
     new Request("https://venturus.example.com/api/ratings", {
       method: "POST",
@@ -278,6 +278,36 @@ test("ratings enforce verified account session, fail-closed Turnstile, single up
     { DB: db, VERIFIED_SESSION_SECRET: TEST_SESSION_SECRET },
   );
   assert.equal(unconfigured.status, 503);
+
+  const missingSecretPost = await app.fetch(
+    new Request("https://venturus.example.com/api/ratings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        target_id: "access-venture-partners",
+        turnstile_token: "valid-turnstile",
+        scores: makeScores(5),
+      }),
+    }),
+    { DB: db, TURNSTILE_SECRET: "test-secret" },
+  );
+  assert.equal(missingSecretPost.status, 503);
+
+  const missingSecretMine = await app.fetch(
+    new Request("https://venturus.example.com/api/ratings/mine"),
+    { DB: db, TURNSTILE_SECRET: "test-secret" },
+  );
+  assert.equal(missingSecretMine.status, 503);
+
+  for (const p of ["/api/ratings", "/api/ratings/mine"]) {
+    const preflight = await app.fetch(
+      new Request(`https://venturus.example.com${p}`, { method: "OPTIONS" }),
+      env,
+    );
+    assert.equal(preflight.status, 204);
+    assert.equal(preflight.headers.get("Access-Control-Allow-Origin"), null);
+    assert.equal(preflight.headers.get("Cache-Control"), "private, no-store");
+  }
 
   // Anonymous one-click email token confirmation is disabled.
   const tokenGetRes = await app.fetch(
