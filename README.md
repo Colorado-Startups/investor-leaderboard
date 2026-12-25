@@ -27,7 +27,7 @@ flowchart LR
 | 📊 Track | Measure | Publication rule |
 | --- | --- | --- |
 | Past-Year Amount Invested (`$`) | Verified past-year USD invested into Colorado-headquartered companies. Out-of-state investments are excluded. | March private D1 form, Paul verifies, early April ranking. Raw deal sheets are purged ninety days after publication. |
-| Fan Favorites | Seven founder and community criteria, each rated from one to five. | Verified community members fast-path (no extra confirmation email); Turnstile and one-click email verification fallback. Bayesian prior `C = 3.0` with `m = 10`, `24`-month half-life decay, `N >= 5` public quorum, and `top-public` 5-tier rubric (`Peak Backer` to `Greedy Goblin`). Anchor: `#rate-karma` (`karma-investors` / `karma_investors`) at `https://coloradostartups.org/investors/rate/#rate-karma`. |
+| Fan Favorites | Seven founder and community criteria, each rated from one to five. | Verified Colorado Startups account required (one active rating per investor per account, updatable anytime) plus Cloudflare Turnstile. Bayesian prior `C = 3.0` with `m = 10`, `24`-month half-life decay, `N >= 5` public quorum, and `top-public` 5-tier rubric (`Peak Backer` to `Greedy Goblin`). Anchor: `#rate-karma` (`karma-investors` / `karma_investors`) at `https://coloradostartups.org/investors/rate/#rate-karma`. |
 
 | Edition | Firms | Status |
 | --- | ---: | --- |

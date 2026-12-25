@@ -157,8 +157,16 @@ test("Bayesian smoothing, 5-tier rubric, and minimum public quorum (N >= 5)", ()
   assert.equal(fan.min_public, 5);
   assert.equal(fan.half_life_months, 24);
   assert.equal(fan.visibility_default, "top-public");
+  assert.deepEqual(fan.verification, ["Verified Colorado Startups account", "Cloudflare Turnstile"]);
   assert.equal((fan.tiers as unknown[]).length, 5);
   assert.throws(() => bayesianScore([6]), Error);
+
+  const legacyTracks = clone(tracksDoc);
+  (legacyTracks.tracks as Array<Record<string, unknown>>)[1]!.verification = [
+    "Turnstile",
+    "One-click email verification",
+  ];
+  assert.throws(() => validateTracks(legacyTracks), /rating policy changed/);
 
   const perfect: Record<string, number> = {};
   for (const key of Object.keys(CRITERIA)) {

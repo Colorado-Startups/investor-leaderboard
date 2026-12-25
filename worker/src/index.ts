@@ -1,5 +1,5 @@
 // Venturus Leaderboard Engine Worker: Cloudflare Free Edge host for directory overview,
-// investors.json, stats.json, tracks.json, one-click email-verified D1 ratings,
+// investors.json, stats.json, tracks.json, account-required D1 ratings + GET /api/ratings/mine,
 // March/April Proof Vault with materialized public bands + 90-day raw purge,
 // and dual-spec Streamable HTTP /mcp (2026-07-28 + 2025-06-18).
 
@@ -16,18 +16,17 @@ import {
 } from "../../mcp/core.ts";
 
 import {
-  confirmRatingToken,
   constantTimeEquals,
-  createPendingRatingToken,
-  hashRaterIdentity,
+  getMyInvestorRating,
+  hashAccountSubject,
+  listMyInvestorRatings,
   listPublicKarmaStandings,
   listPublicProofStandings,
   publishProofVaultEdition,
   purgeExpiredProofVault,
-  rollbackRatingToken,
-  sendVerificationEmail,
   submitProofVaultEntry,
-  validateEmail,
+  upsertVerifiedRating,
+  verifySessionToken,
   verifyTurnstileToken,
   type D1Database,
 } from "./db.ts";
@@ -51,24 +50,14 @@ export interface StatsBundle {
 export interface WorkerEnv {
   readonly DB?: D1Database;
   readonly TURNSTILE_SECRET?: string;
-  readonly RATER_SALT?: string;
-  readonly MAILER_WEBHOOK_URL?: string;
-  readonly MAILER_WEBHOOK_SECRET?: string;
+  readonly VERIFIED_SESSION_SECRET?: string;
   readonly PROOF_ADMIN_TOKEN?: string;
   readonly REBUILD_WEBHOOK_URL?: string;
 }
 
 export interface WorkerAppOptions {
   readonly verifyTurnstile?: (token: string, secret: string, remoteIp?: string) => Promise<boolean>;
-  readonly sendEmail?: (input: {
-    readonly webhookUrl: string;
-    readonly webhookSecret?: string;
-    readonly toEmail: string;
-    readonly confirmUrl: string;
-    readonly edition: string;
-    readonly targetId: string;
-    readonly expiresAt: string;
-  }) => Promise<boolean>;
+  readonly now?: () => string;
 }
 
 export const RATE_KARMA_ANCHOR = "#rate-karma";
@@ -89,10 +78,33 @@ const CORS_HEADERS: Readonly<Record<string, string>> = {
   "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, MCP-Protocol-Version, Mcp-Method, Mcp-Name",
 };
 
+const PRIVATE_API_HEADERS: Readonly<Record<string, string>> = {
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "X-Frame-Options": "DENY",
+  "Cache-Control": "private, no-store",
+  Vary: "X-CS-Verified-Session, Origin",
+};
+
 function jsonResponse(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data, null, 2), {
     status,
     headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS },
+  });
+}
+
+function privateJsonResponse(
+  data: unknown,
+  status = 200,
+  extraHeaders: Readonly<Record<string, string>> = {},
+): Response {
+  return new Response(JSON.stringify(data, null, 2), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      ...PRIVATE_API_HEADERS,
+      ...extraHeaders,
+    },
   });
 }
 
@@ -175,9 +187,9 @@ table{width:100%;border-collapse:collapse;background:var(--bg)}td,th{text-align:
   <h2>Open Data &amp; API Feeds</h2>
   <p><a class="btn" href="/investors.json">investors.json</a> <a href="/stats.json">stats.json</a> | <a href="/rubric/tracks.json">tracks.json</a> | <a href="/api/karma">api/karma</a> | <a href="/api/proof">api/proof</a> | <a href="/mcp/venturus">/mcp/venturus discovery</a></p>
 </div>
-<section id="rate-karma" class="card" data-quest-key="${KARMA_QUEST_KEY}" data-member-quest-id="${MEMBER_QUEST_ID}" data-fast-path="verified-member">
+<section id="rate-karma" class="card" data-quest-key="${KARMA_QUEST_KEY}" data-member-quest-id="${MEMBER_QUEST_ID}" data-fast-path="verified-member" data-auth-mode="account-required">
   <h2>Rate World Impact Karma (7 Criteria)</h2>
-  <p>Verified Colorado Startups community members complete the first-rating quest (<code>${KARMA_QUEST_KEY}</code> / <code>${MEMBER_QUEST_ID}</code>) in one step with no extra confirmation email; anonymous raters confirm via Turnstile plus one-click email verification.</p>
+  <p>Rating requires a verified Colorado Startups account. Each account holds one rating per investor and can update it anytime on <a href="${CANONICAL_RATE_URL}">coloradostartups.org/investors/rate/#rate-karma</a>. Your first rating completes the quest (<code>${KARMA_QUEST_KEY}</code> / <code>${MEMBER_QUEST_ID}</code>).</p>
   <p><a class="btn" href="${CANONICAL_RATE_URL}">Rate an Investor</a></p>
 </section>
 <div class="card">
@@ -202,12 +214,15 @@ export function createWorkerApp(
   const staticCore = createVenturusCore(bundle, seed);
   const investorIds = new Set(bundle.investors.map((inv) => inv.id));
   const verifyTurnstile = options.verifyTurnstile ?? verifyTurnstileToken;
-  const sendEmail = options.sendEmail ?? sendVerificationEmail;
+  const now = options.now ?? (() => new Date().toISOString());
 
   return {
     async fetch(request: Request, env: WorkerEnv = {}): Promise<Response> {
       const url = new URL(request.url);
       if (request.method === "OPTIONS") {
+        if (url.pathname === "/api/ratings" || url.pathname === "/api/ratings/mine") {
+          return new Response(null, { status: 204, headers: PRIVATE_API_HEADERS });
+        }
         return new Response(null, { status: 204, headers: CORS_HEADERS });
       }
       if (url.pathname === "/" && request.method === "GET") {
@@ -252,58 +267,91 @@ export function createWorkerApp(
         });
       }
 
+      if (url.pathname === "/api/ratings/mine") {
+        if (!env.DB || !env.VERIFIED_SESSION_SECRET?.trim()) {
+          return privateJsonResponse({ ok: false, error: "Rating lookup is not configured on this environment" }, 503);
+        }
+        if (request.method !== "GET") {
+          return privateJsonResponse({ ok: false, error: "Method not allowed" }, 405, { Allow: "GET" });
+        }
+        const originHeader = request.headers.get("Origin");
+        if (originHeader && originHeader !== url.origin) {
+          return privateJsonResponse({ ok: false, error: "Cross-origin rating lookup rejected" }, 403);
+        }
+        const rawSession = request.headers.get("X-CS-Verified-Session")?.trim() ?? "";
+        const verifiedSession = await verifySessionToken(rawSession, env.VERIFIED_SESSION_SECRET, now());
+        if (!verifiedSession) {
+          return privateJsonResponse({ ok: false, error: "Verified Colorado Startups account session is required" }, 401);
+        }
+        const raterHash = await hashAccountSubject(verifiedSession.sub);
+        const targetParam = url.searchParams.has("target_id")
+          ? url.searchParams.get("target_id")
+          : url.searchParams.has("targetId")
+            ? url.searchParams.get("targetId")
+            : null;
+        if (targetParam !== null) {
+          const targetId = targetParam.trim();
+          if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(targetId)) {
+            return privateJsonResponse({ ok: false, error: "Valid kebab-case target_id is required" }, 400);
+          }
+          const rating = await getMyInvestorRating(env.DB, raterHash, targetId);
+          return privateJsonResponse({ ok: true, rating }, 200);
+        }
+        const ratings = await listMyInvestorRatings(env.DB, raterHash);
+        return privateJsonResponse({ ok: true, ratings }, 200);
+      }
+
       if (url.pathname === "/api/ratings" && request.method === "GET") {
-        if (!env.DB) {
-          return jsonResponse({ error: "Rating confirmation is not configured on this environment" }, 503);
-        }
-        const token = url.searchParams.get("token") ?? "";
-        if (!token.trim()) {
-          return jsonResponse({ error: "Verification token is required" }, 400);
-        }
-        const result = await confirmRatingToken(env.DB, token);
-        if (!result.ok) {
-          return jsonResponse({ error: result.error }, result.status);
-        }
-        return jsonResponse({
-          ok: true,
-          verified: true,
-          edition: result.edition,
-          target_id: result.target_id,
-          weighted_score: result.weighted_score,
-          rate_anchor: RATE_KARMA_ANCHOR,
-          quest_key: KARMA_QUEST_KEY,
-          member_quest_id: MEMBER_QUEST_ID,
-        });
+        return privateJsonResponse(
+          {
+            ok: false,
+            error:
+              "Anonymous email token confirmation is disabled. Sign in with a verified Colorado Startups account and use POST /api/ratings or GET /api/ratings/mine.",
+          },
+          403,
+        );
       }
 
       if (url.pathname === "/api/ratings" && request.method === "POST") {
-        if (!env.DB || !env.RATER_SALT || !env.TURNSTILE_SECRET || !env.MAILER_WEBHOOK_URL) {
-          return jsonResponse({ error: "Rating intake is not configured on this environment" }, 503);
+        if (!env.DB || !env.TURNSTILE_SECRET || !env.VERIFIED_SESSION_SECRET?.trim()) {
+          return privateJsonResponse({ ok: false, error: "Rating intake is not configured on this environment" }, 503);
+        }
+        const originHeader = request.headers.get("Origin");
+        if (originHeader && originHeader !== url.origin) {
+          return privateJsonResponse({ ok: false, error: "Cross-origin session rating rejected" }, 403);
         }
         let body: unknown;
         try {
           body = await request.json();
         } catch {
-          return jsonResponse({ error: "Invalid JSON body" }, 400);
+          return privateJsonResponse({ ok: false, error: "Invalid JSON body" }, 400);
         }
         if (body === null || typeof body !== "object" || Array.isArray(body)) {
-          return jsonResponse({ error: "Body must be a JSON object" }, 400);
+          return privateJsonResponse({ ok: false, error: "Body must be a JSON object" }, 400);
         }
         const payload = body as Record<string, unknown>;
+        if (typeof payload.token === "string") {
+          return privateJsonResponse({ ok: false, error: "Anonymous email token confirmation is disabled" }, 403);
+        }
+
+        const headerSession = request.headers.get("X-CS-Verified-Session");
+        const bodySession = typeof payload.verifiedSession === "string" ? payload.verifiedSession : null;
+        const rawSession = (headerSession ?? bodySession)?.trim() ?? "";
+        const nowIso = now();
+        const verifiedSession = await verifySessionToken(rawSession, env.VERIFIED_SESSION_SECRET, nowIso);
+        if (!verifiedSession) {
+          return privateJsonResponse(
+            { ok: false, error: "Verified Colorado Startups account session with immutable subject ID is required" },
+            401,
+          );
+        }
+
         const targetId = typeof payload.target_id === "string" ? payload.target_id : "";
         const edition = typeof payload.edition === "string" ? payload.edition : bundle.edition;
         const turnstileToken = typeof payload.turnstile_token === "string" ? payload.turnstile_token : "";
 
         if (!investorIds.has(targetId)) {
-          return jsonResponse({ error: "Unknown investor target_id" }, 400);
-        }
-
-        let normalizedEmail: string;
-        try {
-          normalizedEmail = validateEmail(payload.email);
-        } catch (err) {
-          const msg = err instanceof Error ? err.message : "Valid email is required";
-          return jsonResponse({ error: msg }, 400);
+          return privateJsonResponse({ ok: false, error: "Unknown investor target_id" }, 400);
         }
 
         const verifiedHuman = await verifyTurnstile(
@@ -312,50 +360,39 @@ export function createWorkerApp(
           request.headers.get("CF-Connecting-IP") ?? undefined,
         );
         if (!verifiedHuman) {
-          return jsonResponse({ error: "Turnstile verification failed" }, 403);
+          return privateJsonResponse({ ok: false, error: "Turnstile verification failed" }, 403);
         }
 
-        let pending: Awaited<ReturnType<typeof createPendingRatingToken>>;
+        const raterHash = await hashAccountSubject(verifiedSession.sub);
+        let saved: Awaited<ReturnType<typeof upsertVerifiedRating>>;
         try {
-          const raterHash = await hashRaterIdentity(normalizedEmail, env.RATER_SALT);
-          pending = await createPendingRatingToken(env.DB, {
+          saved = await upsertVerifiedRating(env.DB, {
             edition,
             targetId,
             raterHash,
             scores: payload.scores,
+            nowIso,
           });
         } catch (err) {
           const msg = err instanceof Error ? err.message : "Invalid rating submission";
-          return jsonResponse({ error: msg }, 400);
+          return privateJsonResponse({ ok: false, error: msg }, 400);
         }
 
-        const confirmUrl = `${url.origin}/api/ratings?token=${encodeURIComponent(pending.token)}`;
-        const delivered = await sendEmail({
-          webhookUrl: env.MAILER_WEBHOOK_URL,
-          webhookSecret: env.MAILER_WEBHOOK_SECRET,
-          toEmail: normalizedEmail,
-          confirmUrl,
-          edition,
-          targetId,
-          expiresAt: pending.expiresAt,
-        });
-        if (!delivered) {
-          await rollbackRatingToken(env.DB, pending.tokenHash);
-          return jsonResponse({ error: "Verification email delivery failed" }, 503);
-        }
-
-        return jsonResponse(
+        return privateJsonResponse(
           {
             ok: true,
-            status: "verification_sent",
+            status: "verified",
+            verified: true,
+            updated: saved.updated,
+            message: saved.updated ? "Rating updated." : "Rating saved.",
             edition,
             target_id: targetId,
-            expires_at: pending.expiresAt,
+            weighted_score: saved.weightedScore,
             rate_anchor: RATE_KARMA_ANCHOR,
             quest_key: KARMA_QUEST_KEY,
             member_quest_id: MEMBER_QUEST_ID,
           },
-          202,
+          200,
         );
       }
 

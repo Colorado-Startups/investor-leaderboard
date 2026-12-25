@@ -489,8 +489,8 @@ export function validateTracks(tracks: unknown): TracksDoc {
       fans.bayesian.prior_mean === 3 &&
       Array.isArray(fans.verification) &&
       fans.verification.length === 2 &&
-      fans.verification[0] === "Turnstile" &&
-      fans.verification[1] === "One-click email verification",
+      fans.verification[0] === "Verified Colorado Startups account" &&
+      fans.verification[1] === "Cloudflare Turnstile",
     "rating policy changed",
   );
 
