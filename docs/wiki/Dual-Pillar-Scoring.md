@@ -1,0 +1,59 @@
+# 📊 Dual-Pillar Scoring
+
+Venturus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Investor Leaderboard data.
+
+```mermaid
+flowchart LR
+  L1["Layer 1: Verified Investor Directory (A to Z, unranked)"] --> Q["2D Capital Proof ($) x Investor Karma Standings"]
+  L2["Layer 2: Past-Year Verified Colorado-Only Amount Invested ($) (March -> April, 90d purge)"] --> Q
+  L3["Layer 3: Investor Karma (7 criteria, C=3.0, m=10, 24m decay, N>=5 top-public)"] --> Q
+  classDef blue fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
+  classDef green fill:#DCFCE7,stroke:#16A34A,color:#14532D
+  class L1,L2,L3 blue
+  class Q green
+```
+
+## 💰 Pillar 1: Past-Year Verified Colorado-Only Amount Invested (`$`)
+
+| Rule | Policy |
+| --- | --- |
+| Window | Past `1` year verified USD deployed into companies headquartered in Colorado at the time of investment |
+| Out-of-state deals | Excluded and rejected at Proof Vault intake (`colorado_only = 1`) |
+| Intake month | March via private Cloudflare D1 intake (`/api/proof/intake`) |
+| Reveal month | Early April after Paul verifies qualifying deployments |
+| Raw retention | All raw deal sheets purge `90` days post-publish (`/api/proof/purge` and weekly cron) while preserving banded public ranges (`formatProofRangeUsd`, [`promote-submissions.md`](https://github.com/Colorado-Startups/website/blob/main/ops/runbooks/promote-submissions.md)) |
+| Git boundary | Zero raw deal sheets, contracts, or unverified dollar totals enter git |
+
+## ⭐ Pillar 2: Investor Karma (7 Criteria)
+
+| Parameter | Value | Purpose |
+| --- | ---: | --- |
+| Prior Mean (`C`) | `3.00` | Fixed midpoint so hidden caution rows never shift public standings |
+| Shrinkage Weight (`m`) | `10` | Dampens small sample spikes |
+| Recency Half-Life | `24` months | Exponential decay (`0.5^(months/24)`) keeps scores current |
+| Public Quorum (`N`) | `5` | Minimum account-verified ratings required before any tier publishes |
+| Visibility Mode | `top-public` | Top `3` tiers publish; `< 2.80` tiers stay member-gated on Guildalf |
+| Verification | `Account + Turnstile` | Verified Colorado Startups account (`X-CS-Verified-Session` with immutable `sub`, `UNIQUE(target_id, rater_hash)`) plus Cloudflare Turnstile |
+| Rate Anchor & Quest Hook | `#rate-karma` | `karma-investors` (`karma_investors` in D1) at `https://coloradostartups.org/investors/rate/#rate-karma`; one active rating per investor per account, updatable anytime, prefilled via `GET /api/ratings/mine` |
+
+### Seven Investor Karma Criteria (`sum = 1.00`)
+
+| Criterion ID | Label | Weight |
+| --- | --- | ---: |
+| `founder_friendliness` | Founder Friendliness & Terms | `0.20` |
+| `process_speed` | Speed & Clarity of Process | `0.15` |
+| `post_invest_support` | Post-Investment Support | `0.15` |
+| `colorado_commitment` | World Impact, Goodwill & Ecosystem Benefit | `0.15` |
+| `domain_insight` | Domain & Strategic Insight | `0.15` |
+| `follow_on_network` | Follow-On & Co-Investor Network | `0.10` |
+| `communication_trust` | Communication & Trust | `0.10` |
+
+### Five Karma Tiers
+
+| Tier ID | Label | Score range | Public in `top-public` |
+| --- | --- | --- | --- |
+| `peak-backer` | Peak Backer | `4.30` to `5.00` | Yes |
+| `basecamp-ally` | Basecamp Ally | `3.60` to `4.29` | Yes |
+| `trail-partner` | Trail Partner | `2.80` to `3.59` | Yes |
+| `rocky-path` | Rocky Path | `2.00` to `2.79` | No (member-gated) |
+| `greedy-goblin` | Greedy Goblin | `1.00` to `1.99` | No (member-gated) |

@@ -8,7 +8,7 @@
 | ✍️ Writing | Visuals first. No unsupported claims. |
 | 🤖 Disclosure | Venturus is an AI-powered Hero Agent run by Colorado Startups wherever it appears (Brand Decision 147, [`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0)). |
 | 🧩 Engine Pin | Pin upstream `Colorado-Startups/leaderbeard` via `product.lock`, `.github/workflows/bump.yml`, and `leaderboard.config.yaml`. |
-| 🧪 Checks | Run `npx tsc --noEmit`, `node tools/checks.ts --self-test`, `node tools/checks.ts`, `node scripts/validate_and_build.ts --self-test`, `node scripts/validate_and_build.ts --check`, `node --test scripts/test_investors.ts`, `node --test mcp/test-stdio.ts`, and `node --test worker/test/worker.test.ts`. |
+| 🧪 Checks | Run `npx tsc --noEmit`, `node tools/checks.ts --self-test`, `node tools/checks.ts`, `node scripts/validate_and_build.ts --self-test`, `node scripts/validate_and_build.ts --check`, `node scripts/generate_wiki.ts --check`, `node --test scripts/test_investors.ts`, `node --test mcp/test-stdio.ts`, and `node --test worker/test/worker.test.ts`. |
 | 🚢 Shipping | Branch, sign off commits, review CI, and disclose agent assistance in a PR. Never push main or bypass hooks. |
 | 🗂️ Backlog | Project cards are session-sized mini-plans with outcome, scope, dependencies and acceptance. Bounded bugs and quick fixes stay repo Issues. Review, edit and consolidate items, then delete redundant ones; keep no history-only cards. Devin is the Autonomous Agentic Adaptive Developer. |
 
