@@ -1,5 +1,5 @@
-// Cloudflare D1 rating aggregation, one-click email tokens, Turnstile verification,
-// and March/April Proof Vault with materialized public standings + 90-day raw purge.
+// Cloudflare D1 rating aggregation, verified account-session auth (immutable sub-keyed),
+// Turnstile verification, GET /api/ratings/mine lookups, and March/April Proof Vault with 90-day raw purge.
 
 import {
   BAYESIAN_PRIOR_MEAN,
@@ -53,26 +53,37 @@ const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MS_PER_DAY = 86_400_000;
 const MS_PER_MONTH = 30.4375 * MS_PER_DAY;
-const DEFAULT_TOKEN_TTL_MINUTES = 30;
-
-export interface RatingTokenRow {
-  readonly id: number;
-  readonly created_at: string;
-  readonly expires_at: string;
-  readonly used_at: string | null;
-  readonly edition: string;
-  readonly target_id: string;
-  readonly rater_hash: string;
-  readonly token_hash: string;
-  readonly scores_json: string;
-  readonly weighted_score: number;
-}
 
 export interface VerifiedRatingRow {
   readonly target_id: string;
   readonly scores_json: string;
   readonly weighted_score: number;
   readonly updated_at: string;
+}
+
+export interface MyRatingRow {
+  readonly target_id: string;
+  readonly edition: string;
+  readonly scores_json: string;
+  readonly weighted_score: number;
+  readonly created_at: string;
+  readonly updated_at: string;
+}
+
+export interface SanitizedMyRating {
+  readonly target_id: string;
+  readonly edition: string;
+  readonly scores: Readonly<Record<string, number>>;
+  readonly weighted_score: number;
+  readonly created_at: string;
+  readonly updated_at: string;
+}
+
+export interface VerifiedSessionPayload {
+  readonly sub: string;
+  readonly email?: string;
+  readonly emailVerified: true;
+  readonly exp: number;
 }
 
 export interface ProofVaultRow {
@@ -123,19 +134,6 @@ export interface PublicProofStanding {
   readonly published_at: string;
 }
 
-export type ConfirmTokenResult =
-  | {
-      readonly ok: true;
-      readonly edition: string;
-      readonly target_id: string;
-      readonly weighted_score: number;
-    }
-  | {
-      readonly ok: false;
-      readonly status: 404 | 409 | 410;
-      readonly error: string;
-    };
-
 export function constantTimeEquals(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let diff = 0;
@@ -151,14 +149,94 @@ export async function sha256Hex(text: string): Promise<string> {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export function generateVerificationToken(): string {
-  const bytes = new Uint8Array(32);
-  crypto.getRandomValues(bytes);
-  let binary = "";
-  for (const byte of bytes) {
-    binary += String.fromCharCode(byte);
+function decodeBase64Url(input: string): string | null {
+  if (!/^[A-Za-z0-9_-]+$/.test(input)) return null;
+  const normalized = input.replace(/-/g, "+").replace(/_/g, "/");
+  const padLen = (4 - (normalized.length % 4)) % 4;
+  try {
+    return atob(normalized + "=".repeat(padLen));
+  } catch {
+    return null;
   }
-  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+async function hmacSha256Hex(secret: string, message: string): Promise<string> {
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, encoder.encode(message));
+  return Array.from(new Uint8Array(sig), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function isValidSubjectKey(raw: unknown): raw is string {
+  if (typeof raw !== "string") return false;
+  const trimmed = raw.trim();
+  return trimmed.length > 0 && trimmed.length <= 128 && !/[\s\u0000-\u001f\u007f]/.test(trimmed);
+}
+
+export async function verifySessionToken(
+  token: string,
+  secret: string | undefined,
+  nowIso: string = new Date().toISOString(),
+): Promise<VerifiedSessionPayload | null> {
+  const cleanSecret = secret?.trim() ?? "";
+  if (cleanSecret.length === 0) return null;
+  const parts = token.trim().split(".");
+  if (parts.length !== 2) return null;
+  const [payloadB64, signatureHex] = parts;
+  if (!payloadB64 || !signatureHex || !/^[a-f0-9]{64}$/i.test(signatureHex)) return null;
+
+  const expectedHex = await hmacSha256Hex(cleanSecret, payloadB64);
+  if (!constantTimeEquals(expectedHex, signatureHex.toLowerCase())) return null;
+
+  const rawJson = decodeBase64Url(payloadB64);
+  if (!rawJson) return null;
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(rawJson);
+  } catch {
+    return null;
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+
+  const rec = parsed as Record<string, unknown>;
+  if (rec["emailVerified"] !== true) return null;
+  const exp = rec["exp"];
+  const nowSec = Date.parse(nowIso) / 1000;
+  if (typeof exp !== "number" || !Number.isFinite(exp) || !Number.isFinite(nowSec) || exp <= nowSec) {
+    return null;
+  }
+  if (!isValidSubjectKey(rec["sub"])) return null;
+  const sub = rec["sub"].trim();
+
+  let normalizedEmail: string | undefined;
+  if (rec["email"] !== undefined) {
+    try {
+      normalizedEmail = validateEmail(rec["email"]);
+    } catch {
+      return null;
+    }
+  }
+
+  return {
+    sub,
+    ...(normalizedEmail ? { email: normalizedEmail } : {}),
+    emailVerified: true,
+    exp,
+  };
+}
+
+export async function hashAccountSubject(sub: string): Promise<string> {
+  if (!isValidSubjectKey(sub)) {
+    throw new Error("invalid account subject ID");
+  }
+  return sha256Hex(`venturus:rater:sub:${sub.trim()}`);
 }
 
 export function computeWeightedCriteriaScore(scores: unknown): number {
@@ -191,14 +269,6 @@ export function validateEmail(email: unknown): string {
   return normalized;
 }
 
-export async function hashRaterIdentity(email: string, salt: string): Promise<string> {
-  const normalized = validateEmail(email);
-  if (!salt.trim()) {
-    throw new Error("salt must be non-empty");
-  }
-  return sha256Hex(`${salt}:${normalized}`);
-}
-
 export async function verifyTurnstileToken(
   token: string,
   secret: string,
@@ -218,152 +288,64 @@ export async function verifyTurnstileToken(
   return parsed.success === true;
 }
 
-export async function sendVerificationEmail(
-  input: {
-    readonly webhookUrl: string;
-    readonly webhookSecret?: string;
-    readonly toEmail: string;
-    readonly confirmUrl: string;
-    readonly edition: string;
-    readonly targetId: string;
-    readonly expiresAt: string;
-  },
-  fetchFn: typeof fetch = fetch,
-): Promise<boolean> {
-  if (!input.webhookUrl.trim()) return false;
-  const headers: Record<string, string> = { "Content-Type": "application/json" };
-  if (input.webhookSecret?.trim()) {
-    headers.Authorization = `Bearer ${input.webhookSecret.trim()}`;
-  }
+function sanitizeMyRatingRow(row: MyRatingRow): SanitizedMyRating {
+  const scores: Record<string, number> = {};
   try {
-    const res = await fetchFn(input.webhookUrl, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({
-        to: input.toEmail,
-        confirm_url: input.confirmUrl,
-        edition: input.edition,
-        target_id: input.targetId,
-        expires_at: input.expiresAt,
-      }),
-    });
-    return res.ok;
+    const parsed: unknown = JSON.parse(row.scores_json);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      for (const key of Object.keys(INVESTOR_CRITERIA_WEIGHTS)) {
+        const val = (parsed as Record<string, unknown>)[key];
+        if (typeof val === "number" && Number.isFinite(val) && val >= RATING_MIN && val <= RATING_MAX) {
+          scores[key] = val;
+        }
+      }
+    }
   } catch {
-    return false;
+    // Return empty scores map if stored JSON cannot be parsed.
   }
+  return {
+    target_id: row.target_id,
+    edition: row.edition,
+    scores,
+    weighted_score: row.weighted_score,
+    created_at: row.created_at,
+    updated_at: row.updated_at,
+  };
 }
 
-export async function createPendingRatingToken(
+export async function getMyInvestorRating(
   db: D1Database,
-  input: {
-    readonly edition: string;
-    readonly targetId: string;
-    readonly raterHash: string;
-    readonly scores: unknown;
-    readonly nowIso?: string;
-    readonly ttlMinutes?: number;
-  },
-): Promise<{
-  readonly token: string;
-  readonly tokenHash: string;
-  readonly expiresAt: string;
-  readonly weightedScore: number;
-}> {
-  if (!SLUG_RE.test(input.edition) || !SLUG_RE.test(input.targetId)) {
-    throw new Error("invalid edition or targetId");
+  raterHash: string,
+  targetId: string,
+): Promise<SanitizedMyRating | null> {
+  if (!SLUG_RE.test(targetId)) {
+    throw new Error("invalid target_id");
   }
-  if (!/^[a-f0-9]{64}$/.test(input.raterHash)) {
-    throw new Error("raterHash must be a 64-char hex digest");
-  }
-  const weightedScore = computeWeightedCriteriaScore(input.scores);
-  const nowIso = input.nowIso ?? new Date().toISOString();
-  const nowMs = Date.parse(nowIso);
-  if (!Number.isFinite(nowMs)) throw new Error("invalid nowIso timestamp");
-  const ttlMinutes = input.ttlMinutes ?? DEFAULT_TOKEN_TTL_MINUTES;
-  const expiresAt = new Date(nowMs + ttlMinutes * 60_000).toISOString();
-
-  const token = generateVerificationToken();
-  const tokenHash = await sha256Hex(token);
-  const scoresJson = JSON.stringify(input.scores);
-
-  await db
-    .prepare(
-      `INSERT INTO rating_tokens (created_at, expires_at, used_at, edition, target_id, rater_hash, token_hash, scores_json, weighted_score)
-       VALUES (?, ?, NULL, ?, ?, ?, ?, ?, ?)`,
-    )
-    .bind(nowIso, expiresAt, input.edition, input.targetId, input.raterHash, tokenHash, scoresJson, weightedScore)
-    .run();
-
-  return { token, tokenHash, expiresAt, weightedScore };
-}
-
-export async function rollbackRatingToken(db: D1Database, tokenHash: string): Promise<void> {
-  await db.prepare("DELETE FROM rating_tokens WHERE token_hash = ?").bind(tokenHash).run();
-}
-
-export async function confirmRatingToken(
-  db: D1Database,
-  token: string,
-  nowIso: string = new Date().toISOString(),
-): Promise<ConfirmTokenResult> {
-  const trimmed = token.trim();
-  if (!trimmed || trimmed.length > 256) {
-    return { ok: false, status: 404, error: "Invalid verification token" };
-  }
-  const nowMs = Date.parse(nowIso);
-  if (!Number.isFinite(nowMs)) throw new Error("invalid nowIso timestamp");
-
-  const tokenHash = await sha256Hex(trimmed);
   const row = await db
     .prepare(
-      `SELECT id, created_at, expires_at, used_at, edition, target_id, rater_hash, token_hash, scores_json, weighted_score
-       FROM rating_tokens
-       WHERE token_hash = ?`,
+      `SELECT target_id, edition, scores_json, weighted_score, created_at, updated_at
+       FROM verified_ratings
+       WHERE target_id = ? AND rater_hash = ?`,
     )
-    .bind(tokenHash)
-    .first<RatingTokenRow>();
+    .bind(targetId, raterHash)
+    .first<MyRatingRow>();
+  return row ? sanitizeMyRatingRow(row) : null;
+}
 
-  if (!row || !constantTimeEquals(row.token_hash, tokenHash)) {
-    return { ok: false, status: 404, error: "Invalid verification token" };
-  }
-  if (row.used_at !== null) {
-    return { ok: false, status: 409, error: "Verification token already used" };
-  }
-  const expiresMs = Date.parse(row.expires_at);
-  if (!Number.isFinite(expiresMs) || expiresMs <= nowMs) {
-    return { ok: false, status: 410, error: "Verification token expired" };
-  }
-
-  const insertStmt = db
+export async function listMyInvestorRatings(
+  db: D1Database,
+  raterHash: string,
+): Promise<readonly SanitizedMyRating[]> {
+  const res = await db
     .prepare(
-      `INSERT INTO verified_ratings (created_at, updated_at, edition, target_id, rater_hash, scores_json, weighted_score)
-       SELECT ?, ?, edition, target_id, rater_hash, scores_json, weighted_score
-       FROM rating_tokens
-       WHERE token_hash = ? AND used_at IS NULL AND expires_at > ?
-       ON CONFLICT(edition, target_id, rater_hash)
-       DO UPDATE SET updated_at = excluded.updated_at, scores_json = excluded.scores_json, weighted_score = excluded.weighted_score`,
+      `SELECT target_id, edition, scores_json, weighted_score, created_at, updated_at
+       FROM verified_ratings
+       WHERE rater_hash = ?
+       ORDER BY updated_at DESC, target_id ASC`,
     )
-    .bind(nowIso, nowIso, tokenHash, nowIso);
-
-  const markUsedStmt = db
-    .prepare(
-      `UPDATE rating_tokens
-       SET used_at = ?
-       WHERE token_hash = ? AND used_at IS NULL AND expires_at > ?`,
-    )
-    .bind(nowIso, tokenHash, nowIso);
-
-  const batchResults = await db.batch([insertStmt, markUsedStmt]);
-  if ((batchResults[1]?.meta?.changes ?? 0) !== 1) {
-    return { ok: false, status: 409, error: "Verification token already used" };
-  }
-
-  return {
-    ok: true,
-    edition: row.edition,
-    target_id: row.target_id,
-    weighted_score: row.weighted_score,
-  };
+    .bind(raterHash)
+    .all<MyRatingRow>();
+  return (res.results ?? []).map((row) => sanitizeMyRatingRow(row));
 }
 
 export async function upsertVerifiedRating(
@@ -375,7 +357,7 @@ export async function upsertVerifiedRating(
     readonly scores: unknown;
     readonly nowIso?: string;
   },
-): Promise<{ readonly weightedScore: number }> {
+): Promise<{ readonly weightedScore: number; readonly updated: boolean }> {
   if (!SLUG_RE.test(input.edition) || !SLUG_RE.test(input.targetId)) {
     throw new Error("invalid edition or targetId");
   }
@@ -386,17 +368,22 @@ export async function upsertVerifiedRating(
   const nowIso = input.nowIso ?? new Date().toISOString();
   const scoresJson = JSON.stringify(input.scores);
 
+  const existing = await db
+    .prepare("SELECT id FROM verified_ratings WHERE target_id = ? AND rater_hash = ?")
+    .bind(input.targetId, input.raterHash)
+    .first<{ id: number }>();
+
   await db
     .prepare(
       `INSERT INTO verified_ratings (created_at, updated_at, edition, target_id, rater_hash, scores_json, weighted_score)
        VALUES (?, ?, ?, ?, ?, ?, ?)
-       ON CONFLICT(edition, target_id, rater_hash)
-       DO UPDATE SET updated_at = excluded.updated_at, scores_json = excluded.scores_json, weighted_score = excluded.weighted_score`,
+       ON CONFLICT(target_id, rater_hash)
+       DO UPDATE SET edition = excluded.edition, updated_at = excluded.updated_at, scores_json = excluded.scores_json, weighted_score = excluded.weighted_score`,
     )
     .bind(nowIso, nowIso, input.edition, input.targetId, input.raterHash, scoresJson, weightedScore)
     .run();
 
-  return { weightedScore };
+  return { weightedScore, updated: existing !== null };
 }
 
 export async function listPublicKarmaStandings(
@@ -409,8 +396,7 @@ export async function listPublicKarmaStandings(
   if (!Number.isFinite(nowMs)) throw new Error("invalid nowIso timestamp");
 
   const result = await db
-    .prepare("SELECT target_id, scores_json, weighted_score, updated_at FROM verified_ratings WHERE edition = ?")
-    .bind(edition)
+    .prepare("SELECT target_id, scores_json, weighted_score, updated_at FROM verified_ratings")
     .all<VerifiedRatingRow>();
 
   const rows = result.results ?? [];

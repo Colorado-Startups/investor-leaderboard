@@ -29,8 +29,8 @@
         "max": 5
       },
       "verification": [
-        "Turnstile",
-        "One-click email verification"
+        "Verified Colorado Startups account",
+        "Cloudflare Turnstile"
       ],
       "min_verified_ratings": 5,
       "min_public": 5,

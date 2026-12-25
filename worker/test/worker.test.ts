@@ -1,9 +1,11 @@
 #!/usr/bin/env node
-// Unit tests for the Venturus Cloudflare Worker: HTML UI, dual-spec /mcp, one-click D1 rating tokens,
+// Unit tests for the Venturus Cloudflare Worker: HTML UI, dual-spec /mcp, account-required D1 ratings
+// (immutable sub-keyed, one updatable rating per investor across editions), GET /api/ratings/mine,
 // 5-tier rubric with 24-month effective decay, materialized Proof bands + 90-day raw purge, and privacy guards.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -11,7 +13,6 @@ import type { InvestorDirectoryBundle } from "../../mcp/core.ts";
 import {
   listPublicKarmaStandings,
   purgeExpiredProofVault,
-  sha256Hex,
   upsertVerifiedRating,
   type D1Database,
   type D1PreparedStatement,
@@ -29,275 +30,90 @@ import {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const distInvestors = JSON.parse(readFileSync(path.join(root, "dist/investors.json"), "utf8")) as InvestorDirectoryBundle;
 const distStats = JSON.parse(readFileSync(path.join(root, "dist/stats.json"), "utf8")) as StatsBundle;
+const initSql = readFileSync(path.join(root, "worker/migrations/0001_init.sql"), "utf8");
+const migration002Sql = readFileSync(path.join(root, "worker/migrations/0002_account_unique_ratings.sql"), "utf8");
 
-interface TokenStoredRow {
-  id: number;
-  created_at: string;
-  expires_at: string;
-  used_at: string | null;
-  edition: string;
-  target_id: string;
-  rater_hash: string;
-  token_hash: string;
-  scores_json: string;
-  weighted_score: number;
+const TEST_SESSION_SECRET = "test-venturus-session-secret";
+
+function encodeBase64Url(input: string): string {
+  return Buffer.from(input, "utf8")
+    .toString("base64")
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/g, "");
 }
 
-interface RatingStoredRow {
-  id: number;
-  created_at: string;
-  updated_at: string;
-  edition: string;
-  target_id: string;
-  rater_hash: string;
-  scores_json: string;
-  weighted_score: number;
+async function signTestSession(
+  payload: Record<string, unknown>,
+  secret: string = TEST_SESSION_SECRET,
+): Promise<string> {
+  const payloadB64 = encodeBase64Url(JSON.stringify(payload));
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, encoder.encode(payloadB64));
+  const sigHex = Array.from(new Uint8Array(sig))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+  return `${payloadB64}.${sigHex}`;
 }
 
-interface ProofStoredRow {
-  id: number;
-  created_at: string;
-  edition: string;
-  target_id: string;
-  verified_usd: number;
-  colorado_only: number;
-  verified: number;
-  published_at: string | null;
-  purge_after: string | null;
-}
-
-interface StandingStoredRow {
-  id: number;
-  edition: string;
-  target_id: string;
-  cycle_year: number;
-  display_range: string;
-  proof_percentile: number;
-  published_at: string;
-}
-
-function createMockD1(): D1Database & {
-  tokens: TokenStoredRow[];
-  ratings: RatingStoredRow[];
-  proofVault: ProofStoredRow[];
-  proofStandings: StandingStoredRow[];
-} {
-  const tokens: TokenStoredRow[] = [];
-  const ratings: RatingStoredRow[] = [];
-  const proofVault: ProofStoredRow[] = [];
-  const proofStandings: StandingStoredRow[] = [];
-  let nextTokenId = 1;
-  let nextRatingId = 1;
-  let nextProofId = 1;
-  let nextStandingId = 1;
-
-  function makeStmt(query: string, params: unknown[] = []): D1PreparedStatement {
-    const normalized = query.replace(/\s+/g, " ").trim();
+function createSqliteD1Adapter(sqlite: DatabaseSync): D1Database {
+  function makeStmt(query: string, bound: unknown[] = []): D1PreparedStatement {
     return {
       bind(...values: unknown[]): D1PreparedStatement {
         return makeStmt(query, values);
       },
       async all<T = Record<string, unknown>>(): Promise<D1Result<T>> {
-        if (normalized.startsWith("SELECT id, created_at, expires_at, used_at, edition, target_id, rater_hash, token_hash, scores_json, weighted_score FROM rating_tokens")) {
-          const tokenHash = String(params[0]);
-          const rows = tokens.filter((t) => t.token_hash === tokenHash) as unknown as T[];
-          return { success: true, results: rows };
-        }
-        if (normalized.startsWith("SELECT target_id, scores_json, weighted_score, updated_at FROM verified_ratings")) {
-          const edition = String(params[0]);
-          const rows = ratings.filter((r) => r.edition === edition) as unknown as T[];
-          return { success: true, results: rows };
-        }
-        if (normalized.startsWith("SELECT id, edition, target_id, verified_usd, colorado_only, verified, published_at, purge_after FROM proof_vault_submissions")) {
-          const edition = String(params[0]);
-          const rows = proofVault.filter((r) => r.edition === edition && r.colorado_only === 1) as unknown as T[];
-          return { success: true, results: rows };
-        }
-        if (normalized.startsWith("SELECT edition, target_id, cycle_year, display_range, proof_percentile, published_at FROM proof_standings")) {
-          const edition = String(params[0]);
-          const rows = proofStandings
-            .filter((r) => r.edition === edition)
-            .sort((a, b) => b.proof_percentile - a.proof_percentile || a.target_id.localeCompare(b.target_id, "en")) as unknown as T[];
-          return { success: true, results: rows };
-        }
-        throw new Error(`Unsupported mock D1 all query: ${normalized}`);
+        const stmt = sqlite.prepare(query);
+        return { success: true, results: stmt.all(...(bound as never[])) as T[] };
       },
       async first<T = Record<string, unknown>>(): Promise<T | null> {
-        const res = await this.all<T>();
-        return res.results?.[0] ?? null;
+        const stmt = sqlite.prepare(query);
+        const row = stmt.get(...(bound as never[])) as T | undefined;
+        return row ?? null;
       },
       async run(): Promise<D1Result> {
-        if (normalized.startsWith("INSERT INTO rating_tokens")) {
-          const [createdAt, expiresAt, edition, targetId, raterHash, tokenHash, scoresJson, weightedScore] = params;
-          tokens.push({
-            id: nextTokenId++,
-            created_at: String(createdAt),
-            expires_at: String(expiresAt),
-            used_at: null,
-            edition: String(edition),
-            target_id: String(targetId),
-            rater_hash: String(raterHash),
-            token_hash: String(tokenHash),
-            scores_json: String(scoresJson),
-            weighted_score: Number(weightedScore),
-          });
-          return { success: true, meta: { changes: 1 } };
-        }
-        if (normalized.startsWith("DELETE FROM rating_tokens")) {
-          const tokenHash = String(params[0]);
-          const before = tokens.length;
-          for (let i = tokens.length - 1; i >= 0; i -= 1) {
-            if (tokens[i]!.token_hash === tokenHash) tokens.splice(i, 1);
-          }
-          return { success: true, meta: { changes: before - tokens.length } };
-        }
-        if (normalized.startsWith("UPDATE rating_tokens SET used_at")) {
-          const [usedAt, tokenHash, nowCutoff] = params;
-          let changes = 0;
-          for (const t of tokens) {
-            if (t.token_hash === String(tokenHash) && t.used_at === null && t.expires_at > String(nowCutoff)) {
-              t.used_at = String(usedAt);
-              changes += 1;
-            }
-          }
-          return { success: true, meta: { changes } };
-        }
-        if (normalized.startsWith("INSERT INTO verified_ratings (created_at, updated_at, edition, target_id, rater_hash, scores_json, weighted_score) SELECT")) {
-          const [createdAt, updatedAt, tokenHash, nowCutoff] = params;
-          const t = tokens.find(
-            (row) => row.token_hash === String(tokenHash) && row.used_at === null && row.expires_at > String(nowCutoff),
-          );
-          if (!t) return { success: true, meta: { changes: 0 } };
-          const existing = ratings.find(
-            (r) => r.edition === t.edition && r.target_id === t.target_id && r.rater_hash === t.rater_hash,
-          );
-          if (existing) {
-            existing.updated_at = String(updatedAt);
-            existing.scores_json = t.scores_json;
-            existing.weighted_score = t.weighted_score;
-          } else {
-            ratings.push({
-              id: nextRatingId++,
-              created_at: String(createdAt),
-              updated_at: String(updatedAt),
-              edition: t.edition,
-              target_id: t.target_id,
-              rater_hash: t.rater_hash,
-              scores_json: t.scores_json,
-              weighted_score: t.weighted_score,
-            });
-          }
-          return { success: true, meta: { changes: 1 } };
-        }
-        if (normalized.startsWith("INSERT INTO verified_ratings")) {
-          const [createdAt, updatedAt, edition, targetId, raterHash, scoresJson, weightedScore] = params;
-          const existing = ratings.find(
-            (r) => r.edition === edition && r.target_id === targetId && r.rater_hash === raterHash,
-          );
-          if (existing) {
-            existing.updated_at = String(updatedAt);
-            existing.scores_json = String(scoresJson);
-            existing.weighted_score = Number(weightedScore);
-          } else {
-            ratings.push({
-              id: nextRatingId++,
-              created_at: String(createdAt),
-              updated_at: String(updatedAt),
-              edition: String(edition),
-              target_id: String(targetId),
-              rater_hash: String(raterHash),
-              scores_json: String(scoresJson),
-              weighted_score: Number(weightedScore),
-            });
-          }
-          return { success: true, meta: { changes: 1 } };
-        }
-        if (normalized.startsWith("INSERT INTO proof_vault_submissions")) {
-          const [createdAt, edition, targetId, verifiedUsd] = params;
-          proofVault.push({
-            id: nextProofId++,
-            created_at: String(createdAt),
-            edition: String(edition),
-            target_id: String(targetId),
-            verified_usd: Number(verifiedUsd),
-            colorado_only: 1,
-            verified: 0,
-            published_at: null,
-            purge_after: null,
-          });
-          return { success: true, meta: { changes: 1 } };
-        }
-        if (normalized.startsWith("INSERT INTO proof_standings")) {
-          const [edition, targetId, cycleYear, displayRange, percentile, publishedAt] = params;
-          const existing = proofStandings.find((s) => s.edition === edition && s.target_id === targetId);
-          if (existing) {
-            existing.cycle_year = Number(cycleYear);
-            existing.display_range = String(displayRange);
-            existing.proof_percentile = Number(percentile);
-            existing.published_at = String(publishedAt);
-          } else {
-            proofStandings.push({
-              id: nextStandingId++,
-              edition: String(edition),
-              target_id: String(targetId),
-              cycle_year: Number(cycleYear),
-              display_range: String(displayRange),
-              proof_percentile: Number(percentile),
-              published_at: String(publishedAt),
-            });
-          }
-          return { success: true, meta: { changes: 1 } };
-        }
-        if (normalized.startsWith("UPDATE proof_vault_submissions")) {
-          const [publishedAt, purgeAfter, edition] = params;
-          let changes = 0;
-          for (const row of proofVault) {
-            if (row.edition === edition && row.colorado_only === 1) {
-              row.verified = 1;
-              row.published_at = String(publishedAt);
-              row.purge_after = String(purgeAfter);
-              changes += 1;
-            }
-          }
-          return { success: true, meta: { changes } };
-        }
-        if (normalized.startsWith("DELETE FROM proof_vault_submissions")) {
-          const [nowCutoff, fallbackPublishedCutoff] = params;
-          const before = proofVault.length;
-          for (let i = proofVault.length - 1; i >= 0; i -= 1) {
-            const row = proofVault[i]!;
-            const expiredByPurgeAfter = row.purge_after !== null && row.purge_after <= String(nowCutoff);
-            const expiredByFallback =
-              row.purge_after === null &&
-              row.published_at !== null &&
-              row.published_at <= String(fallbackPublishedCutoff);
-            if (expiredByPurgeAfter || expiredByFallback) {
-              proofVault.splice(i, 1);
-            }
-          }
-          return { success: true, meta: { changes: before - proofVault.length } };
-        }
-        throw new Error(`Unsupported mock D1 run query: ${normalized}`);
+        const stmt = sqlite.prepare(query);
+        const info = stmt.run(...(bound as never[]));
+        return { success: true, meta: { changes: Number(info.changes) } };
       },
     };
   }
 
   return {
-    tokens,
-    ratings,
-    proofVault,
-    proofStandings,
     prepare(query: string): D1PreparedStatement {
       return makeStmt(query);
     },
     async batch(statements: readonly D1PreparedStatement[]): Promise<D1Result[]> {
       const results: D1Result[] = [];
-      for (const stmt of statements) {
-        results.push(await stmt.run());
+      sqlite.exec("BEGIN");
+      try {
+        for (const stmt of statements) {
+          results.push(await stmt.run());
+        }
+        sqlite.exec("COMMIT");
+      } catch (err) {
+        sqlite.exec("ROLLBACK");
+        throw err;
       }
       return results;
     },
   };
+}
+
+function setupSqliteDb(applyMigration002 = true): { sqlite: DatabaseSync; db: D1Database } {
+  const sqlite = new DatabaseSync(":memory:");
+  sqlite.exec(initSql);
+  if (applyMigration002) {
+    sqlite.exec(migration002Sql);
+  }
+  return { sqlite, db: createSqliteD1Adapter(sqlite) };
 }
 
 function makeScores(score: number): Record<string, number> {
@@ -322,7 +138,13 @@ test("worker renders directory UI, serves JSON feeds, RFC 9728 metadata, and COR
   assert.ok(html.includes('data-quest-key="karma-investors"'));
   assert.ok(html.includes('data-member-quest-id="karma_investors"'));
   assert.ok(html.includes('data-fast-path="verified-member"'));
+  assert.ok(html.includes('data-auth-mode="account-required"'));
   assert.ok(html.includes("https://coloradostartups.org/investors/rate/#rate-karma"));
+  assert.ok(html.includes("verified Colorado Startups account"));
+  assert.ok(html.includes("one rating per investor"));
+  assert.ok(html.includes("update it anytime"));
+  assert.equal(html.includes("anonymous raters confirm"), false);
+  assert.equal(html.includes("one-click email"), false);
 
   const invRes = await app.fetch(new Request("https://venturus.example.com/investors.json"));
   assert.equal(invRes.status, 200);
@@ -402,52 +224,163 @@ test("worker handles dual-spec Streamable HTTP /mcp and /mcp/venturus (2026-07-2
   assert.equal(toolsBody.result.tools.length, 5);
 });
 
-test("ratings require fail-closed Turnstile, mailer webhook + rollback, and one-click token confirmation before DB insert", async () => {
-  const db = createMockD1();
-  const sentUrls: string[] = [];
-  let mailShouldFail = false;
+test("ratings enforce verified account session, fail-closed Turnstile, single updatable row across editions, and GET /api/ratings/mine", async () => {
+  const { sqlite, db } = setupSqliteDb(false);
+  // Seed duplicate multi-edition rows before migration 0002 to verify deduplication keeps newest row.
+  sqlite
+    .prepare(
+      `INSERT INTO verified_ratings (created_at, updated_at, edition, target_id, rater_hash, scores_json, weighted_score)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    )
+    .run("2026-01-01T00:00:00.000Z", "2026-01-02T00:00:00.000Z", "2025-directory", "foundry-group", "b".repeat(64), JSON.stringify(makeScores(2)), 2);
+  sqlite
+    .prepare(
+      `INSERT INTO verified_ratings (created_at, updated_at, edition, target_id, rater_hash, scores_json, weighted_score)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    )
+    .run("2026-02-01T00:00:00.000Z", "2026-03-02T00:00:00.000Z", "2026-directory", "foundry-group", "b".repeat(64), JSON.stringify(makeScores(4)), 4);
 
+  sqlite.exec(migration002Sql);
+  const deduped = (
+    sqlite
+      .prepare("SELECT edition, weighted_score FROM verified_ratings WHERE target_id = 'foundry-group'")
+      .all() as Array<{ edition: string; weighted_score: number }>
+  ).map((r) => ({ ...r }));
+  assert.deepEqual(deduped, [{ edition: "2026-directory", weighted_score: 4 }]);
+  sqlite.prepare("DELETE FROM verified_ratings").run();
+
+  let currentNow = "2026-12-20T00:00:00.000Z";
   const app = createWorkerApp(distInvestors, distStats, undefined, {
+    now: () => currentNow,
     verifyTurnstile: async (token) => token === "valid-turnstile",
-    sendEmail: async ({ confirmUrl }) => {
-      if (mailShouldFail) return false;
-      sentUrls.push(confirmUrl);
-      return true;
-    },
   });
 
   const env = {
     DB: db,
     TURNSTILE_SECRET: "test-secret",
-    RATER_SALT: "test-salt",
-    MAILER_WEBHOOK_URL: "https://mailer.example.invalid/send",
+    VERIFIED_SESSION_SECRET: TEST_SESSION_SECRET,
     PROOF_ADMIN_TOKEN: "admin-token",
   };
+  const validExp = Math.floor(Date.parse("2027-12-20T00:00:00.000Z") / 1000);
+  const expiredExp = Math.floor(Date.parse("2026-12-19T00:00:00.000Z") / 1000);
 
-  // Fail closed when Mailer/Turnstile config is absent.
+  // Fail closed when Turnstile config is absent.
   const unconfigured = await app.fetch(
     new Request("https://venturus.example.com/api/ratings", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         target_id: "access-venture-partners",
-        email: "founder@example.com",
         turnstile_token: "valid-turnstile",
         scores: makeScores(5),
       }),
     }),
-    { DB: db, RATER_SALT: "test-salt", TURNSTILE_SECRET: "test-secret" },
+    { DB: db, VERIFIED_SESSION_SECRET: TEST_SESSION_SECRET },
   );
   assert.equal(unconfigured.status, 503);
+
+  // Anonymous one-click email token confirmation is disabled.
+  const tokenGetRes = await app.fetch(
+    new Request("https://venturus.example.com/api/ratings?token=legacy-token-123"),
+    env,
+  );
+  assert.equal(tokenGetRes.status, 403);
+  assert.equal(tokenGetRes.headers.get("Cache-Control"), "private, no-store");
+
+  const tokenPostRes = await app.fetch(
+    new Request("https://venturus.example.com/api/ratings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token: "legacy-token-123" }),
+    }),
+    env,
+  );
+  assert.equal(tokenPostRes.status, 403);
+
+  // Invalid / missing session tokens rejected with 401 on POST /api/ratings and GET /api/ratings/mine.
+  const badSessions = [
+    "",
+    "malformed",
+    await signTestSession({ sub: "inv-acct", emailVerified: true, exp: validExp }, "wrong-secret"),
+    await signTestSession({ sub: "inv-acct", emailVerified: true, exp: expiredExp }),
+    await signTestSession({ sub: "inv-acct", emailVerified: false, exp: validExp }),
+    await signTestSession({ email: "nosub@example.com", emailVerified: true, exp: validExp }),
+    await signTestSession({ sub: "   ", emailVerified: true, exp: validExp }),
+  ];
+  for (const tok of badSessions) {
+    const postRes = await app.fetch(
+      new Request("https://venturus.example.com/api/ratings", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(tok ? { "X-CS-Verified-Session": tok } : {}),
+        },
+        body: JSON.stringify({
+          target_id: "access-venture-partners",
+          turnstile_token: "valid-turnstile",
+          scores: makeScores(5),
+        }),
+      }),
+      env,
+    );
+    assert.equal(postRes.status, 401);
+    assert.equal(postRes.headers.get("Access-Control-Allow-Origin"), null);
+
+    const mineRes = await app.fetch(
+      new Request("https://venturus.example.com/api/ratings/mine?target_id=access-venture-partners", {
+        headers: tok ? { "X-CS-Verified-Session": tok } : {},
+      }),
+      env,
+    );
+    assert.equal(mineRes.status, 401);
+    assert.equal(mineRes.headers.get("Cache-Control"), "private, no-store");
+  }
+
+  // Cross-origin requests rejected with 403.
+  const session0V1 = await signTestSession({
+    sub: "founder-sub-0",
+    email: "before-0@example.com",
+    emailVerified: true,
+    exp: validExp,
+  });
+  const crossPost = await app.fetch(
+    new Request("https://venturus.example.com/api/ratings", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Origin: "https://evil.example.com",
+        "X-CS-Verified-Session": session0V1,
+      },
+      body: JSON.stringify({
+        target_id: "access-venture-partners",
+        turnstile_token: "valid-turnstile",
+        scores: makeScores(5),
+      }),
+    }),
+    env,
+  );
+  assert.equal(crossPost.status, 403);
+  const crossMine = await app.fetch(
+    new Request("https://venturus.example.com/api/ratings/mine", {
+      headers: {
+        Origin: "https://evil.example.com",
+        "X-CS-Verified-Session": session0V1,
+      },
+    }),
+    env,
+  );
+  assert.equal(crossMine.status, 403);
 
   // Fail closed 403 on bad Turnstile.
   const badHuman = await app.fetch(
     new Request("https://venturus.example.com/api/ratings", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "X-CS-Verified-Session": session0V1,
+      },
       body: JSON.stringify({
         target_id: "access-venture-partners",
-        email: "founder@example.com",
         turnstile_token: "bad-token",
         scores: makeScores(5),
       }),
@@ -455,66 +388,53 @@ test("ratings require fail-closed Turnstile, mailer webhook + rollback, and one-
     env,
   );
   assert.equal(badHuman.status, 403);
-  assert.equal(db.tokens.length, 0);
 
-  // Rollback pending token if mailer fails.
-  mailShouldFail = true;
-  const mailFailRes = await app.fetch(
-    new Request("https://venturus.example.com/api/ratings", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        target_id: "access-venture-partners",
-        email: "founder@example.com",
-        turnstile_token: "valid-turnstile",
-        scores: makeScores(5),
-      }),
-    }),
-    env,
-  );
-  assert.equal(mailFailRes.status, 503);
-  assert.equal(db.tokens.length, 0);
-  mailShouldFail = false;
-
-  // Submit 5 ratings; verify none enter verified_ratings until one-click token confirmation.
-  for (let i = 0; i < 5; i += 1) {
+  // Submit 4 ratings -> quorum not reached yet.
+  for (let i = 0; i < 4; i += 1) {
+    const tok = await signTestSession({
+      sub: `founder-sub-${i}`,
+      email: `founder-${i}@example.com`,
+      emailVerified: true,
+      exp: validExp,
+    });
     const postRes = await app.fetch(
       new Request("https://venturus.example.com/api/ratings", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://venturus.example.com",
+          "X-CS-Verified-Session": tok,
+        },
         body: JSON.stringify({
           target_id: "access-venture-partners",
-          email: `founder-${i}@example.com`,
           turnstile_token: "valid-turnstile",
-          scores: makeScores(5),
+          scores: makeScores(i === 0 ? 3 : 5),
         }),
       }),
       env,
     );
-    assert.equal(postRes.status, 202);
+    assert.equal(postRes.status, 200);
+    assert.equal(postRes.headers.get("Cache-Control"), "private, no-store");
+    assert.equal(postRes.headers.get("Access-Control-Allow-Origin"), null);
     const postBody = (await postRes.json()) as {
+      ok: boolean;
       status: string;
-      token?: string;
+      updated: boolean;
       rate_anchor: string;
       quest_key: string;
       member_quest_id: string;
     };
-    assert.equal(postBody.status, "verification_sent");
-    assert.equal(postBody.token, undefined);
+    assert.equal(postBody.ok, true);
+    assert.equal(postBody.status, "verified");
+    assert.equal(postBody.updated, false);
     assert.equal(postBody.rate_anchor, "#rate-karma");
     assert.equal(postBody.quest_key, "karma-investors");
     assert.equal(postBody.member_quest_id, "karma_investors");
   }
-  assert.equal(db.ratings.length, 0);
-  assert.equal(sentUrls.length, 5);
 
-  // Confirm first 4 -> quorum not reached yet.
-  for (let i = 0; i < 4; i += 1) {
-    const confirmRes = await app.fetch(new Request(sentUrls[i]!), env);
-    assert.equal(confirmRes.status, 200);
-  }
-  assert.equal(db.ratings.length, 4);
-  assert.ok(db.ratings.every((r) => !r.rater_hash.includes("@") && /^[a-f0-9]{64}$/.test(r.rater_hash)));
+  const rawRaters = sqlite.prepare("SELECT rater_hash FROM verified_ratings").all() as Array<{ rater_hash: string }>;
+  assert.equal(rawRaters.length, 4);
+  assert.ok(rawRaters.every((r) => !r.rater_hash.includes("@") && !r.rater_hash.includes("founder-sub") && /^[a-f0-9]{64}$/.test(r.rater_hash)));
 
   const beforeQuorum = (await (
     await app.fetch(new Request("https://venturus.example.com/api/karma"), env)
@@ -524,31 +444,102 @@ test("ratings require fail-closed Turnstile, mailer webhook + rollback, and one-
   assert.equal(Object.hasOwn(beforeQuorum, "gated_target_ids"), false);
   assert.equal(Object.hasOwn(beforeQuorum, "collecting_target_ids"), false);
 
-  // Confirm 5th rating and verify replay is rejected (409).
-  const fifthRes = await app.fetch(new Request(sentUrls[4]!), env);
-  assert.equal(fifthRes.status, 200);
-  const replayRes = await app.fetch(new Request(sentUrls[4]!), env);
-  assert.equal(replayRes.status, 409);
-
-  // Expired token rejected with 410.
-  const expiredToken = "expired-test-token-value";
-  db.tokens.push({
-    id: 999,
-    created_at: "2026-01-01T00:00:00Z",
-    expires_at: "2026-01-01T00:30:00Z",
-    used_at: null,
-    edition: "2026-directory",
-    target_id: "access-venture-partners",
-    rater_hash: "a".repeat(64),
-    token_hash: await sha256Hex(expiredToken),
-    scores_json: JSON.stringify(makeScores(5)),
-    weighted_score: 5,
+  // Update founder-sub-0 after email change and edition change -> single row preserved, created_at preserved.
+  currentNow = "2027-01-05T00:00:00.000Z";
+  const session0V2 = await signTestSession({
+    sub: "founder-sub-0",
+    email: "after-0@example.com",
+    emailVerified: true,
+    exp: Math.floor(Date.parse("2028-01-05T00:00:00.000Z") / 1000),
   });
-  const expiredRes = await app.fetch(
-    new Request(`https://venturus.example.com/api/ratings?token=${expiredToken}`),
+  const updateRes = await app.fetch(
+    new Request("https://venturus.example.com/api/ratings", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CS-Verified-Session": session0V2,
+      },
+      body: JSON.stringify({
+        edition: "2027-directory",
+        target_id: "access-venture-partners",
+        turnstile_token: "valid-turnstile",
+        scores: makeScores(5),
+      }),
+    }),
     env,
   );
-  assert.equal(expiredRes.status, 410);
+  assert.equal(updateRes.status, 200);
+  assert.equal(((await updateRes.json()) as { updated: boolean }).updated, true);
+  assert.equal((sqlite.prepare("SELECT COUNT(*) AS c FROM verified_ratings").get() as { c: number }).c, 4);
+
+  // GET /api/ratings/mine returns updated rating with private, no-store headers and zero rater_hash/sub/email leakage.
+  const singleMine = await app.fetch(
+    new Request("https://venturus.example.com/api/ratings/mine?target_id=access-venture-partners", {
+      headers: { "X-CS-Verified-Session": session0V2 },
+    }),
+    env,
+  );
+  assert.equal(singleMine.status, 200);
+  assert.equal(singleMine.headers.get("Cache-Control"), "private, no-store");
+  assert.equal(singleMine.headers.get("Vary"), "X-CS-Verified-Session, Origin");
+  assert.equal(singleMine.headers.get("Access-Control-Allow-Origin"), null);
+  const singleText = await singleMine.text();
+  assert.ok(!singleText.includes("rater_hash"));
+  assert.ok(!singleText.includes("founder-sub-0"));
+  assert.ok(!singleText.includes("after-0@example.com"));
+  const singleBody = JSON.parse(singleText) as {
+    ok: boolean;
+    rating: { target_id: string; edition: string; weighted_score: number; created_at: string; updated_at: string };
+  };
+  assert.equal(singleBody.ok, true);
+  assert.equal(singleBody.rating.target_id, "access-venture-partners");
+  assert.equal(singleBody.rating.edition, "2027-directory");
+  assert.equal(singleBody.rating.weighted_score, 5);
+  assert.equal(singleBody.rating.created_at, "2026-12-20T00:00:00.000Z");
+  assert.equal(singleBody.rating.updated_at, "2027-01-05T00:00:00.000Z");
+
+  const listMine = await app.fetch(
+    new Request("https://venturus.example.com/api/ratings/mine", {
+      headers: { "X-CS-Verified-Session": session0V2 },
+    }),
+    env,
+  );
+  assert.equal(listMine.status, 200);
+  const listBody = (await listMine.json()) as { ok: boolean; ratings: Array<{ target_id: string }> };
+  assert.equal(listBody.ratings.length, 1);
+  assert.equal(listBody.ratings[0]?.target_id, "access-venture-partners");
+
+  const badTargetMine = await app.fetch(
+    new Request("https://venturus.example.com/api/ratings/mine?target_id=BAD_ID", {
+      headers: { "X-CS-Verified-Session": session0V2 },
+    }),
+    env,
+  );
+  assert.equal(badTargetMine.status, 400);
+
+  // Submit 5th distinct account rating -> quorum reached.
+  const session4 = await signTestSession({
+    sub: "founder-sub-4",
+    email: "founder-4@example.com",
+    emailVerified: true,
+    exp: Math.floor(Date.parse("2028-01-05T00:00:00.000Z") / 1000),
+  });
+  const fifthRes = await app.fetch(
+    new Request("https://venturus.example.com/api/ratings", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CS-Verified-Session": session4,
+      },
+      body: JSON.stringify({
+        target_id: "access-venture-partners",
+        turnstile_token: "valid-turnstile",
+        scores: makeScores(5),
+      }),
+    }),
+    env,
+  );
+  assert.equal(fifthRes.status, 200);
 
   // Confirm /api/karma AND remote /mcp investor_fan_favorites both return the published standing.
   const afterQuorum = (await (
@@ -589,7 +580,7 @@ test("5-tier rubric, 24-month effective Bayesian decay, and privacy-preserving g
   assert.equal(isTierPublic(tierForScore(2.2), 10, "top-public"), false);
   assert.equal(isTierPublic(tierForScore(2.2), 10, "full-public"), true);
 
-  const db = createMockD1();
+  const { db } = setupSqliteDb(true);
   for (let i = 0; i < 5; i += 1) {
     await upsertVerifiedRating(db, {
       edition: "2026-directory",
@@ -634,7 +625,7 @@ test("5-tier rubric, 24-month effective Bayesian decay, and privacy-preserving g
 });
 
 test("March/April Proof Vault materializes public ranges before 90-day raw purge, checks XSS, and redacts scheduled()", async () => {
-  const db = createMockD1();
+  const { sqlite, db } = setupSqliteDb(true);
   const app = createWorkerApp(distInvestors, distStats);
   const env = {
     DB: db,
@@ -702,7 +693,7 @@ test("March/April Proof Vault materializes public ranges before 90-day raw purge
   assert.equal(logs.length, 1);
   assert.ok(!logs[0]!.includes("do-not-log"));
   assert.match(logs[0]!, /"purgedCount":1/);
-  assert.equal(db.proofVault.length, 0);
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS c FROM proof_vault_submissions").get()!.c, 0);
 
   // Materialized public standings survive raw 90-day purge in /api/proof and remote /mcp top_deployers.
   const afterPurgeProof = (await (await app.fetch(new Request("https://venturus.example.com/api/proof"), env)).json()) as {
@@ -737,17 +728,12 @@ test("March/April Proof Vault materializes public ranges before 90-day raw purge
   assert.equal(mcpProofData.entries[0]?.display_range, "$10M to $100M");
 
   // Fallback purge when purge_after is NULL uses published_at + 90 days.
-  db.proofVault.push({
-    id: 50,
-    created_at: "2026-03-01T00:00:00Z",
-    edition: "2026-directory",
-    target_id: "access-venture-partners",
-    verified_usd: 100_000,
-    colorado_only: 1,
-    verified: 1,
-    published_at: "2026-04-01T00:00:00.000Z",
-    purge_after: null,
-  });
+  sqlite
+    .prepare(
+      `INSERT INTO proof_vault_submissions (created_at, edition, target_id, verified_usd, colorado_only, verified, published_at, purge_after)
+       VALUES (?, ?, ?, ?, 1, 1, ?, NULL)`,
+    )
+    .run("2026-03-01T00:00:00Z", "2026-directory", "access-venture-partners", 100_000, "2026-04-01T00:00:00.000Z");
   assert.equal((await purgeExpiredProofVault(db, "2026-07-05T00:00:00.000Z")).purgedCount, 1);
 
   // XSS guard on HTML directory page and unauthorized admin intake rejection.
