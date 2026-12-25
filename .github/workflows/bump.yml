@@ -41,6 +41,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
+      - name: Set up Node.js
+        if: steps.check.outputs.changed == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
       - name: Update product.lock and open draft PR
         if: steps.check.outputs.changed == 'true'
         run: |
@@ -55,10 +61,11 @@ jobs:
             lock.updatedAt = new Date().toISOString();
             fs.writeFileSync("product.lock", JSON.stringify(lock, null, 2) + "\n");
           '
-          git add product.lock
+          node scripts/generate_wiki.ts
+          git add product.lock docs/wiki/Home.md docs/wiki/_Sidebar.md
           git commit -s -m "chore(lock): bump upstream leaderbeard to ${LATEST:0:7}"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
-          gh pr create --draft --title "chore(lock): bump upstream leaderbeard to ${LATEST:0:7}" --body "Updates \`product.lock\` to \`Colorado-Startups/leaderbeard@${LATEST}\`."
+          gh pr create --draft --title "chore(lock): bump upstream leaderbeard to ${LATEST:0:7}" --body "Updates \`product.lock\` to \`Colorado-Startups/leaderbeard@${LATEST}\` and regenerates \`docs/wiki/\`."
         env:
           LATEST: ${{ steps.check.outputs.latest }}
           GH_TOKEN: ${{ github.token }}

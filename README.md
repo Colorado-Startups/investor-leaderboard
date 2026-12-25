@@ -73,6 +73,7 @@ node tools/checks.ts --self-test
 node tools/checks.ts
 node scripts/validate_and_build.ts --self-test
 node scripts/validate_and_build.ts --check
+node scripts/generate_wiki.ts --check
 node --test scripts/test_investors.ts
 node --test mcp/test-stdio.ts
 node --test worker/test/worker.test.ts
