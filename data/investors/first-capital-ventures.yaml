@@ -1,0 +1,15 @@
+id: first-capital-ventures
+name: "First Capital Ventures"
+website: "https://www.firstcapitalventures.com/"
+hq_city: "Greenwood Village"
+investor_type: "vc"
+stages:
+  - "seed"
+  - "series-a"
+sectors:
+  - "Technology"
+  - "Enterprise software"
+description: "Denver area venture capital firm investing in early stage technology companies."
+sources:
+  - "https://www.firstcapitalventures.com/"
+region: aero-plateau

@@ -1,0 +1,15 @@
+id: mantucket-capital
+name: "Mantucket Capital"
+website: "https://mantucket.com/"
+hq_city: "Denver"
+investor_type: "family-office"
+stages:
+  - "series-b"
+  - "growth-late"
+sectors:
+  - "Private equity"
+  - "Growth"
+description: "Denver private investment firm and family office investing in growth stage companies."
+sources:
+  - "https://mantucket.com/"
+region: genome-basin

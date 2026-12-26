@@ -272,7 +272,7 @@ test("wiki files are current, complete, and aligned with past-year and account-r
   }
 
   const home = readFileSync(join(ROOT, "docs", "wiki", "Home.md"), "utf8");
-  assert.ok(home.includes("93"));
+  assert.ok(home.includes("108"));
   assert.ok(home.includes(shortCommit));
   assert.ok(home.includes("/api/ratings/mine"));
 

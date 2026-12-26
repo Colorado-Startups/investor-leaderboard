@@ -1,0 +1,17 @@
+id: upc-capital-ventures
+name: "UPC Capital Ventures"
+website: "https://upccapitalventures.com/"
+hq_city: "Boulder"
+investor_type: "corporate-vc"
+stages:
+  - "series-a"
+  - "series-b"
+  - "growth-late"
+sectors:
+  - "Renewable energy"
+  - "Climate technology"
+description: "Boulder venture capital arm focused on renewable energy and sustainability investments."
+sources:
+  - "https://upccapitalventures.com/"
+  - "https://upccapitalventures.com/contact/"
+region: photon-mountain

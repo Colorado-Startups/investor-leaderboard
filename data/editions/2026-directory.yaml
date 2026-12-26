@@ -13,12 +13,18 @@ entries:
     name: "AI Capital"
   - investor: alta-partners
     name: "Alta Partners"
+  - investor: altira-group
+    name: "Altira Group"
   - investor: avesta-fund
     name: "Avesta Fund"
+  - investor: batshit-crazy-ventures
+    name: "Batshit Crazy Ventures"
   - investor: bee-partners
     name: "Bee Partners"
   - investor: bfg-partners
     name: "BFG Partners"
+  - investor: bigfoot-capital
+    name: "Bigfoot Capital"
   - investor: bigr-ventures
     name: "Bigr Ventures"
   - investor: bitkraft-ventures
@@ -67,16 +73,22 @@ entries:
     name: "Dry Fly Capital"
   - investor: ensemble-innovation-ventures
     name: "Ensemble Innovation Ventures"
+  - investor: eoncapital
+    name: "eonCapital"
   - investor: everywhere-ventures
     name: "Everywhere Ventures"
   - investor: firebrand-ventures
     name: "Firebrand Ventures"
+  - investor: first-capital-ventures
+    name: "First Capital Ventures"
   - investor: firstmile-ventures
     name: "FirstMile Ventures"
   - investor: flow-creek-capital
     name: "Flow Creek Capital"
   - investor: foundry-group
     name: "Foundry Group"
+  - investor: four-points-funding
+    name: "Four Points Funding"
   - investor: fovc
     name: "FOVC"
   - investor: free-radical-ventures
@@ -85,6 +97,8 @@ entries:
     name: "GAN Ventures"
   - investor: greenmont-capital
     name: "Greenmont Capital"
+  - investor: grey-mountain-partners
+    name: "Grey Mountain Partners"
   - investor: grotech-ventures
     name: "Grotech Ventures"
   - investor: groundswell-ventures
@@ -113,6 +127,8 @@ entries:
     name: "Liberty Global Ventures"
   - investor: manna-tree
     name: "Manna Tree"
+  - investor: mantucket-capital
+    name: "Mantucket Capital"
   - investor: massive-capital-partners
     name: "Massive Capital Partners"
   - investor: matchstick-ventures
@@ -131,12 +147,24 @@ entries:
     name: "Nomadic Venture Partners"
   - investor: one-funds
     name: "ONE Funds"
+  - investor: pioneer-fund-colorado-springs
+    name: "Pioneer Fund"
   - investor: rallyday-partners
     name: "Rallyday Partners"
   - investor: range-ventures
     name: "Range Ventures"
+  - investor: revelis-capital-group
+    name: "Revelis Capital Group"
+  - investor: revelry-brands
+    name: "Revelry Brands"
+  - investor: ridgeline-ventures
+    name: "Ridgeline Ventures"
+  - investor: rockies-space-fund
+    name: "Rockies Space Fund"
   - investor: rockies-venture-club
     name: "Rockies Venture Club"
+  - investor: rockies-venture-fund
+    name: "Rockies Venture Fund"
   - investor: rubicon-technology-partners
     name: "Rubicon Technology Partners"
   - investor: scape-invest
@@ -173,6 +201,8 @@ entries:
     name: "Tranquillion"
   - investor: unless-vc
     name: "Unless VC"
+  - investor: upc-capital-ventures
+    name: "UPC Capital Ventures"
   - investor: upslope-ventures
     name: "Upslope Ventures"
   - investor: v1-vc

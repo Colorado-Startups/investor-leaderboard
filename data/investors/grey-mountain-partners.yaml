@@ -1,0 +1,15 @@
+id: grey-mountain-partners
+name: "Grey Mountain Partners"
+website: "https://greymountain.com/"
+hq_city: "Boulder"
+investor_type: "growth-equity"
+stages:
+  - "growth-late"
+sectors:
+  - "Industrial"
+  - "Consumer"
+  - "Business services"
+description: "Boulder private equity firm investing in lower middle market companies."
+sources:
+  - "https://greymountain.com/"
+region: photon-mountain
