@@ -161,7 +161,7 @@ export function renderDirectoryHtml(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Colorado Investor Leaderboard | Venturus</title>
+<title>Colorado Investment Firms Leaderboard | Venturus</title>
 <style>
 :root{color-scheme:only light;--bg:#FFFFFF;--surface:#F2F4F8;--ink:#001970;--dim:#384C8F;--rule:#D6DAE8;--gold:#FFD100}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
@@ -176,10 +176,11 @@ table{width:100%;border-collapse:collapse;background:var(--bg)}td,th{text-align:
 </head>
 <body>
 <main>
-<h1>Colorado Investor Leaderboard</h1>
+<h1>Colorado Investment Firms Leaderboard</h1>
 <p>${esc(DISCLOSURE)} Past-year verified amount invested into Colorado-HQ companies (March intake to April reveal, ${RAW_PROOF_PURGE_DAYS}-day purge) and 7-criteria Investor World Impact Karma.</p>
+<p class="meta">Scope: investment firms (VCs, micro-VCs, angel groups, family offices, corporate VCs, growth equity, impact funds, and accelerators). Individual angels writing personal checks: <a href="https://coloradostartups.org/angel-investors/">coloradostartups.org/angel-investors/</a> (<a href="https://github.com/Colorado-Startups/angel-investor-leaderboard">Colorado-Startups/angel-investor-leaderboard</a>). Consolidated MCP: <a href="https://coloradostartups.org/mcp/leaderbeard">coloradostartups.org/mcp/leaderbeard</a>.</p>
 <div class="kpis">
-  <div class="kpi"><strong>${investors.length}</strong> verified directory investors</div>
+  <div class="kpi"><strong>${investors.length}</strong> verified directory investment firms</div>
   <div class="kpi"><strong>C = ${BAYESIAN_PRIOR_MEAN.toFixed(1)}, m = ${BAYESIAN_SHRINKAGE_M}</strong> Investor Karma (${DECAY_HALF_LIFE_MONTHS}m decay, N >= ${RATING_MIN_PUBLIC} top-public)</div>
   <div class="kpi"><strong>${esc(origin)}/mcp/venturus</strong> Dual-spec MCP (2026-07-28 + 2025-06-18)</div>
 </div>
@@ -193,12 +194,12 @@ table{width:100%;border-collapse:collapse;background:var(--bg)}td,th{text-align:
   <p><a class="btn" href="${CANONICAL_RATE_URL}">Rate an Investor</a></p>
 </section>
 <div class="card">
-  <h2>Investor Types</h2>
+  <h2>Investment Firm Types</h2>
   <table><thead><tr><th>Type</th><th>Firms</th></tr></thead><tbody>${typeRows}</tbody></table>
 </div>
 <div class="card">
-  <h2>Verified Investor Directory (Unranked A to Z)</h2>
-  <table><thead><tr><th>Investor</th><th>City</th><th>Region</th><th>Type</th></tr></thead><tbody>${investorRows}</tbody></table>
+  <h2>Verified Investment Firms Directory (Unranked A to Z)</h2>
+  <table><thead><tr><th>Firm</th><th>City</th><th>Region</th><th>Type</th></tr></thead><tbody>${investorRows}</tbody></table>
 </div>
 </main>
 </body>

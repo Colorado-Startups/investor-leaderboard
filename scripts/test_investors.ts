@@ -258,7 +258,7 @@ test("wiki files are current, complete, and aligned with past-year and account-r
   const lock = JSON.parse(readFileSync(join(ROOT, "product.lock"), "utf8")) as ProductLock;
   const shortCommit = lock.commit.slice(0, 7);
   const disclosure =
-    "Venturus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Investor Leaderboard data.";
+    "Venturus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Investment Firms Leaderboard data (firms, VCs, micro-VCs, angel groups, and family offices). For individual angels writing personal checks, see https://coloradostartups.org/angel-investors/. Canonical consolidated MCP: https://coloradostartups.org/mcp/leaderbeard.";
 
   for (const name of ["Home.md", "_Sidebar.md", "Dual-Pillar-Scoring.md", "Venturus-MCP.md"]) {
     const filePath = join(ROOT, "docs", "wiki", name);
