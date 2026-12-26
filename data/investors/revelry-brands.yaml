@@ -1,0 +1,17 @@
+id: revelry-brands
+name: "Revelry Brands"
+website: "https://www.revelrybrands.com/"
+hq_city: "Boulder"
+investor_type: "growth-equity"
+stages:
+  - "series-a"
+  - "series-b"
+  - "growth-late"
+sectors:
+  - "Consumer packaged goods"
+  - "Natural foods"
+  - "Lifestyle"
+description: "Boulder investment firm backing growing consumer packaged goods and lifestyle brands."
+sources:
+  - "https://www.revelrybrands.com/"
+region: photon-mountain

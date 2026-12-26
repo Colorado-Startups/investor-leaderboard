@@ -1,0 +1,15 @@
+id: eoncapital
+name: "eonCapital"
+website: "https://www.eoncapital.com/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "seed"
+  - "series-a"
+sectors:
+  - "SaaS"
+  - "Mobile applications"
+description: "Colorado early stage venture capital firm investing in SaaS and mobile application startups."
+sources:
+  - "https://www.eoncapital.com/"
+region: aero-plateau

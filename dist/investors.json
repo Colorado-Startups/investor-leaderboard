@@ -83,6 +83,28 @@
       ]
     },
     {
+      "id": "altira-group",
+      "name": "Altira Group",
+      "website": "https://www.altiragroup.com/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "series-a",
+        "series-b",
+        "growth-late"
+      ],
+      "sectors": [
+        "Energy technology",
+        "Industrial software"
+      ],
+      "description": "Denver venture capital firm investing in energy technology products and advantaged industrial service offerings.",
+      "sources": [
+        "https://www.altiragroup.com/",
+        "https://www.altiragroup.com/contact/"
+      ],
+      "region": "genome-basin"
+    },
+    {
       "id": "avesta-fund",
       "name": "Avesta Fund",
       "website": "https://www.avesta.fund/",
@@ -101,6 +123,27 @@
       "sources": [
         "https://www.avesta.fund/",
         "https://www.avesta.fund/team"
+      ],
+      "region": "photon-mountain"
+    },
+    {
+      "id": "batshit-crazy-ventures",
+      "name": "Batshit Crazy Ventures",
+      "website": "https://www.batshitcrazy.is/",
+      "hq_city": "Boulder",
+      "investor_type": "micro-vc",
+      "stages": [
+        "pre-seed",
+        "seed"
+      ],
+      "sectors": [
+        "Technology",
+        "Consumer",
+        "Software"
+      ],
+      "description": "Boulder early stage venture firm investing in high conviction seed and pre seed founders.",
+      "sources": [
+        "https://www.batshitcrazy.is/"
       ],
       "region": "photon-mountain"
     },
@@ -148,6 +191,28 @@
       "lat": 40.01723,
       "lon": -105.283446,
       "geo_source": "https://www.sec.gov/Archives/edgar/data/1627149/000162714915000002/primary_doc.xml"
+    },
+    {
+      "id": "bigfoot-capital",
+      "name": "Bigfoot Capital",
+      "website": "https://www.bigfootcap.com/",
+      "hq_city": "Denver",
+      "investor_type": "growth-equity",
+      "stages": [
+        "seed",
+        "series-a",
+        "series-b"
+      ],
+      "sectors": [
+        "B2B software",
+        "SaaS"
+      ],
+      "description": "Denver non dilutive growth capital firm providing loan facilities to established business software companies.",
+      "sources": [
+        "https://www.bigfootcap.com/",
+        "https://www.bigfootcap.com/contact"
+      ],
+      "region": "genome-basin"
     },
     {
       "id": "bigr-ventures",
@@ -711,6 +776,26 @@
       "geo_source": "https://ensembleinnovationventures.com/"
     },
     {
+      "id": "eoncapital",
+      "name": "eonCapital",
+      "website": "https://www.eoncapital.com/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "SaaS",
+        "Mobile applications"
+      ],
+      "description": "Colorado early stage venture capital firm investing in SaaS and mobile application startups.",
+      "sources": [
+        "https://www.eoncapital.com/"
+      ],
+      "region": "aero-plateau"
+    },
+    {
       "id": "everywhere-ventures",
       "name": "Everywhere Ventures",
       "website": "https://www.everywhere.vc/",
@@ -747,6 +832,26 @@
         "https://www.firebrandvc.com/"
       ],
       "region": "photon-mountain"
+    },
+    {
+      "id": "first-capital-ventures",
+      "name": "First Capital Ventures",
+      "website": "https://www.firstcapitalventures.com/",
+      "hq_city": "Greenwood Village",
+      "investor_type": "vc",
+      "stages": [
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Technology",
+        "Enterprise software"
+      ],
+      "description": "Denver area venture capital firm investing in early stage technology companies.",
+      "sources": [
+        "https://www.firstcapitalventures.com/"
+      ],
+      "region": "aero-plateau"
     },
     {
       "id": "firstmile-ventures",
@@ -815,6 +920,27 @@
       "lat": 40.015431,
       "lon": -105.286933,
       "geo_source": "https://adviserinfo.sec.gov/firm/summary/159541"
+    },
+    {
+      "id": "four-points-funding",
+      "name": "Four Points Funding",
+      "website": "https://www.fourpointsfunding.com/",
+      "hq_city": "Steamboat Springs",
+      "investor_type": "impact-fund",
+      "stages": [
+        "growth-late"
+      ],
+      "sectors": [
+        "Opportunity zones",
+        "Real estate",
+        "Regional development"
+      ],
+      "description": "Steamboat Springs investment firm investing in Colorado Opportunity Zones with a community centered focus.",
+      "sources": [
+        "https://www.fourpointsfunding.com/",
+        "https://www.fourpointsfunding.com/contact"
+      ],
+      "region": "elsewhere"
     },
     {
       "id": "fovc",
@@ -904,6 +1030,26 @@
       "lat": 40.018,
       "lon": -105.273886,
       "geo_source": "https://www.sec.gov/Archives/edgar/data/1438712/000143871210000003/primary_doc.xml"
+    },
+    {
+      "id": "grey-mountain-partners",
+      "name": "Grey Mountain Partners",
+      "website": "https://greymountain.com/",
+      "hq_city": "Boulder",
+      "investor_type": "growth-equity",
+      "stages": [
+        "growth-late"
+      ],
+      "sectors": [
+        "Industrial",
+        "Consumer",
+        "Business services"
+      ],
+      "description": "Boulder private equity firm investing in lower middle market companies.",
+      "sources": [
+        "https://greymountain.com/"
+      ],
+      "region": "photon-mountain"
     },
     {
       "id": "grotech-ventures",
@@ -1207,6 +1353,26 @@
       "geo_source": "https://www.mannatreepartners.com/"
     },
     {
+      "id": "mantucket-capital",
+      "name": "Mantucket Capital",
+      "website": "https://mantucket.com/",
+      "hq_city": "Denver",
+      "investor_type": "family-office",
+      "stages": [
+        "series-b",
+        "growth-late"
+      ],
+      "sectors": [
+        "Private equity",
+        "Growth"
+      ],
+      "description": "Denver private investment firm and family office investing in growth stage companies.",
+      "sources": [
+        "https://mantucket.com/"
+      ],
+      "region": "genome-basin"
+    },
+    {
       "id": "massive-capital-partners",
       "name": "Massive Capital Partners",
       "website": "https://www.massive.vc/",
@@ -1401,6 +1567,26 @@
       "geo_source": "https://onefunds.com/contact/"
     },
     {
+      "id": "pioneer-fund-colorado-springs",
+      "name": "Pioneer Fund",
+      "website": "https://pioneerfundcos.com/",
+      "hq_city": "Colorado Springs",
+      "investor_type": "impact-fund",
+      "stages": [
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Community impact",
+        "Regional startups"
+      ],
+      "description": "Colorado Springs community investment fund supporting regional entrepreneurs and businesses.",
+      "sources": [
+        "https://pioneerfundcos.com/"
+      ],
+      "region": "space-peak"
+    },
+    {
       "id": "rallyday-partners",
       "name": "Rallyday Partners",
       "website": "https://rallydaypartners.com/",
@@ -1443,6 +1629,93 @@
       ]
     },
     {
+      "id": "revelis-capital-group",
+      "name": "Revelis Capital Group",
+      "website": "https://www.reveliscapitalgroup.com/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "seed",
+        "series-a",
+        "series-b"
+      ],
+      "sectors": [
+        "Technology",
+        "Growth"
+      ],
+      "description": "Colorado venture investment firm with offices in Boulder and Aspen providing direct early stage access to family offices and individuals.",
+      "sources": [
+        "https://www.reveliscapitalgroup.com/"
+      ],
+      "region": "photon-mountain"
+    },
+    {
+      "id": "revelry-brands",
+      "name": "Revelry Brands",
+      "website": "https://www.revelrybrands.com/",
+      "hq_city": "Boulder",
+      "investor_type": "growth-equity",
+      "stages": [
+        "series-a",
+        "series-b",
+        "growth-late"
+      ],
+      "sectors": [
+        "Consumer packaged goods",
+        "Natural foods",
+        "Lifestyle"
+      ],
+      "description": "Boulder investment firm backing growing consumer packaged goods and lifestyle brands.",
+      "sources": [
+        "https://www.revelrybrands.com/"
+      ],
+      "region": "photon-mountain"
+    },
+    {
+      "id": "ridgeline-ventures",
+      "name": "Ridgeline Ventures",
+      "website": "https://ridgelinevc.com/",
+      "hq_city": "Boulder",
+      "investor_type": "vc",
+      "stages": [
+        "series-a",
+        "series-b",
+        "growth-late"
+      ],
+      "sectors": [
+        "Natural foods",
+        "Outdoor",
+        "Health and wellness"
+      ],
+      "description": "Boulder venture firm investing in natural foods, outdoor, apparel, active lifestyle, and wellness companies.",
+      "sources": [
+        "https://ridgelinevc.com/"
+      ],
+      "region": "photon-mountain"
+    },
+    {
+      "id": "rockies-space-fund",
+      "name": "Rockies Space Fund",
+      "website": "https://rockiesspacefund.com/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed",
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Aerospace",
+        "Space technology",
+        "Defense"
+      ],
+      "description": "Colorado venture fund backing early stage aerospace and space technology startups across the state.",
+      "sources": [
+        "https://rockiesspacefund.com/"
+      ],
+      "region": "aero-plateau"
+    },
+    {
       "id": "rockies-venture-club",
       "name": "Rockies Venture Club",
       "website": "https://www.rockiesventureclub.org/",
@@ -1464,6 +1737,28 @@
       "lat": 39.756612,
       "lon": -104.989942,
       "geo_source": "https://www.rockiesventureclub.org/"
+    },
+    {
+      "id": "rockies-venture-fund",
+      "name": "Rockies Venture Fund",
+      "website": "https://rockiesventurefund.com/",
+      "hq_city": "Denver",
+      "investor_type": "vc",
+      "stages": [
+        "pre-seed",
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "Colorado startups",
+        "Technology",
+        "Life sciences"
+      ],
+      "description": "Denver venture fund investing alongside Rockies Venture Club in early stage companies.",
+      "sources": [
+        "https://rockiesventurefund.com/"
+      ],
+      "region": "genome-basin"
     },
     {
       "id": "rubicon-technology-partners",
@@ -1891,6 +2186,28 @@
       "lat": 40.01965,
       "lon": -105.281669,
       "geo_source": "https://www.unless.co/"
+    },
+    {
+      "id": "upc-capital-ventures",
+      "name": "UPC Capital Ventures",
+      "website": "https://upccapitalventures.com/",
+      "hq_city": "Boulder",
+      "investor_type": "corporate-vc",
+      "stages": [
+        "series-a",
+        "series-b",
+        "growth-late"
+      ],
+      "sectors": [
+        "Renewable energy",
+        "Climate technology"
+      ],
+      "description": "Boulder venture capital arm focused on renewable energy and sustainability investments.",
+      "sources": [
+        "https://upccapitalventures.com/",
+        "https://upccapitalventures.com/contact/"
+      ],
+      "region": "photon-mountain"
     },
     {
       "id": "upslope-ventures",

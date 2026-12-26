@@ -1,0 +1,17 @@
+id: altira-group
+name: "Altira Group"
+website: "https://www.altiragroup.com/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "series-a"
+  - "series-b"
+  - "growth-late"
+sectors:
+  - "Energy technology"
+  - "Industrial software"
+description: "Denver venture capital firm investing in energy technology products and advantaged industrial service offerings."
+sources:
+  - "https://www.altiragroup.com/"
+  - "https://www.altiragroup.com/contact/"
+region: genome-basin

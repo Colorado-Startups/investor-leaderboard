@@ -1,0 +1,16 @@
+id: batshit-crazy-ventures
+name: "Batshit Crazy Ventures"
+website: "https://www.batshitcrazy.is/"
+hq_city: "Boulder"
+investor_type: "micro-vc"
+stages:
+  - "pre-seed"
+  - "seed"
+sectors:
+  - "Technology"
+  - "Consumer"
+  - "Software"
+description: "Boulder early stage venture firm investing in high conviction seed and pre seed founders."
+sources:
+  - "https://www.batshitcrazy.is/"
+region: photon-mountain

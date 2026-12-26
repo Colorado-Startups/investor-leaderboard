@@ -1,0 +1,16 @@
+id: revelis-capital-group
+name: "Revelis Capital Group"
+website: "https://www.reveliscapitalgroup.com/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "seed"
+  - "series-a"
+  - "series-b"
+sectors:
+  - "Technology"
+  - "Growth"
+description: "Colorado venture investment firm with offices in Boulder and Aspen providing direct early stage access to family offices and individuals."
+sources:
+  - "https://www.reveliscapitalgroup.com/"
+region: photon-mountain

@@ -1,0 +1,17 @@
+id: ridgeline-ventures
+name: "Ridgeline Ventures"
+website: "https://ridgelinevc.com/"
+hq_city: "Boulder"
+investor_type: "vc"
+stages:
+  - "series-a"
+  - "series-b"
+  - "growth-late"
+sectors:
+  - "Natural foods"
+  - "Outdoor"
+  - "Health and wellness"
+description: "Boulder venture firm investing in natural foods, outdoor, apparel, active lifestyle, and wellness companies."
+sources:
+  - "https://ridgelinevc.com/"
+region: photon-mountain

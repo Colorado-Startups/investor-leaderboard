@@ -1,0 +1,16 @@
+id: four-points-funding
+name: "Four Points Funding"
+website: "https://www.fourpointsfunding.com/"
+hq_city: "Steamboat Springs"
+investor_type: "impact-fund"
+stages:
+  - "growth-late"
+sectors:
+  - "Opportunity zones"
+  - "Real estate"
+  - "Regional development"
+description: "Steamboat Springs investment firm investing in Colorado Opportunity Zones with a community centered focus."
+sources:
+  - "https://www.fourpointsfunding.com/"
+  - "https://www.fourpointsfunding.com/contact"
+region: elsewhere

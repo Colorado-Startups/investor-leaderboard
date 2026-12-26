@@ -1,6 +1,6 @@
 # 💎 Investment Firms Leaderboard (`Venturus`)
 
-93 firms across 8 investment firm types (`2026-directory`, unranked).
+108 firms across 8 investment firm types (`2026-directory`, unranked).
 
 ## 🧭 Navigate
 - [🏠 Home](Home)

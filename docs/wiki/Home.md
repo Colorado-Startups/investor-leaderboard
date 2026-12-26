@@ -4,7 +4,7 @@ Venturus is a Hero Agent run by Colorado Startups. It is read-only, powered by A
 
 ```mermaid
 flowchart LR
-  DIR["🏦 93 Verified Investment Firms<br/>(A to Z, First-Party HTTPS)"] --> CFG["⚙️ leaderboard.config.yaml<br/>+ product.lock (Leaderbeard)"]
+  DIR["🏦 108 Verified Investment Firms<br/>(A to Z, First-Party HTTPS)"] --> CFG["⚙️ leaderboard.config.yaml<br/>+ product.lock (Leaderbeard)"]
   IN["🌱 March Private D1 Intake<br/>Past-Year Colorado Capital ($)<br/>+ Verified Account & Turnstile Ratings"] -->|"Paul Verifies"| PUB["🏆 April Public Reveal<br/>Verified Ranges + 24m Decay Bayesian"]
   PUB --> PURGE["🧹 90-Day Worker Purge<br/>Raw Deal Sheets Deleted"]
   PUB --> WEB["🌐 coloradostartups.org/investors/"]
@@ -30,52 +30,52 @@ flowchart LR
 | Metric | Value |
 | --- | --- |
 | Current edition | `2026-directory` (unranked `honorees`, A to Z) |
-| Verified investment firms | 93 |
-| First-party official sources | 111 |
-| Street-pinned coordinates | 57 / 93 |
+| Verified investment firms | 108 |
+| First-party official sources | 130 |
+| Street-pinned coordinates | 57 / 108 |
 | Investment firm types | 8 |
-| Distinct Colorado headquarters | 19 |
+| Distinct Colorado headquarters | 21 |
 | Fan Favorites | `collecting` (0 entries, quorum `N >= 5`) |
 | Next verified reveal | Early April verified edition ranking firms by past-year verified Colorado-only amount invested (`$`). |
-| Upstream engine pin | `Colorado-Startups/leaderbeard@76d0bff` |
+| Upstream engine pin | `Colorado-Startups/leaderbeard@bce403e` |
 
 ## 🗺️ Regions
 
 | Region | Firms |
 | --- | ---: |
-| `photon-mountain` | 58 |
-| `space-peak` | 2 |
+| `photon-mountain` | 64 |
+| `space-peak` | 3 |
 | `fusion-canyon` | 1 |
-| `genome-basin` | 13 |
-| `aero-plateau` | 2 |
+| `genome-basin` | 17 |
+| `aero-plateau` | 5 |
 | `therma-caldera` | 3 |
 | `helios-mesa` | 1 |
-| `elsewhere` | 5 |
+| `elsewhere` | 6 |
 | `unassigned` | 8 |
 
 ## 🏦 Investment Firm Types
 
 | Investment Firm Type | Firms |
 | --- | ---: |
-| `vc` | 59 |
-| `growth-equity` | 11 |
-| `family-office` | 8 |
+| `vc` | 66 |
+| `growth-equity` | 14 |
+| `family-office` | 9 |
+| `impact-fund` | 6 |
 | `angel-group` | 4 |
-| `impact-fund` | 4 |
+| `micro-vc` | 4 |
 | `accelerator` | 3 |
-| `micro-vc` | 3 |
-| `corporate-vc` | 1 |
+| `corporate-vc` | 2 |
 
 ## 🏙️ Headquarters
 
-Cities with 2 or more listed firms across 19 distinct headquarters.
+Cities with 2 or more listed firms across 21 distinct headquarters.
 
 | City | Firms |
 | --- | ---: |
-| Denver | 42 |
-| Boulder | 30 |
+| Denver | 48 |
+| Boulder | 36 |
+| Colorado Springs | 3 |
 | Littleton | 3 |
-| Colorado Springs | 2 |
 | Durango | 2 |
 
 ## 🏗️ Architecture & Guards

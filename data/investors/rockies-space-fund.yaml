@@ -1,0 +1,17 @@
+id: rockies-space-fund
+name: "Rockies Space Fund"
+website: "https://rockiesspacefund.com/"
+hq_city: "Denver"
+investor_type: "vc"
+stages:
+  - "pre-seed"
+  - "seed"
+  - "series-a"
+sectors:
+  - "Aerospace"
+  - "Space technology"
+  - "Defense"
+description: "Colorado venture fund backing early stage aerospace and space technology startups across the state."
+sources:
+  - "https://rockiesspacefund.com/"
+region: aero-plateau
