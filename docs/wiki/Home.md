@@ -1,10 +1,10 @@
-# 💎 Investor Leaderboard Wiki (`Venturus`)
+# 💎 Investment Firms Leaderboard Wiki (`Venturus`)
 
-Venturus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Investor Leaderboard data.
+Venturus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Investment Firms Leaderboard data (firms, VCs, micro-VCs, angel groups, and family offices). For individual angels writing personal checks, see https://coloradostartups.org/angel-investors/. Canonical consolidated MCP: https://coloradostartups.org/mcp/leaderbeard.
 
 ```mermaid
 flowchart LR
-  DIR["🏦 93 Verified Investors<br/>(A to Z, First-Party HTTPS)"] --> CFG["⚙️ leaderboard.config.yaml<br/>+ product.lock (Leaderbeard)"]
+  DIR["🏦 93 Verified Investment Firms<br/>(A to Z, First-Party HTTPS)"] --> CFG["⚙️ leaderboard.config.yaml<br/>+ product.lock (Leaderbeard)"]
   IN["🌱 March Private D1 Intake<br/>Past-Year Colorado Capital ($)<br/>+ Verified Account & Turnstile Ratings"] -->|"Paul Verifies"| PUB["🏆 April Public Reveal<br/>Verified Ranges + 24m Decay Bayesian"]
   PUB --> PURGE["🧹 90-Day Worker Purge<br/>Raw Deal Sheets Deleted"]
   PUB --> WEB["🌐 coloradostartups.org/investors/"]
@@ -21,7 +21,7 @@ flowchart LR
 
 | Page | Covers |
 | --- | --- |
-| [Home](Home) | Dataset snapshot, regions, investor types, headquarters, architecture guards, and Board `#23` links |
+| [Home](Home) | Dataset snapshot, regions, investment firm types, headquarters, architecture guards, and Board `#23` links |
 | [Dual-Pillar Scoring](Dual-Pillar-Scoring) | Past-year verified Colorado-only amount invested (`$`), 90-day Proof Vault purge, and 7-criteria Bayesian Investor Karma |
 | [Venturus MCP](Venturus-MCP) | Dual-spec `2026-07-28` (`server/discover`) and `2025-06-18` (`initialize`), stdio, and OIDC registry |
 
@@ -30,10 +30,10 @@ flowchart LR
 | Metric | Value |
 | --- | --- |
 | Current edition | `2026-directory` (unranked `honorees`, A to Z) |
-| Verified investor firms | 93 |
+| Verified investment firms | 93 |
 | First-party official sources | 111 |
 | Street-pinned coordinates | 57 / 93 |
-| Investor types | 8 |
+| Investment firm types | 8 |
 | Distinct Colorado headquarters | 19 |
 | Fan Favorites | `collecting` (0 entries, quorum `N >= 5`) |
 | Next verified reveal | Early April verified edition ranking firms by past-year verified Colorado-only amount invested (`$`). |
@@ -53,9 +53,9 @@ flowchart LR
 | `elsewhere` | 5 |
 | `unassigned` | 8 |
 
-## 🏦 Investor Types
+## 🏦 Investment Firm Types
 
-| Investor Type | Firms |
+| Investment Firm Type | Firms |
 | --- | ---: |
 | `vc` | 59 |
 | `growth-equity` | 11 |
@@ -93,11 +93,13 @@ Cities with 2 or more listed firms across 19 distinct headquarters.
 
 | Tracker | Link |
 | --- | --- |
-| Board `#23` | [Investor Leaderboard Project Board](https://github.com/orgs/Colorado-Startups/projects/23) |
+| Board `#23` | [Investment Firms Leaderboard Project Board](https://github.com/orgs/Colorado-Startups/projects/23) |
 | Issue `#6` | [March 2027 verified past-year Colorado-only capital deployed intake cycle](https://github.com/Colorado-Startups/investor-leaderboard/issues/6) |
 | Issue `#7` | [Publish Bayesian 7-criteria Investor Karma once N >= 5 quorum is met](https://github.com/Colorado-Startups/investor-leaderboard/issues/7) |
 | Verification and 90-day purge runbook | [ops/runbooks/promote-submissions.md](https://github.com/Colorado-Startups/website/blob/main/ops/runbooks/promote-submissions.md) |
 | All Issues | [Repository Issues](https://github.com/Colorado-Startups/investor-leaderboard/issues) |
 | Live leaderboard | [coloradostartups.org/investors/](https://coloradostartups.org/investors/) |
+| Individual Angel Investors | [coloradostartups.org/angel-investors/](https://coloradostartups.org/angel-investors/) ([`Colorado-Startups/angel-investor-leaderboard`](https://github.com/Colorado-Startups/angel-investor-leaderboard)) |
+| Consolidated MCP | [coloradostartups.org/mcp/leaderbeard](https://coloradostartups.org/mcp/leaderbeard) |
 | Upstream engine | [Leaderbeard Wiki](https://github.com/Colorado-Startups/leaderbeard/wiki) |
 | Guildalf Community Gate | [Project #30](https://github.com/orgs/Colorado-Startups/projects/30) |

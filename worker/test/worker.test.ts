@@ -131,7 +131,9 @@ function makeScores(score: number): Record<string, number> {
 test("worker renders directory UI, serves JSON feeds, RFC 9728 metadata, and CORS", async () => {
   const app = createWorkerApp(distInvestors, distStats);
   const html = await (await app.fetch(new Request("https://venturus.example.com/"))).text();
-  assert.match(html, /Colorado Investor Leaderboard/);
+  assert.match(html, /Colorado Investment Firms Leaderboard/);
+  assert.ok(html.includes("https://coloradostartups.org/angel-investors/"));
+  assert.ok(html.includes("https://coloradostartups.org/mcp/leaderbeard"));
   assert.match(html, /Venturus is a Hero Agent run by Colorado Startups\. It is read-only, powered by AI/);
   assert.match(html, /90-day purge/);
   assert.equal((html.match(/id="rate-karma"/g) ?? []).length, 1);

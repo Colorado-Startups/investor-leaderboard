@@ -1,8 +1,10 @@
-# 🌄 Colorado Investor Leaderboard
+# 🌄 Colorado Investment Firms Leaderboard
+
+Scope: Colorado investment firms (VCs, micro-VCs, angel groups, family offices, corporate VCs, growth equity, impact funds, and accelerators). For individual angels writing personal checks, see the [Colorado Angel Investors Leaderboard](https://coloradostartups.org/angel-investors/) ([`Colorado-Startups/angel-investor-leaderboard`](https://github.com/Colorado-Startups/angel-investor-leaderboard)). Canonical consolidated MCP across all Colorado Startups leaderboards: [`https://coloradostartups.org/mcp/leaderbeard`](https://coloradostartups.org/mcp/leaderbeard).
 
 ```mermaid
 flowchart LR
-  S[Official investor websites] --> D[93 firm directory: A to Z]
+  S[Official investment firm websites] --> D[93 firm directory: A to Z]
   D --> V[Venturus: AI-powered Hero Agent run by Colorado Startups]
   V --> F[Founder discovery]
   M[Private March D1 submissions] --> P[Paul verifies Colorado-only deployments]
@@ -37,11 +39,12 @@ flowchart LR
 
 ## 🔌 Venturus MCP | Seven desktop connect cards
 
-**Venturus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Investor Leaderboard data** ([`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0), Decision 147). Its tools are read-only: `search_investors`, `match_investor`, `top_deployers`, `investor_fan_favorites`, and `investor_profile`.
+**Venturus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Investment Firms Leaderboard data (firms, VCs, micro-VCs, angel groups, and family offices). For individual angels writing personal checks, see [coloradostartups.org/angel-investors/](https://coloradostartups.org/angel-investors/). Canonical consolidated MCP: [coloradostartups.org/mcp/leaderbeard](https://coloradostartups.org/mcp/leaderbeard)** ([`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0), Decision 147). Its tools are read-only: `search_investors`, `match_investor`, `top_deployers`, `investor_fan_favorites`, and `investor_profile`.
 
 | Mode | Connection | Availability |
 | --- | --- | --- |
-| Remote | `https://coloradostartups.org/mcp/venturus` | Cloudflare Worker in `worker/` serving dual-spec Streamable HTTP (`2026-07-28` `server/discover` and `2025-06-18` `initialize`). |
+| Consolidated Remote | `https://coloradostartups.org/mcp/leaderbeard` | Canonical single endpoint serving all Colorado Startups leaderboards. |
+| Dedicated Remote | `https://coloradostartups.org/mcp/venturus` | Cloudflare Worker in `worker/` serving dual-spec Streamable HTTP (`2026-07-28` `server/discover` and `2025-06-18` `initialize`). |
 | Local Offline | `node mcp/stdio-server.ts` | Available now over stdio against tracked `dist/investors.json`. |
 
 | Desktop app | Live remote connect card (`https://coloradostartups.org/mcp/venturus`) |
@@ -60,6 +63,8 @@ For local stdio today, point any compatible app to `node` with the absolute path
 
 | Resource | Action |
 | --- | --- |
+| [Individual Angel Investors](https://coloradostartups.org/angel-investors/) | Individual angels writing personal checks ([`Colorado-Startups/angel-investor-leaderboard`](https://github.com/Colorado-Startups/angel-investor-leaderboard)). |
+| [Consolidated Leaderbeard MCP](https://coloradostartups.org/mcp/leaderbeard) | Canonical remote MCP endpoint across all Colorado Startups leaderboards. |
 | [Project Board #23](https://github.com/orgs/Colorado-Startups/projects/23) | Track features & roadmap. |
 | [Repository Issues](https://github.com/Colorado-Startups/investor-leaderboard/issues) | Track bugs, fixes, and March/Karma blockers. |
 | [Visual Wiki](https://github.com/Colorado-Startups/investor-leaderboard/wiki) | Architecture, scoring math, and Venturus MCP docs. |

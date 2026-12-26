@@ -1,7 +1,7 @@
 // Pure, dependency-free Venturus MCP definitions and read-only tool logic.
 // Zero Node builtins or import.meta.url so Node stdio and Cloudflare Workers share one core.
 
-export const DISCLOSURE = "Venturus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Investor Leaderboard data." as const;
+export const DISCLOSURE = "Venturus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Investment Firms Leaderboard data (firms, VCs, micro-VCs, angel groups, and family offices). For individual angels writing personal checks, see https://coloradostartups.org/angel-investors/. Canonical consolidated MCP: https://coloradostartups.org/mcp/leaderbeard." as const;
 
 export const SERVER_ID = "io.github.Colorado-Startups/venturus" as const;
 

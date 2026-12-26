@@ -1,6 +1,6 @@
-# 💎 Investor Leaderboard (`Venturus`)
+# 💎 Investment Firms Leaderboard (`Venturus`)
 
-93 firms across 8 investor types (`2026-directory`, unranked).
+93 firms across 8 investment firm types (`2026-directory`, unranked).
 
 ## 🧭 Navigate
 - [🏠 Home](Home)
@@ -10,6 +10,8 @@
 - [🐛 Issues](https://github.com/Colorado-Startups/investor-leaderboard/issues)
 - [📦 Code and docs](https://github.com/Colorado-Startups/investor-leaderboard)
 - [🌐 Live leaderboard](https://coloradostartups.org/investors/)
+- [🪽 Angel Investors](https://coloradostartups.org/angel-investors/)
+- [🔌 Consolidated MCP](https://coloradostartups.org/mcp/leaderbeard)
 - [🔌 Venturus MCP](https://coloradostartups.org/connect/#venturus)
 
 ## 🏛️ Ecosystem Hubs
