@@ -1,7 +1,7 @@
 id: mantucket-capital
 name: "Mantucket Capital"
 website: "https://mantucket.com/"
-hq_city: "Denver"
+hq_city: "Greenwood Village"
 investor_type: "family-office"
 stages:
   - "series-b"
@@ -9,7 +9,11 @@ stages:
 sectors:
   - "Private equity"
   - "Growth"
-description: "Denver private investment firm and family office investing in growth stage companies."
+description: "Greenwood Village private investment firm and family office investing in growth stage companies."
 sources:
   - "https://mantucket.com/"
-region: genome-basin
+region: aero-plateau
+address: "5251 DTC Parkway, Suite 995, Greenwood Village, Colorado 80111"
+lat: 39.620422
+lon: -104.897682
+geo_source: "https://www.sec.gov/Archives/edgar/data/1013880/000114036125028271/xslSCHEDULE_13D_X01/primary_doc.xml"

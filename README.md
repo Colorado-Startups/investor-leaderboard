@@ -4,7 +4,7 @@ Scope: Colorado investment firms (VCs, micro-VCs, angel groups, family offices, 
 
 ```mermaid
 flowchart LR
-  S[Official investment firm websites] --> D[93 firm directory: A to Z]
+  S[Official investment firm websites] --> D[107 firm directory: A to Z]
   D --> V[Venturus: AI-powered Hero Agent run by Colorado Startups]
   V --> F[Founder discovery]
   M[Private March D1 submissions] --> P[Paul verifies Colorado-only deployments]
@@ -33,7 +33,7 @@ flowchart LR
 
 | Edition | Firms | Status |
 | --- | ---: | --- |
-| [2026 directory](data/editions/2026-directory.yaml) | 93 | Unranked `honorees`, alphabetical, expanded 2026-12-22 via PR #23 (57 geocoded). |
+| [2026 directory](data/editions/2026-directory.yaml) | 107 | Unranked `honorees`, alphabetical, expanded 2026-12-26 (59 geocoded). |
 | Verified April edition | Not published | No deployment totals or firm ranks are inferred. |
 | [Fan Favorites seed](data/fan-favorites/2026-seed.json) | 0 eligible entries | Collecting, not a ranked list. |
 

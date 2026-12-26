@@ -4,7 +4,7 @@ Venturus is a Hero Agent run by Colorado Startups. It is read-only, powered by A
 
 ```mermaid
 flowchart LR
-  DIR["🏦 108 Verified Investment Firms<br/>(A to Z, First-Party HTTPS)"] --> CFG["⚙️ leaderboard.config.yaml<br/>+ product.lock (Leaderbeard)"]
+  DIR["🏦 107 Verified Investment Firms<br/>(A to Z, First-Party HTTPS)"] --> CFG["⚙️ leaderboard.config.yaml<br/>+ product.lock (Leaderbeard)"]
   IN["🌱 March Private D1 Intake<br/>Past-Year Colorado Capital ($)<br/>+ Verified Account & Turnstile Ratings"] -->|"Paul Verifies"| PUB["🏆 April Public Reveal<br/>Verified Ranges + 24m Decay Bayesian"]
   PUB --> PURGE["🧹 90-Day Worker Purge<br/>Raw Deal Sheets Deleted"]
   PUB --> WEB["🌐 coloradostartups.org/investors/"]
@@ -30,9 +30,9 @@ flowchart LR
 | Metric | Value |
 | --- | --- |
 | Current edition | `2026-directory` (unranked `honorees`, A to Z) |
-| Verified investment firms | 108 |
-| First-party official sources | 130 |
-| Street-pinned coordinates | 57 / 108 |
+| Verified investment firms | 107 |
+| First-party official sources | 128 |
+| Street-pinned coordinates | 59 / 107 |
 | Investment firm types | 8 |
 | Distinct Colorado headquarters | 21 |
 | Fan Favorites | `collecting` (0 entries, quorum `N >= 5`) |
@@ -43,11 +43,11 @@ flowchart LR
 
 | Region | Firms |
 | --- | ---: |
-| `photon-mountain` | 64 |
+| `photon-mountain` | 65 |
 | `space-peak` | 3 |
 | `fusion-canyon` | 1 |
-| `genome-basin` | 17 |
-| `aero-plateau` | 5 |
+| `genome-basin` | 14 |
+| `aero-plateau` | 6 |
 | `therma-caldera` | 3 |
 | `helios-mesa` | 1 |
 | `elsewhere` | 6 |
@@ -57,9 +57,9 @@ flowchart LR
 
 | Investment Firm Type | Firms |
 | --- | ---: |
-| `vc` | 66 |
-| `growth-equity` | 14 |
-| `family-office` | 9 |
+| `vc` | 65 |
+| `growth-equity` | 13 |
+| `family-office` | 10 |
 | `impact-fund` | 6 |
 | `angel-group` | 4 |
 | `micro-vc` | 4 |
@@ -72,11 +72,12 @@ Cities with 2 or more listed firms across 21 distinct headquarters.
 
 | City | Firms |
 | --- | ---: |
-| Denver | 48 |
+| Denver | 46 |
 | Boulder | 36 |
 | Colorado Springs | 3 |
 | Littleton | 3 |
 | Durango | 2 |
+| Greenwood Village | 2 |
 
 ## 🏗️ Architecture & Guards
 

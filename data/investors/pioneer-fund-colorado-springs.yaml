@@ -4,8 +4,7 @@ website: "https://pioneerfundcos.com/"
 hq_city: "Colorado Springs"
 investor_type: "impact-fund"
 stages:
-  - "seed"
-  - "series-a"
+  - "growth-late"
 sectors:
   - "Community impact"
   - "Regional startups"

@@ -2,7 +2,7 @@ id: ridgeline-ventures
 name: "Ridgeline Ventures"
 website: "https://ridgelinevc.com/"
 hq_city: "Boulder"
-investor_type: "vc"
+investor_type: "family-office"
 stages:
   - "series-a"
   - "series-b"
