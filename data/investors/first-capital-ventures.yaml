@@ -7,8 +7,9 @@ stages:
   - "seed"
   - "series-a"
 sectors:
-  - "Technology"
-  - "Enterprise software"
+  - "Healthcare technology"
+  - "Digital health"
+  - "Wellness technologies"
 description: "Denver area venture capital firm investing in early stage technology companies."
 sources:
   - "https://www.firstcapitalventures.com/"

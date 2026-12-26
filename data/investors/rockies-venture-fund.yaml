@@ -14,4 +14,8 @@ sectors:
 description: "Denver venture fund investing alongside Rockies Venture Club in early stage companies."
 sources:
   - "https://rockiesventurefund.com/"
-region: genome-basin
+region: photon-mountain
+address: "1415 Park Avenue West, Denver, Colorado 80205"
+lat: 39.756612
+lon: -104.989942
+geo_source: "https://rockiesventurefund.com/"

@@ -193,28 +193,6 @@
       "geo_source": "https://www.sec.gov/Archives/edgar/data/1627149/000162714915000002/primary_doc.xml"
     },
     {
-      "id": "bigfoot-capital",
-      "name": "Bigfoot Capital",
-      "website": "https://www.bigfootcap.com/",
-      "hq_city": "Denver",
-      "investor_type": "growth-equity",
-      "stages": [
-        "seed",
-        "series-a",
-        "series-b"
-      ],
-      "sectors": [
-        "B2B software",
-        "SaaS"
-      ],
-      "description": "Denver non dilutive growth capital firm providing loan facilities to established business software companies.",
-      "sources": [
-        "https://www.bigfootcap.com/",
-        "https://www.bigfootcap.com/contact"
-      ],
-      "region": "genome-basin"
-    },
-    {
       "id": "bigr-ventures",
       "name": "Bigr Ventures",
       "website": "https://bigrventures.com/",
@@ -844,8 +822,9 @@
         "series-a"
       ],
       "sectors": [
-        "Technology",
-        "Enterprise software"
+        "Healthcare technology",
+        "Digital health",
+        "Wellness technologies"
       ],
       "description": "Denver area venture capital firm investing in early stage technology companies.",
       "sources": [
@@ -1356,7 +1335,7 @@
       "id": "mantucket-capital",
       "name": "Mantucket Capital",
       "website": "https://mantucket.com/",
-      "hq_city": "Denver",
+      "hq_city": "Greenwood Village",
       "investor_type": "family-office",
       "stages": [
         "series-b",
@@ -1366,11 +1345,15 @@
         "Private equity",
         "Growth"
       ],
-      "description": "Denver private investment firm and family office investing in growth stage companies.",
+      "description": "Greenwood Village private investment firm and family office investing in growth stage companies.",
       "sources": [
         "https://mantucket.com/"
       ],
-      "region": "genome-basin"
+      "region": "aero-plateau",
+      "address": "5251 DTC Parkway, Suite 995, Greenwood Village, Colorado 80111",
+      "lat": 39.620422,
+      "lon": -104.897682,
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/1013880/000114036125028271/xslSCHEDULE_13D_X01/primary_doc.xml"
     },
     {
       "id": "massive-capital-partners",
@@ -1573,8 +1556,7 @@
       "hq_city": "Colorado Springs",
       "investor_type": "impact-fund",
       "stages": [
-        "seed",
-        "series-a"
+        "growth-late"
       ],
       "sectors": [
         "Community impact",
@@ -1676,7 +1658,7 @@
       "name": "Ridgeline Ventures",
       "website": "https://ridgelinevc.com/",
       "hq_city": "Boulder",
-      "investor_type": "vc",
+      "investor_type": "family-office",
       "stages": [
         "series-a",
         "series-b",
@@ -1758,7 +1740,11 @@
       "sources": [
         "https://rockiesventurefund.com/"
       ],
-      "region": "genome-basin"
+      "region": "photon-mountain",
+      "address": "1415 Park Avenue West, Denver, Colorado 80205",
+      "lat": 39.756612,
+      "lon": -104.989942,
+      "geo_source": "https://rockiesventurefund.com/"
     },
     {
       "id": "rubicon-technology-partners",
