@@ -50,10 +50,10 @@ flowchart LR
 
 ### Five Karma Tiers
 
-| Tier ID | Label | Score range | Public in `top-public` |
-| --- | --- | --- | --- |
-| `peak-backer` | Peak Backer | `4.30` to `5.00` | Yes |
-| `basecamp-ally` | Basecamp Ally | `3.60` to `4.29` | Yes |
-| `trail-partner` | Trail Partner | `2.80` to `3.59` | Yes |
-| `rocky-path` | Rocky Path | `2.00` to `2.79` | No (member-gated) |
-| `greedy-goblin` | Greedy Goblin | `1.00` to `1.99` | No (member-gated) |
+| Tier ID | Label | Mascot | Score range | Public in `top-public` |
+| --- | --- | --- | --- | --- |
+| `peak-backer` | Backer Titan | Titan | `4.30` to `5.00` | Yes |
+| `basecamp-ally` | Ally Dwarf | Dwarf | `3.60` to `4.29` | Yes |
+| `trail-partner` | Partner Gnome | Gnome | `2.80` to `3.59` | Yes |
+| `rocky-path` | Slow-Walk Gremlin | Gremlin | `2.00` to `2.79` | No (member-gated) |
+| `greedy-goblin` | Greedy Goblin | Goblin | `1.00` to `1.99` | No (member-gated) |

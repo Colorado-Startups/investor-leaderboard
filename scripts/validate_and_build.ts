@@ -466,10 +466,10 @@ export function validateTracks(tracks: unknown): TracksDoc {
   );
 
   const EXPECTED_TIERS = [
-    ["peak-backer", "Peak Backer", 4.3, 5.0, "positive", true],
-    ["basecamp-ally", "Basecamp Ally", 3.6, 4.29, "positive", true],
-    ["trail-partner", "Trail Partner", 2.8, 3.59, "neutral", true],
-    ["rocky-path", "Rocky Path", 2.0, 2.79, "caution", false],
+    ["peak-backer", "Backer Titan", 4.3, 5.0, "positive", true],
+    ["basecamp-ally", "Ally Dwarf", 3.6, 4.29, "positive", true],
+    ["trail-partner", "Partner Gnome", 2.8, 3.59, "neutral", true],
+    ["rocky-path", "Slow-Walk Gremlin", 2.0, 2.79, "caution", false],
     ["greedy-goblin", "Greedy Goblin", 1.0, 1.99, "caution", false],
   ] as const;
 
