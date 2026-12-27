@@ -38,22 +38,22 @@ flowchart LR
 
 ### Seven Investor Karma Criteria (`sum = 1.00`)
 
-| Criterion ID | Label | Weight |
-| --- | --- | ---: |
-| `founder_friendliness` | Founder Friendliness & Terms | `0.20` |
-| `process_speed` | Speed & Clarity of Process | `0.15` |
-| `post_invest_support` | Post-Investment Support | `0.15` |
-| `colorado_commitment` | World Impact, Goodwill & Ecosystem Benefit | `0.15` |
-| `domain_insight` | Domain & Strategic Insight | `0.15` |
-| `follow_on_network` | Follow-On & Co-Investor Network | `0.10` |
-| `communication_trust` | Communication & Trust | `0.10` |
+| Criterion ID | Label | 1 to 5 Scale | Weight |
+| --- | --- | --- | ---: |
+| `founder_friendliness` | Clean Terms & Fair Play | 1: Predatory traps · 5: Textbook founder-friendly | `0.20` |
+| `process_speed` | Fast No, Clear Yes | 1: Ghosted for months · 5: Clear decision on schedule | `0.15` |
+| `post_invest_support` | In-the-Trenches Backup | 1: Vanishes post-wire · 5: First call when things break | `0.15` |
+| `colorado_commitment` | Colorado Roots & Good | 1: Flyover tourist · 5: Shows up for local founders | `0.15` |
+| `domain_insight` | Smart Money | 1: Generic MBA cliches · 5: Sharp sector edge | `0.15` |
+| `follow_on_network` | Follow-On Firepower | 1: Dead-end cap table · 5: Opens next-round doors | `0.10` |
+| `communication_trust` | Straight Shooter | 1: Boardroom politics · 5: Radical candor and trust | `0.10` |
 
 ### Five Karma Tiers
 
-| Tier ID | Label | Score range | Public in `top-public` |
-| --- | --- | --- | --- |
-| `peak-backer` | Peak Backer | `4.30` to `5.00` | Yes |
-| `basecamp-ally` | Basecamp Ally | `3.60` to `4.29` | Yes |
-| `trail-partner` | Trail Partner | `2.80` to `3.59` | Yes |
-| `rocky-path` | Rocky Path | `2.00` to `2.79` | No (member-gated) |
-| `greedy-goblin` | Greedy Goblin | `1.00` to `1.99` | No (member-gated) |
+| Tier ID | Label | Mascot | Score range | Public in `top-public` |
+| --- | --- | --- | --- | --- |
+| `peak-backer` | Backer Titan | Titan | `4.30` to `5.00` | Yes |
+| `basecamp-ally` | Ally Dwarf | Dwarf | `3.60` to `4.29` | Yes |
+| `trail-partner` | Partner Gnome | Gnome | `2.80` to `3.59` | Yes |
+| `rocky-path` | Slow-Walk Gremlin | Gremlin | `2.00` to `2.79` | No (member-gated) |
+| `greedy-goblin` | Greedy Goblin | Goblin | `1.00` to `1.99` | No (member-gated) |

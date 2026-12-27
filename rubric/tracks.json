@@ -43,44 +43,59 @@
       "criteria": [
         {
           "id": "founder_friendliness",
-          "title": "Founder Friendliness & Terms",
-          "weight": 0.20
+          "title": "Clean Terms & Fair Play",
+          "weight": 0.20,
+          "low_anchor": "Predatory traps",
+          "high_anchor": "Textbook founder-friendly"
         },
         {
           "id": "process_speed",
-          "title": "Speed & Clarity of Process",
-          "weight": 0.15
+          "title": "Fast No, Clear Yes",
+          "weight": 0.15,
+          "low_anchor": "Ghosted for months",
+          "high_anchor": "Clear decision on schedule"
         },
         {
           "id": "post_invest_support",
-          "title": "Post-Investment Support",
-          "weight": 0.15
+          "title": "In-the-Trenches Backup",
+          "weight": 0.15,
+          "low_anchor": "Vanishes post-wire",
+          "high_anchor": "First call when things break"
         },
         {
           "id": "colorado_commitment",
-          "title": "World Impact, Goodwill & Ecosystem Benefit",
-          "weight": 0.15
+          "title": "Colorado Roots & Good",
+          "weight": 0.15,
+          "low_anchor": "Flyover tourist",
+          "high_anchor": "Shows up for local founders"
         },
         {
           "id": "domain_insight",
-          "title": "Domain & Strategic Insight",
-          "weight": 0.15
+          "title": "Smart Money",
+          "weight": 0.15,
+          "low_anchor": "Generic MBA cliches",
+          "high_anchor": "Sharp sector edge"
         },
         {
           "id": "follow_on_network",
-          "title": "Follow-On & Co-Investor Network",
-          "weight": 0.10
+          "title": "Follow-On Firepower",
+          "weight": 0.10,
+          "low_anchor": "Dead-end cap table",
+          "high_anchor": "Opens next-round doors"
         },
         {
           "id": "communication_trust",
-          "title": "Communication & Trust",
-          "weight": 0.10
+          "title": "Straight Shooter",
+          "weight": 0.10,
+          "low_anchor": "Boardroom politics",
+          "high_anchor": "Radical candor and trust"
         }
       ],
       "tiers": [
         {
           "id": "peak-backer",
-          "label": "Peak Backer",
+          "label": "Backer Titan",
+          "mascot": "titan",
           "min": 4.3,
           "max": 5.0,
           "tone": "positive",
@@ -88,7 +103,8 @@
         },
         {
           "id": "basecamp-ally",
-          "label": "Basecamp Ally",
+          "label": "Ally Dwarf",
+          "mascot": "dwarf",
           "min": 3.6,
           "max": 4.29,
           "tone": "positive",
@@ -96,7 +112,8 @@
         },
         {
           "id": "trail-partner",
-          "label": "Trail Partner",
+          "label": "Partner Gnome",
+          "mascot": "gnome",
           "min": 2.8,
           "max": 3.59,
           "tone": "neutral",
@@ -104,7 +121,8 @@
         },
         {
           "id": "rocky-path",
-          "label": "Rocky Path",
+          "label": "Slow-Walk Gremlin",
+          "mascot": "gremlin",
           "min": 2.0,
           "max": 2.79,
           "tone": "caution",
@@ -113,6 +131,7 @@
         {
           "id": "greedy-goblin",
           "label": "Greedy Goblin",
+          "mascot": "goblin",
           "min": 1.0,
           "max": 1.99,
           "tone": "caution",
