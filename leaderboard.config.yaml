@@ -26,23 +26,23 @@ karma:
   verifiedSessionFastPath: true
   criteria:
     - id: "founder_friendliness"
-      label: "Founder Friendliness & Terms"
+      label: "Clean Terms & Fair Play"
       weight: 0.20
     - id: "process_speed"
-      label: "Speed & Clarity of Process"
+      label: "Fast No, Clear Yes"
       weight: 0.15
     - id: "post_invest_support"
-      label: "Post-Investment Support"
+      label: "In-the-Trenches Backup"
       weight: 0.15
     - id: "colorado_commitment"
-      label: "World Impact, Goodwill & Ecosystem Benefit"
+      label: "Colorado Roots & Good"
       weight: 0.15
     - id: "domain_insight"
-      label: "Domain & Strategic Insight"
+      label: "Smart Money"
       weight: 0.15
     - id: "follow_on_network"
-      label: "Follow-On & Co-Investor Network"
+      label: "Follow-On Firepower"
       weight: 0.10
     - id: "communication_trust"
-      label: "Communication & Trust"
+      label: "Straight Shooter"
       weight: 0.10

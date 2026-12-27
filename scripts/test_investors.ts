@@ -277,7 +277,7 @@ test("wiki files are current, complete, and aligned with past-year and account-r
   assert.ok(home.includes("/api/ratings/mine"));
 
   const scoring = readFileSync(join(ROOT, "docs", "wiki", "Dual-Pillar-Scoring.md"), "utf8");
-  assert.ok(scoring.includes("World Impact, Goodwill & Ecosystem Benefit"));
+  assert.ok(scoring.includes("Colorado Roots & Good"));
   assert.ok(scoring.includes("/api/ratings/mine"));
 });
 
