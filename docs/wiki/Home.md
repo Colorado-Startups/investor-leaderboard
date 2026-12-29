@@ -37,7 +37,7 @@ flowchart LR
 | Distinct Colorado headquarters | 21 |
 | Fan Favorites | `collecting` (0 entries, quorum `N >= 5`) |
 | Next verified reveal | Early April verified edition ranking firms by past-year verified Colorado-only amount invested (`$`). |
-| Upstream engine pin | `Colorado-Startups/leaderbeard@bce403e` |
+| Upstream engine pin | `Colorado-Startups/leaderbeard@60637bf` |
 
 ## 🗺️ Regions
 
