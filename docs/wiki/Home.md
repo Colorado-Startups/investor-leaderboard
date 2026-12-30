@@ -37,19 +37,19 @@ flowchart LR
 | Distinct Colorado headquarters | 21 |
 | Fan Favorites | `collecting` (0 entries, quorum `N >= 5`) |
 | Next verified reveal | Early April verified edition ranking firms by past-year verified Colorado-only amount invested (`$`). |
-| Upstream engine pin | `Colorado-Startups/leaderbeard@bce403e` |
+| Upstream engine pin | `Colorado-Startups/leaderbeard@6690987` |
 
 ## 🗺️ Regions
 
 | Region | Firms |
 | --- | ---: |
 | `photon-mountain` | 65 |
-| `space-peak` | 3 |
-| `fusion-canyon` | 1 |
-| `genome-basin` | 14 |
-| `aero-plateau` | 6 |
-| `therma-caldera` | 3 |
-| `helios-mesa` | 1 |
+| `fluxon-ridge` | 3 |
+| `plasma-prairie` | 1 |
+| `neuron-basin` | 14 |
+| `graviton-upland` | 6 |
+| `therma-mesa` | 3 |
+| `zeolite-plateau` | 1 |
 | `elsewhere` | 6 |
 | `unassigned` | 8 |
 

@@ -17,12 +17,12 @@ flowchart LR
 | Region slug | Domain | Coverage |
 | --- | --- | --- |
 | `photon-mountain` | `photonmountain.co` | Boulder, Golden, Arvada, Denver |
-| `space-peak` | `spacepeak.co` | Colorado Springs, Fountain |
-| `fusion-canyon` | `fusioncanyon.co` | Fort Collins, Loveland, Windsor |
-| `genome-basin` | `genomebasin.co` | Fitzsimons / CU Anschutz |
-| `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport |
-| `therma-caldera` | `thermacaldera.co` | Durango / Southwest Colorado |
-| `helios-mesa` | `heliosmesa.co` | Grand Junction / Fruita / Palisade |
+| `fluxon-ridge` | `fluxon-ridge.coloradostartups.org` | Colorado Springs, Fountain |
+| `plasma-prairie` | `plasma-prairie.coloradostartups.org` | Fort Collins, Loveland, Windsor |
+| `neuron-basin` | `neuron-basin.coloradostartups.org` | Fitzsimons / CU Anschutz |
+| `graviton-upland` | `graviton-upland.coloradostartups.org` | DIA / CASP through Aurora to Centennial Airport |
+| `therma-mesa` | `thermamesa.co` | Durango / Southwest Colorado |
+| `zeolite-plateau` | `zeolite-plateau.coloradostartups.org` | Grand Junction / Fruita / Palisade |
 
 `elsewhere` is the fallback slug outside the seven locked regions.
 
@@ -39,7 +39,7 @@ flowchart LR
 
 ## 🔌 Venturus MCP | Seven desktop connect cards
 
-**Venturus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Investment Firms Leaderboard data (firms, VCs, micro-VCs, angel groups, and family offices). For individual angels writing personal checks, see [coloradostartups.org/angel-investors/](https://coloradostartups.org/angel-investors/). Canonical consolidated MCP: [coloradostartups.org/mcp/leaderbeard](https://coloradostartups.org/mcp/leaderbeard)** ([`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0), Decision 147). Its tools are read-only: `search_investors`, `match_investor`, `top_deployers`, `investor_fan_favorites`, and `investor_profile`.
+**Venturus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Investment Firms Leaderboard data (firms, VCs, micro-VCs, angel groups, and family offices). For individual angels writing personal checks, see [coloradostartups.org/angel-investors/](https://coloradostartups.org/angel-investors/). Canonical consolidated MCP: [coloradostartups.org/mcp/leaderbeard](https://coloradostartups.org/mcp/leaderbeard)** ([`Colorado-Startups/brand@v6.1.0`](https://github.com/Colorado-Startups/brand/releases/tag/v6.1.0), Decisions 147 and 151 to 154). Its tools are read-only: `search_investors`, `match_investor`, `top_deployers`, `investor_fan_favorites`, and `investor_profile`.
 
 | Mode | Connection | Availability |
 | --- | --- | --- |

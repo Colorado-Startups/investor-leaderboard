@@ -18,7 +18,7 @@
       "sources": [
         "https://3lines.vc/"
       ],
-      "region": "aero-plateau",
+      "region": "graviton-upland",
       "address": "6295 Greenwood Plaza Blvd, Greenwood Village, Colorado 80111",
       "lat": 39.60244,
       "lon": -104.894928,
@@ -102,7 +102,7 @@
         "https://www.altiragroup.com/",
         "https://www.altiragroup.com/contact/"
       ],
-      "region": "genome-basin"
+      "region": "neuron-basin"
     },
     {
       "id": "avesta-fund",
@@ -256,7 +256,7 @@
         "https://www.blackhornvc.com/",
         "https://www.blackhornvc.com/contact-us"
       ],
-      "region": "genome-basin",
+      "region": "neuron-basin",
       "address": "44 Cook St, Suite 110, Denver, Colorado 80202",
       "lat": 39.71694,
       "lon": -104.947304,
@@ -368,7 +368,7 @@
         "https://bowrivercapital.com/",
         "https://bowrivercapital.com/privacy-policy/"
       ],
-      "region": "genome-basin",
+      "region": "neuron-basin",
       "address": "205 Detroit Street, 8th Floor, Denver, Colorado 80206",
       "lat": 39.719517,
       "lon": -104.954699,
@@ -414,7 +414,7 @@
       "sources": [
         "https://www.brushcreeklp.com/"
       ],
-      "region": "genome-basin",
+      "region": "neuron-basin",
       "address": "2549 W Main St, Suite 201, Littleton, Colorado 80120",
       "lat": 39.613786,
       "lon": -105.017841,
@@ -579,7 +579,7 @@
         "https://www.crescendocp.com/",
         "https://www.crescendocp.com/contact"
       ],
-      "region": "aero-plateau",
+      "region": "graviton-upland",
       "address": "15055 E Hinsdale Drive, Centennial, Colorado 80112",
       "lat": 39.582839,
       "lon": -104.811763,
@@ -606,7 +606,7 @@
         "https://www.cuvcfund.com/",
         "https://www.cuvcfund.com/contact"
       ],
-      "region": "genome-basin",
+      "region": "neuron-basin",
       "address": "12635 E. Montview Blvd., Suite 100, Aurora, Colorado 80045",
       "lat": 39.747481,
       "lon": -104.839448,
@@ -722,7 +722,7 @@
       "sources": [
         "https://www.dryflycap.com/"
       ],
-      "region": "genome-basin",
+      "region": "neuron-basin",
       "address": "5901 S Middlefield Rd, Suite 100, Littleton, Colorado 80123",
       "lat": 39.608027,
       "lon": -105.035078,
@@ -771,7 +771,7 @@
       "sources": [
         "https://www.eoncapital.com/"
       ],
-      "region": "aero-plateau"
+      "region": "graviton-upland"
     },
     {
       "id": "everywhere-ventures",
@@ -830,7 +830,7 @@
       "sources": [
         "https://www.firstcapitalventures.com/"
       ],
-      "region": "aero-plateau"
+      "region": "graviton-upland"
     },
     {
       "id": "firstmile-ventures",
@@ -848,7 +848,7 @@
       "sources": [
         "https://www.firstmilevc.com/"
       ],
-      "region": "space-peak",
+      "region": "fluxon-ridge",
       "address": "1975 Research Parkway, Suite 255, Colorado Springs, Colorado 80920",
       "lat": 38.957642,
       "lon": -104.794719,
@@ -960,7 +960,7 @@
       "sources": [
         "https://www.freeradicalventures.com/"
       ],
-      "region": "genome-basin",
+      "region": "neuron-basin",
       "address": "5837 S Gallup St, Suite 130C, Littleton, Colorado 80120",
       "lat": 39.610796,
       "lon": -105.002182,
@@ -982,7 +982,7 @@
       "sources": [
         "https://www.gan.co/engage/ventures/"
       ],
-      "region": "genome-basin",
+      "region": "neuron-basin",
       "address": "1031 33rd Street, Denver, Colorado 80205",
       "lat": 39.763344,
       "lon": -104.974519,
@@ -1130,7 +1130,7 @@
       "sources": [
         "https://www.howdypartners.com"
       ],
-      "region": "therma-caldera",
+      "region": "therma-mesa",
       "address": "969 1/2 Main Avenue, Durango, Colorado 81301",
       "lat": 37.274136,
       "lon": -107.880539,
@@ -1152,7 +1152,7 @@
       "sources": [
         "https://www.ibexinvestors.com/"
       ],
-      "region": "genome-basin",
+      "region": "neuron-basin",
       "address": "101 South Madison Street, Denver, Colorado 80209",
       "lat": 39.714598,
       "lon": -104.946244,
@@ -1202,7 +1202,7 @@
         "https://innospherefund.com/firm/",
         "https://innospherefund.com/leaders/"
       ],
-      "region": "fusion-canyon"
+      "region": "plasma-prairie"
     },
     {
       "id": "iron-gate-capital",
@@ -1349,7 +1349,7 @@
       "sources": [
         "https://mantucket.com/"
       ],
-      "region": "aero-plateau",
+      "region": "graviton-upland",
       "address": "5251 DTC Parkway, Suite 995, Greenwood Village, Colorado 80111",
       "lat": 39.620422,
       "lon": -104.897682,
@@ -1430,7 +1430,7 @@
       "sources": [
         "https://meritagefunds.com/"
       ],
-      "region": "genome-basin",
+      "region": "neuron-basin",
       "address": "501 S Cherry St, Suite 550, Denver, Colorado 80246",
       "lat": 39.707368,
       "lon": -104.933473,
@@ -1543,7 +1543,7 @@
         "https://onefunds.com/",
         "https://onefunds.com/contact/"
       ],
-      "region": "space-peak",
+      "region": "fluxon-ridge",
       "address": "422 E Vermijo Avenue, Colorado Springs, Colorado 80903",
       "lat": 38.829487,
       "lon": -104.817023,
@@ -1566,7 +1566,7 @@
       "sources": [
         "https://pioneerfundcos.com/"
       ],
-      "region": "space-peak"
+      "region": "fluxon-ridge"
     },
     {
       "id": "rallyday-partners",
@@ -1586,7 +1586,7 @@
       "sources": [
         "https://rallydaypartners.com/"
       ],
-      "region": "genome-basin",
+      "region": "neuron-basin",
       "address": "250 Fillmore St, Suite 225, Denver, Colorado 80206",
       "lat": 39.720208,
       "lon": -104.953344,
@@ -1695,7 +1695,7 @@
       "sources": [
         "https://rockiesspacefund.com/"
       ],
-      "region": "aero-plateau"
+      "region": "graviton-upland"
     },
     {
       "id": "rockies-venture-club",
@@ -1786,7 +1786,7 @@
       "sources": [
         "https://www.goscape.org/invest"
       ],
-      "region": "therma-caldera",
+      "region": "therma-mesa",
       "address": "835 Main Ave, Main Mall Ste. 225, Durango, Colorado 81301",
       "lat": 37.272723,
       "lon": -107.881003,
@@ -1932,7 +1932,7 @@
       "sources": [
         "https://stoutstreetcapital.com/"
       ],
-      "region": "genome-basin",
+      "region": "neuron-basin",
       "address": "288 Clayton Street, Suite 206, Denver, Colorado 80206",
       "lat": 39.720769,
       "lon": -104.955765,
@@ -1995,7 +1995,7 @@
       "sources": [
         "https://tellurideventurenetwork.com/"
       ],
-      "region": "therma-caldera",
+      "region": "therma-mesa",
       "address": "220 E. Colorado Avenue, Suite 106, Telluride, Colorado 81435",
       "lat": 37.936773,
       "lon": -107.809581,
@@ -2066,7 +2066,7 @@
         "https://broe.com/",
         "https://broe.com/contact/"
       ],
-      "region": "genome-basin",
+      "region": "neuron-basin",
       "address": "252 Clayton St, Denver, Colorado 80206",
       "lat": 39.72023,
       "lon": -104.955767,
@@ -2118,7 +2118,7 @@
       "sources": [
         "https://www.trailheadcap.com/"
       ],
-      "region": "genome-basin",
+      "region": "neuron-basin",
       "address": "100 Garfield St, Suite 305, Denver, Colorado 80206",
       "lat": 39.717867,
       "lon": -104.943685,
@@ -2300,7 +2300,7 @@
         "https://www.westslopeangels.com/",
         "https://www.westslopeangels.com/contact"
       ],
-      "region": "helios-mesa"
+      "region": "zeolite-plateau"
     },
     {
       "id": "wildwood-ventures",
