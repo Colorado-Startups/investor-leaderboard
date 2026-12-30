@@ -37,12 +37,12 @@ flowchart LR
 | Slug | Domain | Coverage |
 | --- | --- | --- |
 | `photon-mountain` | `photonmountain.co` | North and West Denver, Boulder, Golden, Arvada, and surrounding suburbs |
-| `space-peak` | `spacepeak.co` | Colorado Springs, Fountain |
-| `fusion-canyon` | `fusioncanyon.co` | Fort Collins, Loveland, Windsor |
-| `genome-basin` | `genomebasin.co` | South and Central Denver, Fitzsimons / CU Anschutz (Aurora), Englewood, Lakewood, Littleton, and surrounding suburbs |
-| `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport (Centennial, Lone Tree, and surrounding suburbs) |
-| `therma-caldera` | `thermacaldera.co` | Durango / Southwest Colorado |
-| `helios-mesa` | `heliosmesa.co` | Grand Junction / Fruita / Palisade |
+| `fluxon-ridge` | `fluxon-ridge.coloradostartups.org` | Colorado Springs, Fountain |
+| `plasma-prairie` | `plasma-prairie.coloradostartups.org` | Fort Collins, Loveland, Windsor |
+| `neuron-basin` | `neuron-basin.coloradostartups.org` | South and Central Denver, Fitzsimons / CU Anschutz (Aurora), Englewood, Lakewood, Littleton, and surrounding suburbs |
+| `graviton-upland` | `graviton-upland.coloradostartups.org` | DIA / CASP through Aurora to Centennial Airport (Centennial, Lone Tree, and surrounding suburbs) |
+| `therma-mesa` | `thermamesa.co` | Durango / Southwest Colorado |
+| `zeolite-plateau` | `zeolite-plateau.coloradostartups.org` | Grand Junction / Fruita / Palisade |
 | `elsewhere` | none | Colorado communities outside the 7 locked regions |
 
 ## 🏷️ Registry Identity

@@ -52,12 +52,12 @@ test("catalog build and schema validation (42+ firms)", () => {
 test("locked region slugs", () => {
   const expected = new Set([
     "photon-mountain",
-    "space-peak",
-    "fusion-canyon",
-    "genome-basin",
-    "aero-plateau",
-    "therma-caldera",
-    "helios-mesa",
+    "fluxon-ridge",
+    "plasma-prairie",
+    "neuron-basin",
+    "graviton-upland",
+    "therma-mesa",
+    "zeolite-plateau",
     "elsewhere",
   ]);
   assert.deepEqual(REGION_SLUGS, expected);
