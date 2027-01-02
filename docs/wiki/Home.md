@@ -86,7 +86,7 @@ Cities with 2 or more listed firms across 21 distinct headquarters.
 | Single live host | `coloradostartups.org` (`coloradostartups-site` Worker + `coloradostartups` D1) | Canonical feed published from `dist/investors.json` and `dist/stats.json` |
 | Reference template (`worker/`) | Reusable Cloudflare Worker + D1 (`0001_init.sql` + `0002_account_unique_ratings.sql`) | `UNIQUE(target_id, rater_hash)`, `GET /api/ratings/mine`, and Proof Vault with `90`-day raw purge |
 | Community config (`leaderboard.config.yaml`) | `investors` topic, `Venturus` Hero Agent, March intake, April reveal | `90`-day raw purge, `C = 3.0`, `m = 10`, `24`-month decay, `top-public` |
-| Dual-spec MCP (`mcp/`) | `https://coloradostartups.org/mcp/venturus` (`io.github.Colorado-Startups/venturus`) | `2026-07-28` + `2025-06-18`, offline `mcp/stdio-server.ts` |
+| Dual-spec MCP (`mcp/`) | `https://coloradostartups.org/mcp/leaderbeard` (`io.github.Colorado-Startups/venturus`) | Free OAuth 2.1 account, offline `mcp/stdio-server.ts` |
 | Automated wiki mirror | `.github/workflows/wiki.yml` | Mirrors `docs/wiki/` on every push to `main` touching `docs/wiki/**` |
 | `#rate-karma` quest hook | `karma-investors` (`karma_investors` in D1) | Verified Colorado Startups account required via `X-CS-Verified-Session`; one active rating per investor per account, updatable anytime, prefilled via `GET /api/ratings/mine`, at `coloradostartups.org/investors/rate/#rate-karma` |
 

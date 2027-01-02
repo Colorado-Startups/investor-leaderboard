@@ -43,19 +43,18 @@ flowchart LR
 
 | Mode | Connection | Availability |
 | --- | --- | --- |
-| Consolidated Remote | `https://coloradostartups.org/mcp/leaderbeard` | Canonical single endpoint serving all Colorado Startups leaderboards. |
-| Dedicated Remote | `https://coloradostartups.org/mcp/venturus` | Cloudflare Worker in `worker/` serving dual-spec Streamable HTTP (`2026-07-28` `server/discover` and `2025-06-18` `initialize`). |
+| Consolidated Remote | `https://coloradostartups.org/mcp/leaderbeard` | Canonical single endpoint serving all Colorado Startups leaderboards (free [Colorado Startups](https://coloradostartups.org/login/) OAuth 2.1 account). |
 | Local Offline | `node mcp/stdio-server.ts` | Available now over stdio against tracked `dist/investors.json`. |
 
-| Desktop app | Live remote connect card (`https://coloradostartups.org/mcp/venturus`) |
+| Desktop app | Live remote connect card (`https://coloradostartups.org/mcp/leaderbeard`) |
 | --- | --- |
-| Claude | Claude Code: `claude mcp add --transport http venturus https://coloradostartups.org/mcp/venturus`; Claude Desktop: add a custom MCP connector with that URL. |
-| OpenCode | `opencode mcp add venturus --url https://coloradostartups.org/mcp/venturus`, or in `opencode.jsonc` under `mcp.servers`: `{"mcp":{"servers":{"venturus":{"type":"remote","url":"https://coloradostartups.org/mcp/venturus","oauth":false}}}}`. |
-| Devin Desktop | `devin mcp add -s user venturus https://coloradostartups.org/mcp/venturus`, or `mcpServers.venturus` in `~/.config/devin/mcp_config.json`. |
-| Zed | Settings > AI > MCP Servers > Add Remote Server: name `venturus`, remote URL. Or add `"venturus": {"url":"https://coloradostartups.org/mcp/venturus"}` under `context_servers` in settings. |
-| Goose | Sidebar > Extensions > Add custom extension: name `venturus`, type `Streamable HTTP`, URL `https://coloradostartups.org/mcp/venturus`. |
-| Copilot Desktop | VS Code `.vscode/mcp.json`: `{"servers":{"venturus":{"type":"http","url":"https://coloradostartups.org/mcp/venturus"}}}`. Copilot Global `~/.copilot/mcp-config.json`: `{"mcpServers":{"venturus":{"type":"http","url":"https://coloradostartups.org/mcp/venturus"}}}`. |
-| Gemini Desktop | `gemini mcp add -t http venturus https://coloradostartups.org/mcp/venturus`, or `{"mcpServers":{"venturus":{"httpUrl":"https://coloradostartups.org/mcp/venturus"}}}` in `~/.gemini/settings.json`. |
+| Claude | Claude Code: `claude mcp add --transport http venturus https://coloradostartups.org/mcp/leaderbeard`; Claude Desktop: add a custom MCP connector with that URL. |
+| OpenCode | `opencode mcp add venturus --url https://coloradostartups.org/mcp/leaderbeard`, or in `opencode.jsonc` under `mcp.servers`: `{"mcp":{"servers":{"venturus":{"type":"remote","url":"https://coloradostartups.org/mcp/leaderbeard"}}}}`. |
+| Devin Desktop | `devin mcp add -s user venturus https://coloradostartups.org/mcp/leaderbeard`, or `mcpServers.venturus` in `~/.config/devin/mcp_config.json`. |
+| Zed | Settings > AI > MCP Servers > Add Remote Server: name `venturus`, remote URL. Or add `"venturus": {"url":"https://coloradostartups.org/mcp/leaderbeard"}` under `context_servers` in settings. |
+| Goose | Sidebar > Extensions > Add custom extension: name `venturus`, type `Streamable HTTP`, URL `https://coloradostartups.org/mcp/leaderbeard`. |
+| Copilot Desktop | VS Code `.vscode/mcp.json`: `{"servers":{"venturus":{"type":"http","url":"https://coloradostartups.org/mcp/leaderbeard"}}}`. Copilot Global `~/.copilot/mcp-config.json`: `{"mcpServers":{"venturus":{"type":"http","url":"https://coloradostartups.org/mcp/leaderbeard"}}}`. |
+| Gemini Desktop | `gemini mcp add -t http venturus https://coloradostartups.org/mcp/leaderbeard`, or `{"mcpServers":{"venturus":{"httpUrl":"https://coloradostartups.org/mcp/leaderbeard"}}}` in `~/.gemini/settings.json`. |
 
 For local stdio today, point any compatible app to `node` with the absolute path to `mcp/stdio-server.ts` and this repository as working directory. The server reads tracked `dist/investors.json`; the directory and initial aggregates contain no rankings. Venturus is an AI-powered Hero Agent run by Colorado Startups in both modes.
 
