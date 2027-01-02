@@ -51,7 +51,6 @@ flowchart LR
 | --- | --- |
 | Registry name | `io.github.Colorado-Startups/venturus` |
 | Canonical consolidated MCP URL | `https://coloradostartups.org/mcp/leaderbeard` |
-| Dedicated remote Streamable HTTP URL | `https://coloradostartups.org/mcp/venturus` |
 | Individual angel investors | `https://coloradostartups.org/angel-investors/` (`Colorado-Startups/angel-investor-leaderboard`) |
-| Auth model | Public read-only (`/.well-known/oauth-protected-resource`, `scopes_supported: ["mcp:read"]`) |
+| Auth model | OAuth 2.1 read-only, free Colorado Startups account (`/.well-known/oauth-protected-resource`, `scopes_supported: ["mcp:read"]`) |
 | Local test suite | `node --test mcp/test-stdio.ts worker/test/worker.test.ts` |

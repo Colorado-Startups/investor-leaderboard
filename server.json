@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Colorado-Startups/venturus",
   "title": "Venturus by Colorado Startups",
-  "description": "Venturus, AI-powered Hero Agent run by Colorado Startups: read-only investor directory MCP.",
-  "version": "1.0.1",
+  "description": "Investors Leaderboard MCP by Leaderbeard (AI-powered Hero Agent). Free OAuth 2.1 login.",
+  "version": "1.0.2",
   "repository": {
     "url": "https://github.com/Colorado-Startups/investor-leaderboard",
     "source": "github"
@@ -11,7 +11,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://coloradostartups.org/mcp/venturus"
+      "url": "https://coloradostartups.org/mcp/leaderbeard"
     }
   ]
 }
